@@ -273,7 +273,7 @@ class ArmyListTest extends TestCase
         return [
             'unit' => $slug,
             'composition' => $unit->compositions[$composition]->id,
-            'upgrades' => $unit->upgrades->whereIn('name', $upgrades)->modelKeys(),
+            'upgrades' => $unit->upgrades->whereIn('name', $upgrades)->values()->modelKeys(),
         ];
     }
 }
