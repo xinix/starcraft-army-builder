@@ -80,7 +80,7 @@ useEventListener(window, 'keydown', (event: KeyboardEvent) => {
 <template>
     <Head :title="armyList ? armyList.name : 'Army builder'" />
 
-    <div class="sc dark" :data-race="race">
+    <div id="builder-root" class="sc dark" :data-race="race">
         <BuilderTopBar />
 
         <main class="main">

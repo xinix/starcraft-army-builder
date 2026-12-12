@@ -24,6 +24,13 @@ import { RACES } from '@/types/army';
 import type {
     ArmyDraft,
     ArmyListSummary,
+    Deployment,
+    Faction,
+    Mission,
+    TacticalCard,
+    Unit,
+    UnitComposition,
+    UnitUpgrade,
     ArmySlot,
     BuilderStep,
     Catalog,
@@ -70,8 +77,21 @@ export type CommandIcon =
     | 'mission'
     | 'map';
 
+/** The card behind a command, shown in full in the command card tooltip. */
+export type CommandDetail =
+    | { kind: 'race'; race: Race }
+    | { kind: 'faction'; faction: Faction }
+    | { kind: 'scale'; scale: EngagementScale }
+    | { kind: 'tactical'; card: TacticalCard }
+    | { kind: 'unit'; unit: Unit }
+    | { kind: 'composition'; unit: Unit; composition: UnitComposition }
+    | { kind: 'upgrade'; unit: Unit; upgrade: UnitUpgrade; position: number }
+    | { kind: 'mission'; mission: Mission }
+    | { kind: 'deployment'; deployment: Deployment };
+
 export type Command = {
     label: string;
+    detail?: CommandDetail;
     title: string;
     icon?: CommandIcon;
     description?: string;
@@ -628,6 +648,7 @@ export function useArmyBuilder(catalog: Catalog, saved: SavedArmyList | null) {
                 label: r.charAt(0).toUpperCase(),
                 title: r.charAt(0).toUpperCase() + r.slice(1),
                 icon: r,
+                detail: { kind: 'race', race: r },
                 active: race.value === r,
                 run: () => setRace(r),
             };
@@ -638,8 +659,9 @@ export function useArmyBuilder(catalog: Catalog, saved: SavedArmyList | null) {
             .forEach((f, i) => {
                 cells[5 + i] = {
                     label: f.abbreviation,
-                    title: `${f.name} (faction card)`,
+                    title: f.name,
                     icon: 'faction',
+                    detail: { kind: 'faction', faction: f },
                     active: draft.value.faction === f.slug,
                     description: `Tags: ${f.tags.join(', ')}`,
                     run: () => setFaction(f.slug),
@@ -651,8 +673,9 @@ export function useArmyBuilder(catalog: Catalog, saved: SavedArmyList | null) {
                 const info = catalog.scales[scale];
                 cells[10 + i] = {
                     label: info.minerals >= 2000 ? '2K' : '1K',
-                    title: `${info.name} game`,
+                    title: info.name,
                     icon: 'scale',
+                    detail: { kind: 'scale', scale },
                     active: draft.value.scale === scale,
                     cost: { minerals: info.minerals, gas: info.gas },
                     description: `Up to ${info.minerals} minerals and ${info.gas} vespene gas.`,
@@ -694,8 +717,9 @@ export function useArmyBuilder(catalog: Catalog, saved: SavedArmyList | null) {
             const reason = rules.cardBlock(draft.value, c);
             cells[i] = {
                 label: c.abbreviation,
-                title: c.name + (c.is_unique ? ' · Unique' : ''),
+                title: c.name,
                 icon: 'building',
+                detail: { kind: 'tactical', card: c },
                 count,
                 active: count > 0,
                 blocked: reason !== null && !(c.is_unique && count > 0),
@@ -742,6 +766,7 @@ export function useArmyBuilder(catalog: Catalog, saved: SavedArmyList | null) {
                 label: `${c.models}×`,
                 title: `${c.models} models · supply ${c.supply}`,
                 icon: 'squad',
+                detail: { kind: 'composition', unit, composition: c },
                 active: entry.composition === c.id,
                 cost: { minerals: c.mineral_cost },
                 description: `Fills ${c.supply} ${unit.army_slot} slot(s).`,
@@ -758,8 +783,9 @@ export function useArmyBuilder(catalog: Catalog, saved: SavedArmyList | null) {
                 )
                     .slice(0, 3)
                     .toUpperCase(),
-                title: u.name + (u.is_specialist ? ' (Specialist)' : ''),
+                title: u.name,
                 icon: 'upgrade',
+                detail: { kind: 'upgrade', unit, upgrade: u, position },
                 active: entry.upgrades.includes(u.id),
                 cost: { minerals: u.costs[position] ?? u.costs[0] },
                 description: u.replaces
@@ -804,8 +830,9 @@ export function useArmyBuilder(catalog: Catalog, saved: SavedArmyList | null) {
             const reason = rules.unitBlock(draft.value, u);
             cells[i] = {
                 label: u.abbreviation,
-                title: u.name + (u.is_unique ? ' · Unique' : ''),
+                title: u.name,
                 icon: u.army_slot,
+                detail: { kind: 'unit', unit: u },
                 slot: u.army_slot,
                 count,
                 active: count > 0,
@@ -841,8 +868,9 @@ export function useArmyBuilder(catalog: Catalog, saved: SavedArmyList | null) {
                 const active = draft.value.missions.includes(m.slug);
                 cells[i] = {
                     label: m.abbreviation,
-                    title: `${m.name} (mission)`,
+                    title: m.name,
                     icon: 'mission',
+                    detail: { kind: 'mission', mission: m },
                     active,
                     blocked: !active && draft.value.missions.length >= 2,
                     description: side
@@ -862,8 +890,9 @@ export function useArmyBuilder(catalog: Catalog, saved: SavedArmyList | null) {
                     const active = draft.value.deployments.includes(d.slug);
                     cells[i] = {
                         label: d.abbreviation,
-                        title: `${d.name} (deployment)`,
+                        title: d.name,
                         icon: 'map',
+                        detail: { kind: 'deployment', deployment: d },
                         active,
                         blocked: !active && draft.value.deployments.length >= 2,
                         description: `${d.markers} mission markers.`,

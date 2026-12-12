@@ -25,7 +25,7 @@ class SaveArmyList
             ])->save();
 
             $armyList->tacticalCards()->detach();
-            $armyList->tacticalCards()->attach($roster->tacticalCards->modelKeys());
+            $armyList->tacticalCards()->attach($roster->tacticalCards->pluck('id')->all());
 
             $armyList->units()->delete();
             $roster->units->values()->each(function (RosterUnit $entry, int $position) use ($armyList): void {
@@ -36,11 +36,11 @@ class SaveArmyList
                         'position' => $position,
                     ])
                     ->upgrades()
-                    ->attach($entry->upgrades->modelKeys());
+                    ->attach($entry->upgrades->pluck('id')->all());
             });
 
-            $armyList->missions()->sync($roster->missions->modelKeys());
-            $armyList->deployments()->sync($roster->deployments->modelKeys());
+            $armyList->missions()->sync($roster->missions->pluck('id')->all());
+            $armyList->deployments()->sync($roster->deployments->pluck('id')->all());
 
             return $armyList;
         });
