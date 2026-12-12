@@ -12,6 +12,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Str;
 
 /**
  * @property int $id
@@ -19,6 +20,7 @@ use Illuminate\Support\Carbon;
  * @property int $faction_id
  * @property string $name
  * @property EngagementScale $scale
+ * @property string|null $share_token Set while the list has a public link.
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  * @property-read User $user
@@ -94,6 +96,26 @@ class ArmyList extends Model
     public function deployments(): BelongsToMany
     {
         return $this->belongsToMany(Deployment::class);
+    }
+
+    /**
+     * Create the public link if the list has none yet. The token is unguessable; anyone with the URL can view the list.
+     */
+    public function share(): void
+    {
+        if ($this->share_token === null) {
+            $this->forceFill(['share_token' => Str::random(24)])->save();
+        }
+    }
+
+    public function stopSharing(): void
+    {
+        $this->forceFill(['share_token' => null])->save();
+    }
+
+    public function shareUrl(): ?string
+    {
+        return $this->share_token === null ? null : route('armies.shared', $this->share_token);
     }
 
     public function gasUsed(): int

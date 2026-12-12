@@ -4,7 +4,7 @@ import { ref, watch } from 'vue';
 import { useBuilder } from '@/composables/useArmyBuilder';
 
 const builder = useBuilder();
-const { savedLists, currentListId, state } = builder;
+const { savedLists, currentListId, state, listLimit } = builder;
 
 const active = ref(0);
 const confirming = ref<number | null>(null);
@@ -55,6 +55,9 @@ useEventListener(window, 'keydown', (event: KeyboardEvent) => {
     } else if (event.key === 'Enter') {
         event.preventDefault();
         builder.loadArmyList(lists[active.value].id);
+    } else if (event.key.toUpperCase() === 'H') {
+        event.preventDefault();
+        builder.openShare(lists[active.value].id);
     } else if (event.key === 'Delete' || event.key === 'Backspace') {
         event.preventDefault();
         remove(lists[active.value].id);
@@ -73,8 +76,9 @@ useEventListener(window, 'keydown', (event: KeyboardEvent) => {
             <h2 id="saved-armies-title" class="dialog-title">
                 Saved armies
                 <span class="meta"
-                    >{{ savedLists.length }} lists · ↑↓ select · Enter load ·
-                    Del delete</span
+                    >{{ savedLists.length
+                    }}<template v-if="listLimit"> / {{ listLimit }}</template>
+                    lists · ↑↓ select · Enter load · H share · Del delete</span
                 >
             </h2>
 
@@ -111,6 +115,9 @@ useEventListener(window, 'keydown', (event: KeyboardEvent) => {
                         }}</span>
                         <span class="army-name">
                             {{ list.name }}
+                            <span v-if="list.share_url" class="shared-tag"
+                                >Shared</span
+                            >
                             <small>
                                 {{ list.faction.name }} ·
                                 {{
@@ -147,6 +154,15 @@ useEventListener(window, 'keydown', (event: KeyboardEvent) => {
                                     : ''
                             }}
                         </span>
+                    </button>
+                    <button
+                        type="button"
+                        class="army-share"
+                        :class="{ on: list.share_url }"
+                        :aria-label="`Share ${list.name}`"
+                        @click="builder.openShare(list.id)"
+                    >
+                        Share
                     </button>
                     <button
                         type="button"

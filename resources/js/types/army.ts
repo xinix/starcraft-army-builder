@@ -134,4 +134,15 @@ export type ArmyListSummary = {
     unit_count: number;
     is_valid: boolean;
     updated_at: string | null;
+    share_url: string | null;
+    qr_url: string | null;
+};
+
+/** Extra data on the public page of a shared list. */
+export type SharedInfo = {
+    author: string;
+    updated_at: string | null;
+    url: string;
+    qr_url: string;
+    is_valid: boolean;
 };

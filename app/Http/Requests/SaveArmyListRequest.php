@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use App\Enums\EngagementScale;
+use App\Models\User;
 use App\Support\Army\ArmyValidator;
 use App\Support\Army\Roster;
 use Illuminate\Contracts\Validation\ValidationRule;
@@ -48,6 +49,11 @@ class SaveArmyListRequest extends FormRequest
     {
         return [
             function (Validator $validator): void {
+                if ($this->reachedListLimit()) {
+                    $limit = config('armies.max_per_user');
+                    $validator->errors()->add('armies', "You can save up to {$limit} armies. Delete one first.");
+                }
+
                 if ($validator->errors()->isNotEmpty()) {
                     return;
                 }
@@ -59,6 +65,18 @@ class SaveArmyListRequest extends FormRequest
                 }
             },
         ];
+    }
+
+    /**
+     * New lists count against the per-user limit (config/armies.php); updating an existing list never does.
+     */
+    private function reachedListLimit(): bool
+    {
+        $user = $this->user();
+
+        return $this->route('armyList') === null
+            && $user instanceof User
+            && $user->armyLists()->count() >= (int) config('armies.max_per_user');
     }
 
     public function roster(): Roster

@@ -1589,7 +1589,7 @@
     color: #ffc4b0;
 }
 .sc .armies-dialog {
-    width: min(980px, 92vw);
+    width: min(1100px, 94vw);
 }
 .sc .dialog-empty {
     margin: 10px 0 22px;
@@ -2071,4 +2071,171 @@
 }
 .sc .tip-list {
     color: var(--text) !important;
+}
+
+/* ------------------------------------------------------------------
+ * Sharing: share window, Saved armies row button, public page
+ * ------------------------------------------------------------------ */
+.sc a.menu-item {
+    text-decoration: none;
+    color: #fff;
+}
+.sc .menu-item.danger {
+    background: linear-gradient(#2a1a1a, #0b0606);
+    border-color: #6b3a3a;
+    color: #ffc4b0;
+}
+.sc .share-dialog {
+    width: min(640px, 94vw);
+}
+.sc .share-dialog .dialog-title .meta {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.sc .share-body {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 22px;
+    align-items: start;
+    margin-bottom: 18px;
+}
+.sc .share-qr {
+    display: block;
+    width: 200px;
+    height: 200px;
+    background: #fff;
+    border: 1px solid var(--edge-hi);
+    box-shadow: 0 0 18px var(--glow);
+}
+.sc .share-side {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+.sc .share-side .tip-label {
+    margin: 0;
+}
+.sc .share-url {
+    width: 100%;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+.sc .share-note {
+    margin: 0 0 6px;
+    font-size: 13px;
+    color: var(--sc-muted);
+    line-height: 1.35;
+}
+.sc .share-side .menu-items {
+    margin-bottom: 0;
+}
+.sc .army-share {
+    width: 84px;
+    cursor: pointer;
+    border: 1px solid var(--edge-hi);
+    background: linear-gradient(
+        color-mix(in srgb, var(--sc-accent) 18%, #0d1722),
+        #0a121b
+    );
+    color: var(--sc-accent2);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-size: 12px;
+}
+.sc .army-share.on {
+    border-color: var(--gas);
+    color: var(--gas);
+}
+.sc .shared-tag {
+    margin-left: 6px;
+    padding: 0 5px;
+    border: 1px solid var(--gas);
+    color: var(--gas);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+.sc .shared-page {
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+}
+.sc .shared-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 28px;
+    flex-wrap: wrap;
+}
+.sc .shared-intro {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+}
+.sc .shared-intro .cat {
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--sc-accent2);
+    font-weight: 700;
+}
+.sc .shared-title {
+    margin: 0;
+    font-family: var(--head);
+    font-weight: 900;
+    font-size: 30px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #fff;
+    text-shadow: 0 0 16px var(--glow);
+}
+.sc .shared-intro .line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    font-size: 15px;
+    color: var(--sc-muted);
+    font-weight: 600;
+}
+.sc .shared-res {
+    display: flex;
+    gap: 22px;
+    font-family: var(--head);
+    font-weight: 700;
+    font-size: 18px;
+}
+.sc .shared-res span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.sc .shared-res svg {
+    width: 18px;
+    height: 18px;
+    display: inline-block;
+}
+.sc .shared-res small {
+    font-size: 12px;
+    color: var(--sc-muted);
+    font-weight: 500;
+}
+.sc .shared-actions .menu-item {
+    width: auto;
+    padding: 0 28px;
+}
+.sc .share-card {
+    display: grid;
+    grid-template-columns: 160px 260px;
+    gap: 16px;
+    padding: 16px 18px;
+}
+.sc .share-card .share-qr {
+    width: 160px;
+    height: 160px;
 }

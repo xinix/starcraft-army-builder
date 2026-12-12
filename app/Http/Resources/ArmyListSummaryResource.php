@@ -34,6 +34,8 @@ class ArmyListSummaryResource extends JsonResource
             'unit_count' => $this->units->count(),
             'is_valid' => app(ArmyValidator::class)->validate(Roster::fromArmyList($this->resource)) === [],
             'updated_at' => $this->updated_at?->toIso8601String(),
+            'share_url' => $this->resource->shareUrl(),
+            'qr_url' => $this->share_token === null ? null : route('armies.shared.qr', $this->share_token),
         ];
     }
 }

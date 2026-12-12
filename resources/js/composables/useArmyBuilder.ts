@@ -12,6 +12,10 @@ import {
 } from 'vue';
 import type { InjectionKey, Ref } from 'vue';
 import {
+    destroy as stopSharingRoute,
+    store as shareRoute,
+} from '@/actions/App/Http/Controllers/ArmyListShareController';
+import {
     destroy as destroyArmyList,
     edit as editArmyList,
     store as storeArmyList,
@@ -129,8 +133,9 @@ export function useArmyBuilder(catalog: Catalog, saved: SavedArmyList | null) {
     });
 
     /** New lists survive a reload (and the trip to the login page) in localStorage. */
+    // Props are reactive proxies, which structuredClone() rejects; the list is plain JSON, so copy it that way.
     const draft: Ref<ArmyDraft> = saved
-        ? ref(structuredClone({ ...saved }))
+        ? ref(JSON.parse(JSON.stringify(saved)) as ArmyDraft)
         : useStorage<ArmyDraft>(DRAFT_KEY, defaultDraft(), localStorage, {
               mergeDefaults: true,
           });
@@ -146,8 +151,10 @@ export function useArmyBuilder(catalog: Catalog, saved: SavedArmyList | null) {
         saving: false,
         serverErrors: [] as string[],
         flash: null as number | null,
-        dialog: null as 'menu' | 'armies' | null,
+        dialog: null as 'menu' | 'armies' | 'share' | null,
         loadingLists: false,
+        shareListId: null as number | null,
+        shareReturn: null as 'menu' | 'armies' | null,
     });
 
     const toastMessage = ref<{ text: string; ok: boolean } | null>(null);
@@ -197,9 +204,9 @@ export function useArmyBuilder(catalog: Catalog, saved: SavedArmyList | null) {
     );
 
     // Other pages use the colours of the race the player last worked on.
-    watch(race, (value) => localStorage.setItem('army-builder:race', value), {
-        immediate: true,
-    });
+    // useStorage keeps every reader in this tab (such as GameLayout) in step.
+    const storedRace = useStorage<Race>('army-builder:race', 'terran');
+    watch(race, (value) => (storedRace.value = value), { immediate: true });
 
     watch(
         () => state.step,
@@ -509,6 +516,9 @@ export function useArmyBuilder(catalog: Catalog, saved: SavedArmyList | null) {
         () => (page.props.armyLists as ArmyListSummary[] | undefined) ?? [],
     );
     const currentListId = saved?.id ?? null;
+    const listLimit = computed(
+        () => (page.props.armyListLimit as number | undefined) ?? null,
+    );
 
     function refreshSavedLists(): void {
         state.loadingLists = true;
@@ -524,6 +534,28 @@ export function useArmyBuilder(catalog: Catalog, saved: SavedArmyList | null) {
         if (dialog === 'armies' && page.props.auth.user) {
             refreshSavedLists();
         }
+    }
+
+    /** Open the share window for a saved list; Esc returns to where it was opened from. */
+    function openShare(id: number): void {
+        state.shareReturn = state.dialog === 'armies' ? 'armies' : 'menu';
+        state.shareListId = id;
+        state.dialog = 'share';
+        refreshSavedLists();
+    }
+
+    const shareOptions = {
+        preserveState: true,
+        preserveScroll: true,
+        onSuccess: () => refreshSavedLists(),
+    };
+
+    function createShareLink(id: number): void {
+        router.post(shareRoute.url(id), {}, shareOptions);
+    }
+
+    function stopSharing(id: number): void {
+        router.delete(stopSharingRoute.url(id), shareOptions);
     }
 
     function newArmy(): void {
@@ -1010,6 +1042,10 @@ export function useArmyBuilder(catalog: Catalog, saved: SavedArmyList | null) {
         savedLists,
         currentListId,
         openDialog,
+        openShare,
+        createShareLink,
+        stopSharing,
+        listLimit,
         newArmy,
         loadArmyList,
         deleteArmyList,

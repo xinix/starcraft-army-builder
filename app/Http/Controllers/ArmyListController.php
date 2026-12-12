@@ -26,6 +26,7 @@ class ArmyListController extends Controller
             'catalog' => $catalog->toArray(),
             'armyList' => null,
             'armyLists' => Inertia::optional(fn (): array => $this->savedArmyLists($request)),
+            'armyListLimit' => (int) config('armies.max_per_user'),
         ]);
     }
 
@@ -57,6 +58,7 @@ class ArmyListController extends Controller
             'catalog' => $catalog->toArray(),
             'armyList' => (new ArmyListResource($armyList))->resolve(),
             'armyLists' => Inertia::optional(fn (): array => $this->savedArmyLists($request)),
+            'armyListLimit' => (int) config('armies.max_per_user'),
         ]);
     }
 

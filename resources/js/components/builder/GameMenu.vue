@@ -20,6 +20,16 @@ const items = computed<Item[]>(() =>
                   hotkey: 'A',
                   run: () => builder.openDialog('armies'),
               },
+              ...(builder.currentListId
+                  ? [
+                        {
+                            label: 'Share this army',
+                            hotkey: 'H',
+                            run: () =>
+                                builder.openShare(builder.currentListId!),
+                        },
+                    ]
+                  : []),
               { label: 'New army', hotkey: 'N', run: builder.newArmy },
               {
                   label: 'Settings',

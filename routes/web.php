@@ -1,11 +1,17 @@
 <?php
 
 use App\Http\Controllers\ArmyListController;
+use App\Http\Controllers\ArmyListShareController;
+use App\Http\Controllers\SharedArmyListController;
 use Illuminate\Support\Facades\Route;
 
 Route::inertia('/', 'Welcome')->name('home');
 
 Route::get('builder', [ArmyListController::class, 'create'])->name('armies.create');
+
+// Public, read-only links; a revoked link has no token and returns 404.
+Route::get('shared/{armyList:share_token}', [SharedArmyListController::class, 'show'])->name('armies.shared');
+Route::get('shared/{armyList:share_token}/qr.svg', [SharedArmyListController::class, 'qr'])->name('armies.shared.qr');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     // Login and e-mail verification land on /dashboard; the builder is the home screen.
@@ -14,6 +20,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::resource('armies', ArmyListController::class)
         ->only(['store', 'edit', 'update', 'destroy'])
         ->parameters(['armies' => 'armyList']);
+
+    Route::post('armies/{armyList}/share', [ArmyListShareController::class, 'store'])->name('armies.share.store');
+    Route::delete('armies/{armyList}/share', [ArmyListShareController::class, 'destroy'])->name('armies.share.destroy');
 });
 
 require __DIR__.'/settings.php';

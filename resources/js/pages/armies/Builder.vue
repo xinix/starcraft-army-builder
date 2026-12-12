@@ -5,6 +5,7 @@ import BuilderTopBar from '@/components/builder/BuilderTopBar.vue';
 import CommandCard from '@/components/builder/CommandCard.vue';
 import GameMenu from '@/components/builder/GameMenu.vue';
 import SavedArmiesDialog from '@/components/builder/SavedArmiesDialog.vue';
+import ShareDialog from '@/components/builder/ShareDialog.vue';
 import SelectionPanel from '@/components/builder/SelectionPanel.vue';
 import SlotMatrix from '@/components/builder/SlotMatrix.vue';
 import ArmyBoard from '@/components/builder/steps/ArmyBoard.vue';
@@ -43,7 +44,13 @@ useEventListener(window, 'keydown', (event: KeyboardEvent) => {
 
     if (state.dialog) {
         if (event.key === 'Escape') {
-            builder.openDialog(state.dialog === 'armies' ? 'menu' : null);
+            builder.openDialog(
+                state.dialog === 'armies'
+                    ? 'menu'
+                    : state.dialog === 'share'
+                      ? state.shareReturn
+                      : null,
+            );
         }
 
         return;
@@ -103,6 +110,7 @@ useEventListener(window, 'keydown', (event: KeyboardEvent) => {
 
         <GameMenu v-if="state.dialog === 'menu'" />
         <SavedArmiesDialog v-else-if="state.dialog === 'armies'" />
+        <ShareDialog v-else-if="state.dialog === 'share'" />
 
         <div
             class="toast"

@@ -227,6 +227,49 @@ class ArmyListTest extends TestCase
                     ->where('armyLists.0.is_valid', true)));
     }
 
+    public function test_users_cannot_save_more_lists_than_the_limit(): void
+    {
+        config(['armies.max_per_user' => 2]);
+        $user = User::factory()->create();
+
+        $this->actingAs($user)->post(route('armies.store'), $this->raynorsRaiders())->assertSessionHasNoErrors();
+        $this->actingAs($user)->post(route('armies.store'), $this->raynorsRaiders())->assertSessionHasNoErrors();
+
+        $this->actingAs($user)
+            ->post(route('armies.store'), $this->raynorsRaiders())
+            ->assertSessionHasErrors(['armies' => 'You can save up to 2 armies. Delete one first.']);
+
+        $this->assertSame(2, ArmyList::query()->count());
+    }
+
+    public function test_lists_at_the_limit_can_still_be_updated(): void
+    {
+        config(['armies.max_per_user' => 1]);
+        $user = User::factory()->create();
+        $this->actingAs($user)->post(route('armies.store'), $this->raynorsRaiders());
+        $armyList = ArmyList::query()->sole();
+
+        $payload = $this->raynorsRaiders();
+        $payload['name'] = 'Renamed';
+
+        $this->actingAs($user)
+            ->put(route('armies.update', $armyList), $payload)
+            ->assertSessionHasNoErrors();
+
+        $this->assertSame('Renamed', $armyList->refresh()->name);
+    }
+
+    public function test_the_limit_counts_per_user(): void
+    {
+        config(['armies.max_per_user' => 1]);
+
+        $this->actingAs(User::factory()->create())->post(route('armies.store'), $this->raynorsRaiders());
+
+        $this->actingAs(User::factory()->create())
+            ->post(route('armies.store'), $this->raynorsRaiders())
+            ->assertSessionHasNoErrors();
+    }
+
     public function test_the_dashboard_sends_users_to_the_builder(): void
     {
         $this->actingAs(User::factory()->create())
