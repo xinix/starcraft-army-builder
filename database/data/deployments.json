@@ -1,0 +1,114 @@
+[
+    {
+        "slug": "gauntlet",
+        "name": "Gauntlet",
+        "abbreviation": "GA",
+        "scale": "standard",
+        "markers": 5
+    },
+    {
+        "slug": "typhoon",
+        "name": "Typhoon",
+        "abbreviation": "TY",
+        "scale": "standard",
+        "markers": 5
+    },
+    {
+        "slug": "acropolis",
+        "name": "Acropolis",
+        "abbreviation": "AC",
+        "scale": "standard",
+        "markers": 5
+    },
+    {
+        "slug": "breach",
+        "name": "Breach",
+        "abbreviation": "BR",
+        "scale": "standard",
+        "markers": 5
+    },
+    {
+        "slug": "proving-grounds",
+        "name": "Proving Grounds",
+        "abbreviation": "PG",
+        "scale": "standard",
+        "markers": 5
+    },
+    {
+        "slug": "meeting-engagement",
+        "name": "Meeting Engagement",
+        "abbreviation": "ME",
+        "scale": "standard",
+        "markers": 5
+    },
+    {
+        "slug": "one-bridge",
+        "name": "One Bridge Too Close",
+        "abbreviation": "OBT",
+        "scale": "standard",
+        "markers": 5
+    },
+    {
+        "slug": "long-march",
+        "name": "The Long March for Aiur",
+        "abbreviation": "LMF",
+        "scale": "standard",
+        "markers": 5
+    },
+    {
+        "slug": "agria-valley",
+        "name": "Agria Valley",
+        "abbreviation": "AV",
+        "scale": "skirmish",
+        "markers": 3
+    },
+    {
+        "slug": "abandoned-camp",
+        "name": "Abandoned Camp",
+        "abbreviation": "AC",
+        "scale": "skirmish",
+        "markers": 3
+    },
+    {
+        "slug": "frontier",
+        "name": "Frontier",
+        "abbreviation": "FR",
+        "scale": "skirmish",
+        "markers": 3
+    },
+    {
+        "slug": "dirt-side",
+        "name": "Dirt Side",
+        "abbreviation": "DS",
+        "scale": "skirmish",
+        "markers": 3
+    },
+    {
+        "slug": "char-plains",
+        "name": "Char Plains",
+        "abbreviation": "CP",
+        "scale": "skirmish",
+        "markers": 3
+    },
+    {
+        "slug": "green-valleys",
+        "name": "Green Valleys",
+        "abbreviation": "GV",
+        "scale": "skirmish",
+        "markers": 3
+    },
+    {
+        "slug": "power-lines",
+        "name": "Power Lines",
+        "abbreviation": "PL",
+        "scale": "skirmish",
+        "markers": 3
+    },
+    {
+        "slug": "blood-bath",
+        "name": "Blood Bath",
+        "abbreviation": "BB",
+        "scale": "skirmish",
+        "markers": 3
+    }
+]

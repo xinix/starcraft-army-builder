@@ -1,0 +1,615 @@
+[
+    {
+        "slug": "barracks",
+        "name": "Barracks",
+        "race": "terran",
+        "abbreviation": "BRK",
+        "category": "tactical",
+        "gas_cost": 30,
+        "is_unique": false,
+        "tags": ["Terran"],
+        "slots": {
+            "core": 1
+        }
+    },
+    {
+        "slug": "barracks-proxy",
+        "name": "Barracks (Proxy)",
+        "race": "terran",
+        "abbreviation": "PRX",
+        "category": "tactical",
+        "gas_cost": 40,
+        "is_unique": true,
+        "tags": ["Terran"],
+        "slots": {
+            "core": 2
+        }
+    },
+    {
+        "slug": "barracks-tech",
+        "name": "Barracks (Tech Lab)",
+        "race": "terran",
+        "abbreviation": "BTL",
+        "category": "tactical",
+        "gas_cost": 40,
+        "is_unique": true,
+        "tags": ["Terran"],
+        "slots": {
+            "core": 1,
+            "elite": 1
+        }
+    },
+    {
+        "slug": "barracks-reactor",
+        "name": "Barracks (Reactor)",
+        "race": "terran",
+        "abbreviation": "BRE",
+        "category": "tactical",
+        "gas_cost": 35,
+        "is_unique": true,
+        "tags": ["Terran"],
+        "slots": {
+            "core": 3
+        }
+    },
+    {
+        "slug": "supply-depot",
+        "name": "Supply Depot",
+        "race": "terran",
+        "abbreviation": "SUP",
+        "category": "tactical",
+        "gas_cost": 40,
+        "is_unique": true,
+        "tags": ["Terran"],
+        "slots": {
+            "core": 1,
+            "elite": 1,
+            "hero": 1
+        }
+    },
+    {
+        "slug": "factory",
+        "name": "Factory",
+        "race": "terran",
+        "abbreviation": "FAC",
+        "category": "tactical",
+        "gas_cost": 35,
+        "is_unique": false,
+        "tags": ["Terran"],
+        "slots": {
+            "elite": 2
+        }
+    },
+    {
+        "slug": "factory-tech",
+        "name": "Factory (Tech Lab)",
+        "race": "terran",
+        "abbreviation": "FTL",
+        "category": "tactical",
+        "gas_cost": 40,
+        "is_unique": true,
+        "tags": ["Terran"],
+        "slots": {
+            "elite": 2
+        }
+    },
+    {
+        "slug": "engineering-bay",
+        "name": "Engineering Bay",
+        "race": "terran",
+        "abbreviation": "EBY",
+        "category": "tactical",
+        "gas_cost": 25,
+        "is_unique": false,
+        "tags": ["Terran"],
+        "slots": {
+            "core": 1
+        }
+    },
+    {
+        "slug": "armory",
+        "name": "Armory",
+        "race": "terran",
+        "abbreviation": "ARM",
+        "category": "tactical",
+        "gas_cost": 30,
+        "is_unique": false,
+        "tags": ["Terran"],
+        "slots": {
+            "elite": 1
+        }
+    },
+    {
+        "slug": "academy",
+        "name": "Academy",
+        "race": "terran",
+        "abbreviation": "ACA",
+        "category": "tactical",
+        "gas_cost": 40,
+        "is_unique": true,
+        "tags": ["Terran"],
+        "slots": {
+            "support": 2
+        }
+    },
+    {
+        "slug": "orbital-command",
+        "name": "Orbital Command",
+        "race": "terran",
+        "abbreviation": "ORB",
+        "category": "tactical",
+        "gas_cost": 25,
+        "is_unique": true,
+        "tags": ["Terran"],
+        "slots": {
+            "core": 1
+        }
+    },
+    {
+        "slug": "dropship",
+        "name": "Dropship",
+        "race": "terran",
+        "abbreviation": "DRP",
+        "category": "tactical",
+        "gas_cost": 35,
+        "is_unique": true,
+        "tags": ["Terran"],
+        "slots": {
+            "core": 1,
+            "support": 1
+        }
+    },
+    {
+        "slug": "vanadium",
+        "name": "Vanadium Plating",
+        "race": "terran",
+        "abbreviation": "VAN",
+        "category": "tactical",
+        "gas_cost": 25,
+        "is_unique": false,
+        "tags": ["Terran"],
+        "slots": {
+            "support": 1
+        }
+    },
+    {
+        "slug": "spawning-pool",
+        "name": "Spawning Pool",
+        "race": "zerg",
+        "abbreviation": "SPL",
+        "category": "tactical",
+        "gas_cost": 25,
+        "is_unique": false,
+        "tags": ["Zerg"],
+        "slots": {
+            "core": 1
+        }
+    },
+    {
+        "slug": "six-pool",
+        "name": "Spawning Pool (Six Pool)",
+        "race": "zerg",
+        "abbreviation": "6PL",
+        "category": "tactical",
+        "gas_cost": 35,
+        "is_unique": true,
+        "tags": ["Zerg"],
+        "slots": {
+            "core": 2
+        }
+    },
+    {
+        "slug": "roach-warren",
+        "name": "Roach Warren",
+        "race": "zerg",
+        "abbreviation": "RWN",
+        "category": "tactical",
+        "gas_cost": 25,
+        "is_unique": false,
+        "tags": ["Zerg"],
+        "slots": {
+            "core": 1
+        }
+    },
+    {
+        "slug": "hydra-den",
+        "name": "Hydralisk Den",
+        "race": "zerg",
+        "abbreviation": "HYD",
+        "category": "tactical",
+        "gas_cost": 30,
+        "is_unique": false,
+        "tags": ["Zerg"],
+        "slots": {
+            "elite": 2
+        }
+    },
+    {
+        "slug": "evo",
+        "name": "Evolution Chamber",
+        "race": "zerg",
+        "abbreviation": "EVO",
+        "category": "tactical",
+        "gas_cost": 25,
+        "is_unique": false,
+        "tags": ["Zerg"],
+        "slots": {
+            "core": 1
+        }
+    },
+    {
+        "slug": "hatchery",
+        "name": "Hatchery",
+        "race": "zerg",
+        "abbreviation": "HAT",
+        "category": "tactical",
+        "gas_cost": 30,
+        "is_unique": false,
+        "tags": ["Zerg"],
+        "slots": {
+            "support": 1
+        }
+    },
+    {
+        "slug": "lair",
+        "name": "Lair",
+        "race": "zerg",
+        "abbreviation": "LAI",
+        "category": "tactical",
+        "gas_cost": 35,
+        "is_unique": true,
+        "tags": ["Zerg"],
+        "slots": {
+            "core": 1,
+            "elite": 1
+        }
+    },
+    {
+        "slug": "hive",
+        "name": "Hive",
+        "race": "zerg",
+        "abbreviation": "HIV",
+        "category": "tactical",
+        "gas_cost": 35,
+        "is_unique": true,
+        "tags": ["Zerg"],
+        "slots": {
+            "core": 1,
+            "elite": 1
+        }
+    },
+    {
+        "slug": "overseer",
+        "name": "Overseer",
+        "race": "zerg",
+        "abbreviation": "OVS",
+        "category": "tactical",
+        "gas_cost": 25,
+        "is_unique": true,
+        "tags": ["Zerg"],
+        "slots": {
+            "support": 1
+        }
+    },
+    {
+        "slug": "overlord",
+        "name": "Overlord",
+        "race": "zerg",
+        "abbreviation": "OVL",
+        "category": "tactical",
+        "gas_cost": 35,
+        "is_unique": true,
+        "tags": ["Zerg"],
+        "slots": {
+            "core": 1,
+            "elite": 1,
+            "hero": 1
+        }
+    },
+    {
+        "slug": "cocoon",
+        "name": "Cocoon",
+        "race": "zerg",
+        "abbreviation": "COC",
+        "category": "tactical",
+        "gas_cost": 30,
+        "is_unique": true,
+        "tags": ["Zerg"],
+        "slots": {
+            "elite": 1
+        }
+    },
+    {
+        "slug": "defiler-mound",
+        "name": "Defiler Mound",
+        "race": "zerg",
+        "abbreviation": "DFM",
+        "category": "tactical",
+        "gas_cost": 35,
+        "is_unique": true,
+        "tags": ["Zerg"],
+        "slots": {
+            "elite": 1,
+            "support": 1
+        }
+    },
+    {
+        "slug": "inf-barracks",
+        "name": "Infested Barracks",
+        "race": "zerg",
+        "abbreviation": "IBR",
+        "category": "tactical",
+        "gas_cost": 30,
+        "is_unique": false,
+        "tags": ["Zerg"],
+        "slots": {
+            "core": 1
+        }
+    },
+    {
+        "slug": "inf-cc",
+        "name": "Infested Command Center",
+        "race": "zerg",
+        "abbreviation": "ICC",
+        "category": "tactical",
+        "gas_cost": 30,
+        "is_unique": true,
+        "tags": ["Zerg", "Stukov's Forces"],
+        "slots": {
+            "elite": 1
+        }
+    },
+    {
+        "slug": "accel-creep",
+        "name": "Accelerating Creep",
+        "race": "zerg",
+        "abbreviation": "ACR",
+        "category": "creep",
+        "gas_cost": 0,
+        "is_unique": true,
+        "tags": ["Zerg"],
+        "slots": {}
+    },
+    {
+        "slug": "malig-creep",
+        "name": "Malignant Creep",
+        "race": "zerg",
+        "abbreviation": "MCR",
+        "category": "creep",
+        "gas_cost": 10,
+        "is_unique": true,
+        "tags": ["Zerg", "Kerrigan's Swarm"],
+        "slots": {}
+    },
+    {
+        "slug": "react-creep",
+        "name": "Reactive Creep",
+        "race": "zerg",
+        "abbreviation": "RCR",
+        "category": "creep",
+        "gas_cost": 10,
+        "is_unique": true,
+        "tags": ["Zerg", "Zagara's Swarm"],
+        "slots": {}
+    },
+    {
+        "slug": "heal-path",
+        "name": "Healing Pathogen",
+        "race": "zerg",
+        "abbreviation": "HPA",
+        "category": "virus",
+        "gas_cost": 0,
+        "is_unique": true,
+        "tags": ["Zerg", "Stukov's Forces"],
+        "slots": {}
+    },
+    {
+        "slug": "weight-pust",
+        "name": "Weighted Pustule",
+        "race": "zerg",
+        "abbreviation": "WPU",
+        "category": "virus",
+        "gas_cost": 5,
+        "is_unique": true,
+        "tags": ["Zerg", "Stukov's Forces"],
+        "slots": {}
+    },
+    {
+        "slug": "hunger-inf",
+        "name": "Hungering Infestation",
+        "race": "zerg",
+        "abbreviation": "HIN",
+        "category": "virus",
+        "gas_cost": 10,
+        "is_unique": true,
+        "tags": ["Zerg", "Stukov's Forces"],
+        "slots": {}
+    },
+    {
+        "slug": "gateway",
+        "name": "Gateway",
+        "race": "protoss",
+        "abbreviation": "GTW",
+        "category": "tactical",
+        "gas_cost": 25,
+        "is_unique": false,
+        "tags": ["Protoss"],
+        "slots": {
+            "core": 1
+        }
+    },
+    {
+        "slug": "warp-gate",
+        "name": "Warp Gate",
+        "race": "protoss",
+        "abbreviation": "WGT",
+        "category": "tactical",
+        "gas_cost": 40,
+        "is_unique": true,
+        "tags": ["Protoss"],
+        "slots": {
+            "core": 2
+        }
+    },
+    {
+        "slug": "gate-chrono",
+        "name": "Gate Chronoboosted",
+        "race": "protoss",
+        "abbreviation": "GCB",
+        "category": "tactical",
+        "gas_cost": 35,
+        "is_unique": true,
+        "tags": ["Protoss"],
+        "slots": {
+            "core": 1,
+            "elite": 1
+        }
+    },
+    {
+        "slug": "observer",
+        "name": "Observer",
+        "race": "protoss",
+        "abbreviation": "OBS",
+        "category": "tactical",
+        "gas_cost": 25,
+        "is_unique": true,
+        "tags": ["Protoss"],
+        "slots": {
+            "support": 1
+        }
+    },
+    {
+        "slug": "nexus",
+        "name": "Nexus",
+        "race": "protoss",
+        "abbreviation": "NEX",
+        "category": "tactical",
+        "gas_cost": 40,
+        "is_unique": true,
+        "tags": ["Protoss"],
+        "slots": {
+            "core": 2
+        }
+    },
+    {
+        "slug": "nexus-oc",
+        "name": "Overcharged Nexus",
+        "race": "protoss",
+        "abbreviation": "ONX",
+        "category": "tactical",
+        "gas_cost": 35,
+        "is_unique": true,
+        "tags": ["Protoss"],
+        "slots": {
+            "core": 1,
+            "elite": 1
+        }
+    },
+    {
+        "slug": "power-field",
+        "name": "Power Field",
+        "race": "protoss",
+        "abbreviation": "PWR",
+        "category": "tactical",
+        "gas_cost": 40,
+        "is_unique": true,
+        "tags": ["Protoss"],
+        "slots": {
+            "core": 1,
+            "elite": 1,
+            "hero": 1
+        }
+    },
+    {
+        "slug": "forge",
+        "name": "Forge",
+        "race": "protoss",
+        "abbreviation": "FRG",
+        "category": "tactical",
+        "gas_cost": 30,
+        "is_unique": false,
+        "tags": ["Protoss"],
+        "slots": {
+            "elite": 1
+        }
+    },
+    {
+        "slug": "warp-prism",
+        "name": "Warp Prism",
+        "race": "protoss",
+        "abbreviation": "WPR",
+        "category": "tactical",
+        "gas_cost": 35,
+        "is_unique": true,
+        "tags": ["Protoss"],
+        "slots": {
+            "core": 2
+        }
+    },
+    {
+        "slug": "twilight",
+        "name": "Twilight Council",
+        "race": "protoss",
+        "abbreviation": "TWC",
+        "category": "tactical",
+        "gas_cost": 40,
+        "is_unique": true,
+        "tags": ["Protoss"],
+        "slots": {
+            "support": 1,
+            "elite": 1
+        }
+    },
+    {
+        "slug": "robo",
+        "name": "Robotics Facility",
+        "race": "protoss",
+        "abbreviation": "ROB",
+        "category": "tactical",
+        "gas_cost": 35,
+        "is_unique": false,
+        "tags": ["Protoss"],
+        "slots": {
+            "elite": 2
+        }
+    },
+    {
+        "slug": "void-seeker",
+        "name": "Void Seeker",
+        "race": "protoss",
+        "abbreviation": "VSK",
+        "category": "tactical",
+        "gas_cost": 40,
+        "is_unique": true,
+        "tags": ["Protoss", "Nerazim"],
+        "slots": {
+            "core": 1
+        }
+    },
+    {
+        "slug": "templar-arch",
+        "name": "Templar Archives",
+        "race": "protoss",
+        "abbreviation": "TAR",
+        "category": "tactical",
+        "gas_cost": 40,
+        "is_unique": true,
+        "tags": ["Protoss"],
+        "slots": {
+            "support": 2
+        }
+    },
+    {
+        "slug": "robo-bay",
+        "name": "Robotics Support Bay",
+        "race": "protoss",
+        "abbreviation": "RSB",
+        "category": "tactical",
+        "gas_cost": 35,
+        "is_unique": true,
+        "tags": ["Protoss"],
+        "slots": {
+            "elite": 2
+        }
+    }
+]

@@ -1,0 +1,257 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\ArmyList;
+use App\Models\Unit;
+use App\Models\User;
+use Database\Seeders\CardCatalogSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+class ArmyListTest extends TestCase
+{
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->seed(CardCatalogSeeder::class);
+    }
+
+    public function test_guests_can_open_the_builder(): void
+    {
+        $this->get(route('armies.create'))
+            ->assertOk()
+            ->assertInertia(fn ($page) => $page
+                ->component('armies/Builder')
+                ->has('catalog.factions', 12)
+                ->has('catalog.units', 45)
+                ->where('armyList', null));
+    }
+
+    public function test_guests_cannot_save_a_list(): void
+    {
+        $this->post(route('armies.store'), $this->raynorsRaiders())
+            ->assertRedirect(route('login'));
+    }
+
+    public function test_the_rulebook_example_army_can_be_saved(): void
+    {
+        $user = User::factory()->create();
+
+        $this->actingAs($user)
+            ->post(route('armies.store'), $this->raynorsRaiders())
+            ->assertSessionHasNoErrors()
+            ->assertRedirect();
+
+        $armyList = ArmyList::query()->sole();
+
+        $this->assertSame($user->id, $armyList->user_id);
+        $this->assertSame(195, $armyList->gasUsed());
+        $this->assertSame(1870, $armyList->mineralsUsed());
+        $this->assertCount(6, $armyList->tacticalCards);
+        $this->assertCount(9, $armyList->units);
+        $this->assertCount(2, $armyList->units[0]->upgrades);
+    }
+
+    public function test_the_saved_list_loads_back_into_the_builder_unchanged(): void
+    {
+        $user = User::factory()->create();
+        $payload = $this->raynorsRaiders();
+
+        $this->actingAs($user)->post(route('armies.store'), $payload);
+
+        $this->actingAs($user)
+            ->get(route('armies.edit', ArmyList::query()->sole()))
+            ->assertOk()
+            ->assertInertia(fn ($page) => $page
+                ->component('armies/Builder')
+                ->where('armyList.faction', $payload['faction'])
+                ->where('armyList.tactical_cards', $payload['tactical_cards'])
+                ->where('armyList.units', $payload['units'])
+                ->where('armyList.missions', $payload['missions'])
+                ->where('armyList.deployments', $payload['deployments']));
+    }
+
+    public function test_gas_above_the_limit_is_rejected(): void
+    {
+        $payload = $this->raynorsRaiders();
+        $payload['tactical_cards'][] = 'barracks';
+
+        $this->actingAs(User::factory()->create())
+            ->post(route('armies.store'), $payload)
+            ->assertSessionHasErrors(['tactical_cards' => 'Tactical cards cost 225 vespene gas; the limit is 200.']);
+    }
+
+    public function test_unique_tactical_cards_cannot_be_taken_twice(): void
+    {
+        $payload = $this->raynorsRaiders();
+        $payload['tactical_cards'] = ['academy', 'academy'];
+
+        $this->actingAs(User::factory()->create())
+            ->post(route('armies.store'), $payload)
+            ->assertSessionHasErrors(['tactical_cards' => 'Academy is Unique: only one copy is allowed.']);
+    }
+
+    public function test_cards_need_every_tag_of_the_faction(): void
+    {
+        $payload = $this->raynorsRaiders();
+        $payload['faction'] = 'terran-armed';
+        $payload['units'][] = $this->unit('rr-marine');
+
+        $this->actingAs(User::factory()->create())
+            ->post(route('armies.store'), $payload)
+            ->assertSessionHasErrors(['units.9.unit' => "Raynor's Raiders (Marine) needs the Raynor's Raiders faction tag."]);
+    }
+
+    public function test_units_must_fit_their_army_slots(): void
+    {
+        $payload = $this->raynorsRaiders();
+        $payload['tactical_cards'] = ['barracks', 'factory', 'academy'];
+
+        $this->actingAs(User::factory()->create())
+            ->post(route('armies.store'), $payload)
+            ->assertSessionHasErrors(['units' => 'Units fill 8 core slots; only 4 are available.']);
+    }
+
+    public function test_zerg_swarm_factions_must_take_exactly_one_creep_card(): void
+    {
+        $payload = [
+            'name' => 'Swarm',
+            'faction' => 'kerrigans-swarm',
+            'scale' => 'skirmish',
+            'tactical_cards' => ['evo', 'spawning-pool'],
+            'units' => [$this->unit('zergling'), $this->unit('kerrigan')],
+            'missions' => ['supply-drop', 'frontlines'],
+            'deployments' => ['agria-valley', 'dirt-side'],
+        ];
+
+        $this->actingAs(User::factory()->create())
+            ->post(route('armies.store'), $payload)
+            ->assertSessionHasErrors(['tactical_cards' => "Kerrigan's Swarm must include exactly 1 Creep card."]);
+
+        $payload['tactical_cards'][] = 'malig-creep';
+
+        $this->actingAs(User::factory()->create())
+            ->post(route('armies.store'), $payload)
+            ->assertSessionHasNoErrors();
+    }
+
+    public function test_deployments_must_match_the_engagement_scale(): void
+    {
+        $payload = $this->raynorsRaiders();
+        $payload['deployments'] = ['acropolis', 'dirt-side'];
+
+        $this->actingAs(User::factory()->create())
+            ->post(route('armies.store'), $payload)
+            ->assertSessionHasErrors(['deployments' => 'Dirt Side is a Skirmish layout.']);
+    }
+
+    public function test_exactly_two_missions_are_required(): void
+    {
+        $payload = $this->raynorsRaiders();
+        $payload['missions'] = ['supply-drop'];
+
+        $this->actingAs(User::factory()->create())
+            ->post(route('armies.store'), $payload)
+            ->assertSessionHasErrors(['missions' => 'Bring 2 different Mission cards.']);
+    }
+
+    public function test_users_cannot_open_or_change_someone_elses_list(): void
+    {
+        $owner = User::factory()->create();
+        $this->actingAs($owner)->post(route('armies.store'), $this->raynorsRaiders());
+        $armyList = ArmyList::query()->sole();
+
+        $intruder = User::factory()->create();
+
+        $this->actingAs($intruder)->get(route('armies.edit', $armyList))->assertForbidden();
+        $this->actingAs($intruder)->put(route('armies.update', $armyList), $this->raynorsRaiders())->assertForbidden();
+        $this->actingAs($intruder)->delete(route('armies.destroy', $armyList))->assertForbidden();
+    }
+
+    public function test_a_list_can_be_updated_and_deleted(): void
+    {
+        $user = User::factory()->create();
+        $this->actingAs($user)->post(route('armies.store'), $this->raynorsRaiders());
+        $armyList = ArmyList::query()->sole();
+
+        $payload = $this->raynorsRaiders();
+        $payload['name'] = 'Smaller raid';
+        array_pop($payload['units']);
+
+        $this->actingAs($user)
+            ->put(route('armies.update', $armyList), $payload)
+            ->assertSessionHasNoErrors()
+            ->assertRedirect(route('armies.edit', $armyList));
+
+        $armyList->refresh();
+        $this->assertSame('Smaller raid', $armyList->name);
+        $this->assertCount(8, $armyList->units);
+
+        $this->actingAs($user)
+            ->delete(route('armies.destroy', $armyList))
+            ->assertRedirect(route('dashboard'));
+
+        $this->assertModelMissing($armyList);
+    }
+
+    public function test_the_dashboard_lists_the_users_armies(): void
+    {
+        $user = User::factory()->create();
+        $this->actingAs($user)->post(route('armies.store'), $this->raynorsRaiders());
+
+        $this->actingAs($user)
+            ->get(route('dashboard'))
+            ->assertInertia(fn ($page) => $page
+                ->component('armies/Index')
+                ->has('armyLists', 1)
+                ->where('armyLists.0.minerals.used', 1870)
+                ->where('armyLists.0.is_valid', true));
+    }
+
+    /**
+     * The Raynor's Raiders army from the rulebook army building example (p. 75), with Cost Table 11.2026 prices.
+     *
+     * @return array<string, mixed>
+     */
+    private function raynorsRaiders(): array
+    {
+        return [
+            'name' => "Raynor's Raiders",
+            'faction' => 'raynors-raiders',
+            'scale' => 'standard',
+            'tactical_cards' => ['barracks', 'barracks-proxy', 'factory', 'orbital-command', 'academy', 'engineering-bay'],
+            'units' => [
+                $this->unit('marine', 1, ['Combat Shield', 'Grenades – Frag']),
+                $this->unit('marine', 1),
+                $this->unit('marine', 0, ['AGG-12', 'Rocket Launcher']),
+                $this->unit('marauder', 1),
+                $this->unit('marauder', 0),
+                $this->unit('raynor'),
+                $this->unit('medic', 0, ['Stabilizer Medpacks']),
+                $this->unit('medic'),
+                $this->unit('goliath'),
+            ],
+            'missions' => ['supply-drop', 'gather'],
+            'deployments' => ['acropolis', 'proving-grounds'],
+        ];
+    }
+
+    /**
+     * @param  list<string>  $upgrades
+     * @return array{unit: string, composition: int, upgrades: list<int>}
+     */
+    private function unit(string $slug, int $composition = 0, array $upgrades = []): array
+    {
+        $unit = Unit::query()->with(['compositions', 'upgrades'])->where('slug', $slug)->sole();
+
+        return [
+            'unit' => $slug,
+            'composition' => $unit->compositions[$composition]->id,
+            'upgrades' => $unit->upgrades->whereIn('name', $upgrades)->modelKeys(),
+        ];
+    }
+}

@@ -1,0 +1,917 @@
+import { router, usePage } from '@inertiajs/vue3';
+import { useStorage } from '@vueuse/core';
+import { computed, inject, provide, reactive, ref, watch } from 'vue';
+import type { InjectionKey, Ref } from 'vue';
+import {
+    store as storeArmyList,
+    update as updateArmyList,
+} from '@/actions/App/Http/Controllers/ArmyListController';
+import { createArmyRules } from '@/lib/armyRules';
+import { login } from '@/routes';
+import { RACES } from '@/types/army';
+import type {
+    ArmyDraft,
+    ArmySlot,
+    BuilderStep,
+    Catalog,
+    EngagementScale,
+    Race,
+    SavedArmyList,
+} from '@/types/army';
+
+export const HOTKEYS = [
+    'Q',
+    'W',
+    'E',
+    'R',
+    'T',
+    'A',
+    'S',
+    'D',
+    'F',
+    'G',
+    'Z',
+    'X',
+    'C',
+    'V',
+    'B',
+];
+export const STEPS: { key: BuilderStep; label: string; hotkey: string }[] = [
+    { key: 'faction', label: 'Faction', hotkey: 'F1' },
+    { key: 'buildings', label: 'Buildings', hotkey: 'F2' },
+    { key: 'recruit', label: 'Recruit', hotkey: 'F3' },
+    { key: 'scenario', label: 'Scenario', hotkey: 'F4' },
+];
+
+/** Cells 0-12 hold cards; 13 (V) pages or switches; 14 (B) moves on. */
+const CARDS_PER_PAGE = 13;
+
+export type CommandIcon =
+    | Race
+    | ArmySlot
+    | 'faction'
+    | 'building'
+    | 'scale'
+    | 'squad'
+    | 'upgrade'
+    | 'mission'
+    | 'map';
+
+export type Command = {
+    label: string;
+    title: string;
+    icon?: CommandIcon;
+    description?: string;
+    error?: string | null;
+    cost?: { minerals?: number; gas?: number };
+    count?: number;
+    slot?: ArmySlot;
+    active?: boolean;
+    blocked?: boolean;
+    locked?: boolean;
+    variant?: 'nav' | 'back';
+    run: () => void;
+};
+
+export type Selection =
+    | { kind: 'card'; index: number }
+    | { kind: 'unit'; index: number }
+    | { kind: 'mission'; slug: string }
+    | { kind: 'deployment'; slug: string };
+
+const DRAFT_KEY = 'army-builder:draft';
+
+export function useArmyBuilder(catalog: Catalog, saved: SavedArmyList | null) {
+    const rules = createArmyRules(catalog);
+    const page = usePage();
+
+    const defaultDraft = (): ArmyDraft => ({
+        name: 'New army',
+        faction: catalog.factions[0].slug,
+        scale: 'standard',
+        tactical_cards: [],
+        units: [],
+        missions: [],
+        deployments: [],
+    });
+
+    /** New lists survive a reload (and the trip to the login page) in localStorage. */
+    const draft: Ref<ArmyDraft> = saved
+        ? ref(structuredClone({ ...saved }))
+        : useStorage<ArmyDraft>(DRAFT_KEY, defaultDraft(), localStorage, {
+              mergeDefaults: true,
+          });
+
+    sanitise(draft.value);
+
+    const state = reactive({
+        step: (saved ? 'recruit' : 'faction') as BuilderStep,
+        selection: null as Selection | null,
+        page: 0,
+        unitMode: false,
+        scenarioTab: 'mission' as 'mission' | 'deployment',
+        saving: false,
+        serverErrors: [] as string[],
+        flash: null as number | null,
+    });
+
+    const toastMessage = ref<{ text: string; ok: boolean } | null>(null);
+    let toastTimer: ReturnType<typeof setTimeout> | undefined;
+
+    function toast(text: string, ok = false): void {
+        toastMessage.value = { text, ok };
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => (toastMessage.value = null), 1800);
+    }
+
+    /** Drop anything a stored draft references that is no longer in the catalog. */
+    function sanitise(d: ArmyDraft): void {
+        if (!rules.factions.has(d.faction)) {
+            Object.assign(d, defaultDraft());
+        }
+
+        d.tactical_cards = d.tactical_cards.filter((slug) =>
+            rules.cards.has(slug),
+        );
+        d.units = d.units.filter(
+            (u) =>
+                rules.units.has(u.unit) && rules.composition(u) !== undefined,
+        );
+        d.missions = d.missions.filter((slug) => rules.missions.has(slug));
+        d.deployments = d.deployments.filter((slug) =>
+            rules.deployments.has(slug),
+        );
+    }
+
+    const faction = computed(() => rules.faction(draft.value));
+    const race = computed(() => faction.value.race);
+    const limits = computed(() => rules.limits(draft.value));
+    const gasUsed = computed(() => rules.gasUsed(draft.value));
+    const mineralsUsed = computed(() => rules.mineralsUsed(draft.value));
+    const slots = computed(() => rules.slots(draft.value));
+    const unitsWithoutSlot = computed(() =>
+        rules.unitsWithoutSlot(draft.value),
+    );
+    const requirement = computed(() => rules.requirement(draft.value));
+    const errors = computed(() => rules.errors(draft.value));
+
+    const selectedUnit = computed(() =>
+        state.selection?.kind === 'unit'
+            ? draft.value.units[state.selection.index]
+            : undefined,
+    );
+
+    watch(
+        () => state.step,
+        () => {
+            state.page = 0;
+            state.unitMode = false;
+            state.selection = null;
+        },
+    );
+
+    // ---------------------------------------------------------------- actions
+
+    function goTo(step: BuilderStep): void {
+        state.step = step;
+    }
+
+    function setRace(value: Race): void {
+        if (race.value === value) {
+            return;
+        }
+
+        const first = catalog.factions.find((f) => f.race === value)!;
+
+        if (draft.value.tactical_cards.length || draft.value.units.length) {
+            toast('Army cleared: new race selected');
+        }
+
+        Object.assign(draft.value, {
+            faction: first.slug,
+            tactical_cards: [],
+            units: [],
+        });
+    }
+
+    function setFaction(slug: string): void {
+        if (draft.value.faction === slug) {
+            return;
+        }
+
+        draft.value.faction = slug;
+        const f = faction.value;
+        const before =
+            draft.value.tactical_cards.length + draft.value.units.length;
+
+        draft.value.tactical_cards = draft.value.tactical_cards.filter(
+            (s) =>
+                rules.cardBlock(
+                    { ...draft.value, tactical_cards: [] },
+                    rules.card(s),
+                ) === null,
+        );
+        draft.value.units = draft.value.units.filter((u) => {
+            const tags = rules.unit(u.unit).tags;
+
+            return tags.every((t) => f.tags.includes(t));
+        });
+
+        const removed =
+            before -
+            draft.value.tactical_cards.length -
+            draft.value.units.length;
+
+        if (removed > 0) {
+            toast(`${removed} card(s) removed: not allowed for ${f.name}`);
+        }
+    }
+
+    function setScale(scale: EngagementScale): void {
+        draft.value.scale = scale;
+        const kept = draft.value.deployments.filter(
+            (slug) => rules.deployments.get(slug)!.scale === scale,
+        );
+
+        if (kept.length !== draft.value.deployments.length) {
+            toast('Deployment cards removed: other scale');
+            draft.value.deployments = kept;
+        } else if (gasUsed.value > limits.value.gas) {
+            toast(
+                `Over the vespene gas limit (${gasUsed.value}/${limits.value.gas})`,
+            );
+        } else if (mineralsUsed.value > limits.value.minerals) {
+            toast(
+                `Over the mineral limit (${mineralsUsed.value}/${limits.value.minerals})`,
+            );
+        }
+    }
+
+    function addCard(slug: string): void {
+        const reason = rules.cardBlock(draft.value, rules.card(slug));
+
+        if (reason) {
+            return toast(reason);
+        }
+
+        draft.value.tactical_cards.push(slug);
+        state.selection = {
+            kind: 'card',
+            index: draft.value.tactical_cards.length - 1,
+        };
+    }
+
+    function addUnit(slug: string): void {
+        const unit = rules.unit(slug);
+        const reason = rules.unitBlock(draft.value, unit);
+
+        if (reason) {
+            return toast(reason);
+        }
+
+        // Largest composition that still fits the slots and minerals, else the smallest.
+        const slot = slots.value[unit.army_slot];
+        const free = limits.value.minerals - mineralsUsed.value;
+        const fitting = unit.compositions.filter(
+            (c) => slot.used + c.supply <= slot.total && c.mineral_cost <= free,
+        );
+        const composition = fitting[0] ?? unit.compositions[0];
+
+        draft.value.units.push({
+            unit: slug,
+            composition: composition.id,
+            upgrades: [],
+        });
+        state.selection = { kind: 'unit', index: draft.value.units.length - 1 };
+    }
+
+    function setComposition(compositionId: number): void {
+        const entry = selectedUnit.value;
+
+        if (!entry || entry.composition === compositionId) {
+            return;
+        }
+
+        const previous = entry.composition;
+        const before = { minerals: mineralsUsed.value, slots: slots.value };
+        entry.composition = compositionId;
+        const slot = slots.value[rules.unit(entry.unit).army_slot];
+
+        if (
+            slot.used > slot.total &&
+            slot.used > before.slots[rules.unit(entry.unit).army_slot].used
+        ) {
+            entry.composition = previous;
+
+            return toast(
+                `Not enough ${rules.unit(entry.unit).army_slot} slots.`,
+            );
+        }
+
+        if (
+            mineralsUsed.value > limits.value.minerals &&
+            mineralsUsed.value > before.minerals
+        ) {
+            entry.composition = previous;
+
+            return toast('Not enough minerals.');
+        }
+    }
+
+    function toggleUpgrade(upgradeId: number): void {
+        const entry = selectedUnit.value;
+
+        if (!entry) {
+            return;
+        }
+
+        const index = entry.upgrades.indexOf(upgradeId);
+
+        if (index >= 0) {
+            entry.upgrades.splice(index, 1);
+
+            return;
+        }
+
+        entry.upgrades.push(upgradeId);
+
+        if (mineralsUsed.value > limits.value.minerals) {
+            entry.upgrades.pop();
+            toast('Not enough minerals.');
+        }
+    }
+
+    function toggleScenarioCard(
+        kind: 'mission' | 'deployment',
+        slug: string,
+    ): void {
+        const list =
+            kind === 'mission' ? draft.value.missions : draft.value.deployments;
+        const label = kind === 'mission' ? 'Mission' : 'Deployment';
+        const index = list.indexOf(slug);
+
+        if (index >= 0) {
+            list.splice(index, 1);
+            state.selection = null;
+
+            return;
+        }
+
+        if (
+            kind === 'deployment' &&
+            rules.deployments.get(slug)!.scale !== draft.value.scale
+        ) {
+            return toast(
+                `That side is for ${catalog.scales[rules.deployments.get(slug)!.scale].name} games.`,
+            );
+        }
+
+        if (list.length >= 2) {
+            return toast(`You bring 2 ${label} cards. Remove one first.`);
+        }
+
+        list.push(slug);
+        state.selection = { kind, slug };
+    }
+
+    function removeSelected(): void {
+        const selection = state.selection;
+
+        if (!selection) {
+            return;
+        }
+
+        if (selection.kind === 'card') {
+            draft.value.tactical_cards.splice(selection.index, 1);
+
+            if (unitsWithoutSlot.value.size > 0) {
+                toast('Slots over capacity: some units no longer fit');
+            }
+        } else if (selection.kind === 'unit') {
+            draft.value.units.splice(selection.index, 1);
+        } else {
+            return toggleScenarioCard(selection.kind, selection.slug);
+        }
+
+        state.selection = null;
+        state.unitMode = false;
+    }
+
+    function select(selection: Selection | null): void {
+        const same =
+            JSON.stringify(selection) === JSON.stringify(state.selection);
+        state.selection = same ? null : selection;
+        state.unitMode = state.selection?.kind === 'unit';
+    }
+
+    function selectables(): Selection[] {
+        switch (state.step) {
+            case 'buildings':
+                return draft.value.tactical_cards.map((_, index) => ({
+                    kind: 'card',
+                    index,
+                }));
+            case 'recruit':
+                return draft.value.units.map((_, index) => ({
+                    kind: 'unit',
+                    index,
+                }));
+            case 'scenario':
+                return [
+                    ...draft.value.missions.map((slug) => ({
+                        kind: 'mission' as const,
+                        slug,
+                    })),
+                    ...draft.value.deployments.map((slug) => ({
+                        kind: 'deployment' as const,
+                        slug,
+                    })),
+                ];
+            default:
+                return [];
+        }
+    }
+
+    function cycleSelection(direction: 1 | -1): void {
+        const list = selectables();
+
+        if (!list.length) {
+            return;
+        }
+
+        const current = list.findIndex(
+            (s) => JSON.stringify(s) === JSON.stringify(state.selection),
+        );
+        state.selection =
+            list[(current + direction + list.length) % list.length];
+        state.unitMode = state.selection.kind === 'unit';
+    }
+
+    function back(): void {
+        if (state.unitMode || state.selection) {
+            state.selection = null;
+            state.unitMode = false;
+
+            return;
+        }
+
+        const index = STEPS.findIndex((s) => s.key === state.step);
+
+        if (index > 0) {
+            goTo(STEPS[index - 1].key);
+        }
+    }
+
+    function save(): void {
+        if (errors.value.length) {
+            return toast(errors.value[0]);
+        }
+
+        if (!page.props.auth.user) {
+            toast('Log in to save. Your army is kept in this browser.');
+            router.visit(login());
+
+            return;
+        }
+
+        state.saving = true;
+        const options = {
+            preserveScroll: true,
+            onError: (bag: Record<string, string>) => {
+                state.serverErrors = Object.values(bag);
+                toast(
+                    state.serverErrors[0] ??
+                        'The army list could not be saved.',
+                );
+            },
+            onSuccess: () => {
+                state.serverErrors = [];
+
+                if (!saved) {
+                    localStorage.removeItem(DRAFT_KEY);
+                }
+            },
+            onFinish: () => (state.saving = false),
+        };
+
+        if (saved) {
+            router.put(updateArmyList.url(saved.id), draft.value, options);
+        } else {
+            router.post(storeArmyList.url(), draft.value, options);
+        }
+    }
+
+    // ----------------------------------------------------------- command card
+
+    function paged<T>(list: T[]): { items: T[]; pages: number; page: number } {
+        const pages = Math.max(1, Math.ceil(list.length / CARDS_PER_PAGE));
+        const current = Math.min(state.page, pages - 1);
+
+        return {
+            items: list.slice(
+                current * CARDS_PER_PAGE,
+                (current + 1) * CARDS_PER_PAGE,
+            ),
+            pages,
+            page: current,
+        };
+    }
+
+    const pageCommand = (
+        pages: number,
+        current: number,
+        label: string,
+    ): Command => ({
+        label: `PG ${current + 1}/${pages}`,
+        title: `More ${label}`,
+        variant: 'nav',
+        run: () => (state.page = (current + 1) % pages),
+    });
+
+    const backCommand = (step: BuilderStep, title: string): Command => ({
+        label: 'BACK',
+        title,
+        description: 'Esc',
+        variant: 'back',
+        run: () => goTo(step),
+    });
+
+    function factionCommands(cells: (Command | null)[]): void {
+        RACES.forEach((r, i) => {
+            cells[i] = {
+                label: r.charAt(0).toUpperCase(),
+                title: r.charAt(0).toUpperCase() + r.slice(1),
+                icon: r,
+                active: race.value === r,
+                run: () => setRace(r),
+            };
+        });
+
+        catalog.factions
+            .filter((f) => f.race === race.value)
+            .forEach((f, i) => {
+                cells[5 + i] = {
+                    label: f.abbreviation,
+                    title: `${f.name} (faction card)`,
+                    icon: 'faction',
+                    active: draft.value.faction === f.slug,
+                    description: `Tags: ${f.tags.join(', ')}`,
+                    run: () => setFaction(f.slug),
+                };
+            });
+
+        (Object.keys(catalog.scales) as EngagementScale[]).forEach(
+            (scale, i) => {
+                const info = catalog.scales[scale];
+                cells[10 + i] = {
+                    label: info.minerals >= 2000 ? '2K' : '1K',
+                    title: `${info.name} game`,
+                    icon: 'scale',
+                    active: draft.value.scale === scale,
+                    cost: { minerals: info.minerals, gas: info.gas },
+                    description: `Up to ${info.minerals} minerals and ${info.gas} vespene gas.`,
+                    run: () => setScale(scale),
+                };
+            },
+        );
+
+        cells[14] = {
+            label: 'NEXT',
+            title: 'Continue to buildings',
+            variant: 'nav',
+            run: () => goTo('buildings'),
+        };
+    }
+
+    function buildingCommands(cells: (Command | null)[]): void {
+        const required = faction.value.required_card?.category;
+        const available = catalog.tactical_cards
+            .filter(
+                (c) =>
+                    c.race === race.value &&
+                    rules
+                        .cardBlock({ ...draft.value, tactical_cards: [] }, c)
+                        ?.startsWith('Requires') !== true,
+            )
+            .filter((c) => c.category === 'tactical' || c.category === required)
+            .sort(
+                (a, b) =>
+                    Number(b.category === required) -
+                    Number(a.category === required),
+            );
+        const { items, pages, page: current } = paged(available);
+
+        items.forEach((c, i) => {
+            const count = draft.value.tactical_cards.filter(
+                (s) => s === c.slug,
+            ).length;
+            const reason = rules.cardBlock(draft.value, c);
+            cells[i] = {
+                label: c.abbreviation,
+                title: c.name + (c.is_unique ? ' · Unique' : ''),
+                icon: 'building',
+                count,
+                active: count > 0,
+                blocked: reason !== null && !(c.is_unique && count > 0),
+                cost: { gas: c.gas_cost },
+                description:
+                    c.category === 'tactical'
+                        ? undefined
+                        : `${c.category} card`,
+                error: reason,
+                run: () => addCard(c.slug),
+            };
+        });
+
+        cells[13] =
+            pages > 1
+                ? pageCommand(pages, current, 'cards')
+                : backCommand('faction', 'Back to faction');
+        cells[14] = {
+            label: 'NEXT',
+            title: 'Continue to recruit',
+            variant: 'nav',
+            error:
+                requirement.value && !requirement.value.met
+                    ? `${faction.value.name} must include exactly ${requirement.value.count} ${requirement.value.category} card.`
+                    : null,
+            run: () =>
+                requirement.value && !requirement.value.met
+                    ? toast(
+                          `${faction.value.name} must include exactly ${requirement.value.count} ${requirement.value.category} card.`,
+                      )
+                    : goTo('recruit'),
+        };
+    }
+
+    function unitModeCommands(cells: (Command | null)[]): void {
+        const entry = selectedUnit.value!;
+        const unit = rules.unit(entry.unit);
+        const position = unit.compositions.findIndex(
+            (c) => c.id === entry.composition,
+        );
+
+        unit.compositions.forEach((c, i) => {
+            cells[i] = {
+                label: `${c.models}×`,
+                title: `${c.models} models · supply ${c.supply}`,
+                icon: 'squad',
+                active: entry.composition === c.id,
+                cost: { minerals: c.mineral_cost },
+                description: `Fills ${c.supply} ${unit.army_slot} slot(s).`,
+                run: () => setComposition(c.id),
+            };
+        });
+
+        unit.upgrades.slice(0, 8).forEach((u, i) => {
+            const words = u.name.split(/[\s–]+/);
+            cells[5 + i] = {
+                label: (words.length > 1
+                    ? words.map((w) => w[0]).join('')
+                    : u.name
+                )
+                    .slice(0, 3)
+                    .toUpperCase(),
+                title: u.name + (u.is_specialist ? ' (Specialist)' : ''),
+                icon: 'upgrade',
+                active: entry.upgrades.includes(u.id),
+                cost: { minerals: u.costs[position] ?? u.costs[0] },
+                description: u.replaces
+                    ? `Replaces: ${u.replaces}`
+                    : 'Applies to every model in the unit.',
+                run: () => toggleUpgrade(u.id),
+            };
+        });
+
+        cells[13] = {
+            label: 'DEL',
+            title: 'Dismiss unit',
+            description: 'Delete',
+            variant: 'back',
+            run: removeSelected,
+        };
+        cells[14] = {
+            label: 'DONE',
+            title: 'Back to the unit list',
+            description: 'Esc',
+            variant: 'nav',
+            run: () => {
+                state.unitMode = false;
+                state.selection = null;
+            },
+        };
+    }
+
+    function recruitCommands(cells: (Command | null)[]): void {
+        const f = faction.value;
+        const available = catalog.units.filter(
+            (u) =>
+                u.race === race.value &&
+                u.tags.every((t) => f.tags.includes(t)),
+        );
+        const { items, pages, page: current } = paged(available);
+
+        items.forEach((u, i) => {
+            const count = draft.value.units.filter(
+                (e) => e.unit === u.slug,
+            ).length;
+            const reason = rules.unitBlock(draft.value, u);
+            cells[i] = {
+                label: u.abbreviation,
+                title: u.name + (u.is_unique ? ' · Unique' : ''),
+                icon: u.army_slot,
+                slot: u.army_slot,
+                count,
+                active: count > 0,
+                blocked: reason !== null && !(u.is_unique && count > 0),
+                cost: { minerals: u.compositions[0].mineral_cost },
+                description: `${u.army_slot.toUpperCase()} · ${u.compositions
+                    .map(
+                        (c) =>
+                            `${c.models} models (${c.supply} slot${c.supply > 1 ? 's' : ''}) ${c.mineral_cost}`,
+                    )
+                    .join(' / ')}`,
+                error: reason,
+                run: () => addUnit(u.slug),
+            };
+        });
+
+        cells[13] =
+            pages > 1
+                ? pageCommand(pages, current, 'units')
+                : backCommand('buildings', 'Back to buildings');
+        cells[14] = {
+            label: 'NEXT',
+            title: 'Continue to scenario',
+            variant: 'nav',
+            run: () => goTo('scenario'),
+        };
+    }
+
+    function scenarioCommands(cells: (Command | null)[]): void {
+        if (state.scenarioTab === 'mission') {
+            catalog.missions.forEach((m, i) => {
+                const side = m.sides[draft.value.scale];
+                const active = draft.value.missions.includes(m.slug);
+                cells[i] = {
+                    label: m.abbreviation,
+                    title: `${m.name} (mission)`,
+                    icon: 'mission',
+                    active,
+                    blocked: !active && draft.value.missions.length >= 2,
+                    description: side
+                        ? `Starting supply ${side.starting_supply}, +${side.supply_per_round} per round, ${side.game_length} rounds.`
+                        : undefined,
+                    error:
+                        !active && draft.value.missions.length >= 2
+                            ? 'You bring 2 Mission cards. Remove one first.'
+                            : null,
+                    run: () => toggleScenarioCard('mission', m.slug),
+                };
+            });
+        } else {
+            catalog.deployments
+                .filter((d) => d.scale === draft.value.scale)
+                .forEach((d, i) => {
+                    const active = draft.value.deployments.includes(d.slug);
+                    cells[i] = {
+                        label: d.abbreviation,
+                        title: `${d.name} (deployment)`,
+                        icon: 'map',
+                        active,
+                        blocked: !active && draft.value.deployments.length >= 2,
+                        description: `${d.markers} mission markers.`,
+                        error:
+                            !active && draft.value.deployments.length >= 2
+                                ? 'You bring 2 Deployment cards. Remove one first.'
+                                : null,
+                        run: () => toggleScenarioCard('deployment', d.slug),
+                    };
+                });
+        }
+
+        const toDeployments = state.scenarioTab === 'mission';
+        cells[13] = {
+            label: toDeployments ? 'DEPLY' : 'MISSN',
+            title: toDeployments
+                ? `Show deployment cards (${draft.value.deployments.length}/2)`
+                : `Show mission cards (${draft.value.missions.length}/2)`,
+            variant: 'nav',
+            run: () =>
+                (state.scenarioTab = toDeployments ? 'deployment' : 'mission'),
+        };
+        cells[14] = {
+            label: state.saving ? '…' : 'SAVE',
+            title: 'Save army list',
+            variant: 'nav',
+            error: errors.value[0] ?? null,
+            run: save,
+        };
+    }
+
+    const commands = computed<(Command | null)[]>(() => {
+        const cells: (Command | null)[] = Array(15).fill(null);
+
+        switch (state.step) {
+            case 'faction':
+                factionCommands(cells);
+                break;
+            case 'buildings':
+                buildingCommands(cells);
+                break;
+            case 'recruit':
+                if (state.unitMode && selectedUnit.value) {
+                    unitModeCommands(cells);
+                } else {
+                    recruitCommands(cells);
+                }
+                break;
+            case 'scenario':
+                scenarioCommands(cells);
+                break;
+        }
+
+        return cells;
+    });
+
+    let flashTimer: ReturnType<typeof setTimeout> | undefined;
+
+    /** Run a command card cell, flashing the button like a keypress in the game. */
+    function runCommand(index: number): void {
+        const command = commands.value[index];
+
+        if (!command) {
+            return;
+        }
+
+        state.flash = index;
+        clearTimeout(flashTimer);
+        flashTimer = setTimeout(() => (state.flash = null), 250);
+        command.run();
+    }
+
+    function runHotkey(key: string): void {
+        const index = HOTKEYS.indexOf(key.toUpperCase());
+
+        if (index >= 0) {
+            runCommand(index);
+        }
+    }
+
+    return {
+        catalog,
+        rules,
+        draft,
+        state,
+        toastMessage,
+        faction,
+        race,
+        limits,
+        gasUsed,
+        mineralsUsed,
+        slots,
+        unitsWithoutSlot,
+        requirement,
+        errors,
+        selectedUnit,
+        commands,
+        goTo,
+        setRace,
+        setFaction,
+        setScale,
+        addCard,
+        addUnit,
+        setComposition,
+        toggleUpgrade,
+        toggleScenarioCard,
+        removeSelected,
+        select,
+        cycleSelection,
+        back,
+        save,
+        runCommand,
+        runHotkey,
+        toast,
+    };
+}
+
+export type ArmyBuilder = ReturnType<typeof useArmyBuilder>;
+
+const builderKey: InjectionKey<ArmyBuilder> = Symbol('army-builder');
+
+export function provideArmyBuilder(builder: ArmyBuilder): void {
+    provide(builderKey, builder);
+}
+
+/** The builder provided by pages/armies/Builder.vue. */
+export function useBuilder(): ArmyBuilder {
+    const builder = inject(builderKey);
+
+    if (!builder) {
+        throw new Error(
+            'useBuilder() must be used inside the army builder page.',
+        );
+    }
+
+    return builder;
+}

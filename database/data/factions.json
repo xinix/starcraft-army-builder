@@ -1,0 +1,175 @@
+[
+    {
+        "slug": "terran-armed",
+        "name": "Terran Armed Forces",
+        "race": "terran",
+        "abbreviation": "TAF",
+        "tags": ["Terran"],
+        "slots": {
+            "core": 3,
+            "elite": 1,
+            "support": 1,
+            "air": 1
+        },
+        "required_card_category": null,
+        "required_card_count": null
+    },
+    {
+        "slug": "raynors-raiders",
+        "name": "Raynor's Raiders",
+        "race": "terran",
+        "abbreviation": "RR",
+        "tags": ["Terran", "Raynor's Raiders"],
+        "slots": {
+            "core": 3,
+            "hero": 1,
+            "support": 1,
+            "air": 1
+        },
+        "required_card_category": null,
+        "required_card_count": null
+    },
+    {
+        "slug": "nova-covert",
+        "name": "Nova Covert Ops",
+        "race": "terran",
+        "abbreviation": "NCO",
+        "tags": ["Terran", "Nova Covert Ops"],
+        "slots": {
+            "core": 3,
+            "elite": 1,
+            "support": 1,
+            "hero": 1
+        },
+        "required_card_category": null,
+        "required_card_count": null
+    },
+    {
+        "slug": "zerg-swarm",
+        "name": "Zerg Swarm",
+        "race": "zerg",
+        "abbreviation": "ZS",
+        "tags": ["Zerg"],
+        "slots": {
+            "core": 3,
+            "elite": 1,
+            "support": 1,
+            "air": 1
+        },
+        "required_card_category": "creep",
+        "required_card_count": 1
+    },
+    {
+        "slug": "kerrigans-swarm",
+        "name": "Kerrigan's Swarm",
+        "race": "zerg",
+        "abbreviation": "KS",
+        "tags": ["Zerg", "Kerrigan's Swarm"],
+        "slots": {
+            "core": 3,
+            "elite": 2,
+            "hero": 1
+        },
+        "required_card_category": "creep",
+        "required_card_count": 1
+    },
+    {
+        "slug": "zagaras-swarm",
+        "name": "Zagara's Swarm",
+        "race": "zerg",
+        "abbreviation": "ZGS",
+        "tags": ["Zerg", "Zagara's Swarm"],
+        "slots": {
+            "core": 4,
+            "support": 1,
+            "hero": 1
+        },
+        "required_card_category": "creep",
+        "required_card_count": 1
+    },
+    {
+        "slug": "stukovs-forces",
+        "name": "Stukov's Forces",
+        "race": "zerg",
+        "abbreviation": "SF",
+        "tags": ["Zerg", "Stukov's Forces"],
+        "slots": {
+            "core": 4,
+            "elite": 2,
+            "hero": 1
+        },
+        "required_card_category": "virus",
+        "required_card_count": 1
+    },
+    {
+        "slug": "daelaam",
+        "name": "Daelaam",
+        "race": "protoss",
+        "abbreviation": "DA",
+        "tags": ["Protoss"],
+        "slots": {
+            "core": 3,
+            "elite": 1,
+            "support": 1,
+            "air": 1
+        },
+        "required_card_category": null,
+        "required_card_count": null
+    },
+    {
+        "slug": "khalai",
+        "name": "Khalai",
+        "race": "protoss",
+        "abbreviation": "KH",
+        "tags": ["Protoss", "Khalai"],
+        "slots": {
+            "core": 3,
+            "elite": 2,
+            "hero": 1
+        },
+        "required_card_category": null,
+        "required_card_count": null
+    },
+    {
+        "slug": "nerazim",
+        "name": "Nerazim",
+        "race": "protoss",
+        "abbreviation": "NZ",
+        "tags": ["Protoss", "Nerazim"],
+        "slots": {
+            "core": 2,
+            "elite": 3,
+            "hero": 1
+        },
+        "required_card_category": null,
+        "required_card_count": null
+    },
+    {
+        "slug": "templar-caste",
+        "name": "Templar Caste",
+        "race": "protoss",
+        "abbreviation": "TC",
+        "tags": ["Protoss", "Templar Caste"],
+        "slots": {
+            "core": 3,
+            "support": 2,
+            "hero": 1
+        },
+        "required_card_category": null,
+        "required_card_count": null
+    },
+    {
+        "slug": "taldarim",
+        "name": "Tal'darim",
+        "race": "protoss",
+        "abbreviation": "TD",
+        "tags": ["Protoss", "Tal'darim"],
+        "slots": {
+            "core": 4,
+            "elite": 1,
+            "hero": 1
+        },
+        "required_card_category": null,
+        "required_card_count": null
+    }
+]

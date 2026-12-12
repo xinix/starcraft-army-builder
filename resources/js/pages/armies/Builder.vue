@@ -1,0 +1,93 @@
+<script setup lang="ts">
+import { Head } from '@inertiajs/vue3';
+import { useEventListener } from '@vueuse/core';
+import BuilderTopBar from '@/components/builder/BuilderTopBar.vue';
+import CommandCard from '@/components/builder/CommandCard.vue';
+import SelectionPanel from '@/components/builder/SelectionPanel.vue';
+import SlotMatrix from '@/components/builder/SlotMatrix.vue';
+import ArmyBoard from '@/components/builder/steps/ArmyBoard.vue';
+import FactionStep from '@/components/builder/steps/FactionStep.vue';
+import ScenarioStep from '@/components/builder/steps/ScenarioStep.vue';
+import {
+    provideArmyBuilder,
+    STEPS,
+    useArmyBuilder,
+} from '@/composables/useArmyBuilder';
+import type { Catalog, SavedArmyList } from '@/types/army';
+
+const props = defineProps<{
+    catalog: Catalog;
+    armyList: SavedArmyList | null;
+}>();
+
+const builder = useArmyBuilder(props.catalog, props.armyList);
+provideArmyBuilder(builder);
+
+const { state, race, toastMessage } = builder;
+
+/** Keyboard control like the game: grid hotkeys, F1-F4 for steps, Tab to cycle, Del to remove, Esc to go back. */
+useEventListener(window, 'keydown', (event: KeyboardEvent) => {
+    const target = event.target as HTMLElement | null;
+
+    if (target?.closest('input, textarea, select')) {
+        return;
+    }
+
+    const step = STEPS.find((s) => s.hotkey === event.key);
+
+    if (step) {
+        event.preventDefault();
+        builder.goTo(step.key);
+    } else if (event.key === 'Tab') {
+        event.preventDefault();
+        builder.cycleSelection(event.shiftKey ? -1 : 1);
+    } else if (event.key === 'Delete' || event.key === 'Backspace') {
+        event.preventDefault();
+        builder.removeSelected();
+    } else if (event.key === 'Escape') {
+        builder.back();
+    } else if (
+        !event.ctrlKey &&
+        !event.metaKey &&
+        !event.altKey &&
+        event.key.length === 1
+    ) {
+        builder.runHotkey(event.key);
+    }
+});
+</script>
+
+<template>
+    <Head :title="armyList ? armyList.name : 'Army builder'" />
+
+    <div class="sc" :data-race="race">
+        <BuilderTopBar />
+
+        <main class="main">
+            <FactionStep v-if="state.step === 'faction'" />
+            <ScenarioStep v-else-if="state.step === 'scenario'" />
+            <ArmyBoard v-else />
+        </main>
+
+        <footer class="console">
+            <section class="cpanel cleft">
+                <SlotMatrix />
+            </section>
+            <section class="ccenter">
+                <SelectionPanel />
+            </section>
+            <section class="cpanel cright">
+                <CommandCard />
+            </section>
+        </footer>
+
+        <div
+            class="toast"
+            :class="{ show: toastMessage, ok: toastMessage?.ok }"
+            role="status"
+            aria-live="polite"
+        >
+            {{ toastMessage?.text }}
+        </div>
+    </div>
+</template>

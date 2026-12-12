@@ -1,0 +1,71 @@
+<?php
+
+namespace App\Http\Requests;
+
+use App\Enums\EngagementScale;
+use App\Support\Army\ArmyValidator;
+use App\Support\Army\Roster;
+use Illuminate\Contracts\Validation\ValidationRule;
+use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
+use Illuminate\Validation\Validator;
+
+class SaveArmyListRequest extends FormRequest
+{
+    private ?Roster $roster = null;
+
+    /**
+     * Get the validation rules that apply to the request.
+     *
+     * @return array<string, ValidationRule|array<mixed>|string>
+     */
+    public function rules(): array
+    {
+        return [
+            'name' => ['required', 'string', 'max:80'],
+            'faction' => ['required', 'string', Rule::exists('factions', 'slug')],
+            'scale' => ['required', Rule::enum(EngagementScale::class)],
+            'tactical_cards' => ['present', 'array', 'max:30'],
+            'tactical_cards.*' => ['string', Rule::exists('tactical_cards', 'slug')],
+            'units' => ['present', 'array', 'max:40'],
+            'units.*.unit' => ['required', 'string', Rule::exists('units', 'slug')],
+            'units.*.composition' => ['required', 'integer'],
+            'units.*.upgrades' => ['present', 'array'],
+            'units.*.upgrades.*' => ['integer', 'distinct'],
+            'missions' => ['present', 'array'],
+            'missions.*' => ['string', 'distinct', Rule::exists('missions', 'slug')],
+            'deployments' => ['present', 'array'],
+            'deployments.*' => ['string', 'distinct', Rule::exists('deployments', 'slug')],
+        ];
+    }
+
+    /**
+     * Apply the army building rules once the payload itself is well-formed.
+     *
+     * @return array<int, callable(Validator): void>
+     */
+    public function after(): array
+    {
+        return [
+            function (Validator $validator): void {
+                if ($validator->errors()->isNotEmpty()) {
+                    return;
+                }
+
+                foreach (app(ArmyValidator::class)->validate($this->roster()) as $field => $messages) {
+                    foreach ($messages as $message) {
+                        $validator->errors()->add($field, $message);
+                    }
+                }
+            },
+        ];
+    }
+
+    public function roster(): Roster
+    {
+        /** @var array{faction: string, scale: string, tactical_cards?: list<string>, units?: list<array{unit: string, composition: int, upgrades?: list<int>}>, missions?: list<string>, deployments?: list<string>} $input */
+        $input = $this->safe()->except('name');
+
+        return $this->roster ??= Roster::fromInput($input);
+    }
+}

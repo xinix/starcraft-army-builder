@@ -1,0 +1,1324 @@
+[
+    {
+        "slug": "marine",
+        "name": "Marine",
+        "race": "terran",
+        "abbreviation": "MAR",
+        "army_slot": "core",
+        "is_unique": false,
+        "tags": ["Terran"],
+        "compositions": [
+            {
+                "models": 6,
+                "supply": 1,
+                "mineral_cost": 170
+            },
+            {
+                "models": 9,
+                "supply": 2,
+                "mineral_cost": 220
+            }
+        ],
+        "upgrades": [
+            {
+                "name": "AGG-12",
+                "is_specialist": true,
+                "replaces": "C-14 Rifle",
+                "costs": [10, 10]
+            },
+            {
+                "name": "Bayonet",
+                "is_specialist": false,
+                "replaces": "Strike",
+                "costs": [20, 30]
+            },
+            {
+                "name": "Combat Shield",
+                "is_specialist": false,
+                "replaces": null,
+                "costs": [20, 30]
+            },
+            {
+                "name": "Grenades – Frag",
+                "is_specialist": false,
+                "replaces": null,
+                "costs": [10, 10]
+            },
+            {
+                "name": "Rocket Launcher",
+                "is_specialist": true,
+                "replaces": null,
+                "costs": [40, 40]
+            },
+            {
+                "name": "Slugthrower",
+                "is_specialist": false,
+                "replaces": null,
+                "costs": [10, 20]
+            }
+        ]
+    },
+    {
+        "slug": "marauder",
+        "name": "Marauder",
+        "race": "terran",
+        "abbreviation": "MRD",
+        "army_slot": "core",
+        "is_unique": false,
+        "tags": ["Terran"],
+        "compositions": [
+            {
+                "models": 2,
+                "supply": 1,
+                "mineral_cost": 160
+            },
+            {
+                "models": 4,
+                "supply": 2,
+                "mineral_cost": 290
+            }
+        ],
+        "upgrades": [
+            {
+                "name": "Kinetic Foam",
+                "is_specialist": false,
+                "replaces": null,
+                "costs": [20, 40]
+            },
+            {
+                "name": "Laser Targeting Systems",
+                "is_specialist": false,
+                "replaces": null,
+                "costs": [20, 40]
+            },
+            {
+                "name": "Veteran of Tarsonis",
+                "is_specialist": false,
+                "replaces": null,
+                "costs": [20, 40]
+            }
+        ]
+    },
+    {
+        "slug": "rr-marine",
+        "name": "Raynor's Raiders (Marine)",
+        "race": "terran",
+        "abbreviation": "RRM",
+        "army_slot": "core",
+        "is_unique": false,
+        "tags": ["Terran", "Raynor's Raiders"],
+        "compositions": [
+            {
+                "models": 6,
+                "supply": 1,
+                "mineral_cost": 230
+            }
+        ],
+        "upgrades": []
+    },
+    {
+        "slug": "firebat",
+        "name": "Firebat",
+        "race": "terran",
+        "abbreviation": "FBT",
+        "army_slot": "core",
+        "is_unique": false,
+        "tags": ["Terran"],
+        "compositions": [
+            {
+                "models": 4,
+                "supply": 1,
+                "mineral_cost": 160
+            },
+            {
+                "models": 6,
+                "supply": 2,
+                "mineral_cost": 210
+            }
+        ],
+        "upgrades": [
+            {
+                "name": "Incinerator Gauntlets",
+                "is_specialist": false,
+                "replaces": null,
+                "costs": [20, 20]
+            },
+            {
+                "name": "Need A Light?",
+                "is_specialist": false,
+                "replaces": null,
+                "costs": [20, 20]
+            }
+        ]
+    },
+    {
+        "slug": "specops-marauder",
+        "name": "Spec Ops Marauder",
+        "race": "terran",
+        "abbreviation": "SOM",
+        "army_slot": "core",
+        "is_unique": false,
+        "tags": ["Terran", "Nova Covert Ops"],
+        "compositions": [
+            {
+                "models": 2,
+                "supply": 1,
+                "mineral_cost": 230
+            }
+        ],
+        "upgrades": []
+    },
+    {
+        "slug": "medic",
+        "name": "Medic",
+        "race": "terran",
+        "abbreviation": "MED",
+        "army_slot": "support",
+        "is_unique": false,
+        "tags": ["Terran"],
+        "compositions": [
+            {
+                "models": 3,
+                "supply": 1,
+                "mineral_cost": 120
+            }
+        ],
+        "upgrades": [
+            {
+                "name": "A-13 Flash Grenade Launcher",
+                "is_specialist": false,
+                "replaces": null,
+                "costs": [20]
+            },
+            {
+                "name": "Advanced Medic Facilities",
+                "is_specialist": false,
+                "replaces": null,
+                "costs": [60]
+            },
+            {
+                "name": "Stabilizer Medpacks",
+                "is_specialist": false,
+                "replaces": null,
+                "costs": [20]
+            }
+        ]
+    },
+    {
+        "slug": "raven",
+        "name": "Raven",
+        "race": "terran",
+        "abbreviation": "RVN",
+        "army_slot": "support",
+        "is_unique": false,
+        "tags": ["Terran"],
+        "compositions": [
+            {
+                "models": 1,
+                "supply": 1,
+                "mineral_cost": 170
+            }
+        ],
+        "upgrades": [
+            {
+                "name": "Corvid Reactor",
+                "is_specialist": false,
+                "replaces": null,
+                "costs": [30]
+            },
+            {
+                "name": "Internal Tech Module",
+                "is_specialist": false,
+                "replaces": null,
+                "costs": [20]
+            },
+            {
+                "name": "Seeker Missile",
+                "is_specialist": false,
+                "replaces": null,
+                "costs": [20]
+            },
+            {
+                "name": "Explosive Shrapnel Shells",
+                "is_specialist": false,
+                "replaces": null,
+                "costs": [10]
+            }
+        ]
+    },
+    {
+        "slug": "goliath",
+        "name": "Goliath",
+        "race": "terran",
+        "abbreviation": "GOL",
+        "army_slot": "elite",
+        "is_unique": false,
+        "tags": ["Terran"],
+        "compositions": [
+            {
+                "models": 1,
+                "supply": 2,
+                "mineral_cost": 180
+            }
+        ],
+        "upgrades": [
+            {
+                "name": "Ares-Class Targeting System",
+                "is_specialist": false,
+                "replaces": null,
+                "costs": [20]
+            },
+            {
+                "name": "Haywire Missiles",
+                "is_specialist": false,
+                "replaces": "Hellfire Missiles",
+                "costs": [40]
+            },
+            {
+                "name": "Scatter Missiles",
+                "is_specialist": false,
+                "replaces": "Hellfire Missiles",
+                "costs": [30]
+            }
+        ]
+    },
+    {
+        "slug": "siege-tank",
+        "name": "Siege Tank",
+        "race": "terran",
+        "abbreviation": "STK",
+        "army_slot": "elite",
+        "is_unique": false,
+        "tags": ["Terran"],
+        "compositions": [
+            {
+                "models": 1,
+                "supply": 2,
+                "mineral_cost": 220
+            }
+        ],
+        "upgrades": [
+            {
+                "name": "Mode Transformation",
+                "is_specialist": false,
+                "replaces": null,
+                "costs": [20]
+            },
+            {
+                "name": "Coordinated Strike",
+                "is_specialist": false,
+                "replaces": null,
+                "costs": [20]
+            },
+            {
+                "name": "Shaped Blast",
+                "is_specialist": false,
+                "replaces": null,
+                "costs": [10]
+            },
+            {
+                "name": "Smart Shells",
+                "is_specialist": false,
+                "replaces": null,
+                "costs": [10]
+            }
+        ]
+    },
+    {
+        "slug": "raynor",
+        "name": "Jim Raynor",
+        "race": "terran",
+        "abbreviation": "JR",
+        "army_slot": "hero",
+        "is_unique": true,
+        "tags": ["Terran"],
+        "compositions": [
+            {
+                "models": 1,
+                "supply": 1,
+                "mineral_cost": 280
+            }
+        ],
+        "upgrades": [
+            {
+                "name": "C-14 Rifle",
+                "is_specialist": false,
+                "replaces": "Commando Rifle",
+                "costs": [0]
+            }
+        ]
+    },
+    {
+        "slug": "nova-stealth",
+        "name": "Nova (Stealth Mode)",
+        "race": "terran",
+        "abbreviation": "NVS",
+        "army_slot": "hero",
+        "is_unique": true,
+        "tags": ["Terran"],
+        "compositions": [
+            {
+                "models": 1,
+                "supply": 1,
+                "mineral_cost": 240
+            }
+        ],
+        "upgrades": []
+    },
+    {
+        "slug": "nova-assault",
+        "name": "Nova (Assault Mode)",
+        "race": "terran",
+        "abbreviation": "NVA",
+        "army_slot": "hero",
+        "is_unique": true,
+        "tags": ["Terran"],
+        "compositions": [
+            {
+                "models": 1,
+                "supply": 1,
+                "mineral_cost": 260
+            }
+        ],
+        "upgrades": []
+    },
+    {
+        "slug": "zergling",
+        "name": "Zergling",
+        "race": "zerg",
+        "abbreviation": "ZGL",
+        "army_slot": "core",
+        "is_unique": false,
+        "tags": ["Zerg"],
+        "compositions": [
+            {
+                "models": 12,
+                "supply": 1,
+                "mineral_cost": 150
+            },
+            {
+                "models": 18,
+                "supply": 2,
+                "mineral_cost": 210
+            }
+        ],
+        "upgrades": [
+            {
+                "name": "Adrenal Glands",
+                "is_specialist": false,
+                "replaces": null,
+                "costs": [20, 20]
+            },
+            {
+                "name": "Burrow Ambush",
+                "is_specialist": false,
+                "replaces": null,
+                "costs": [20, 30]
+            },
+            {
+                "name": "Shredding Claws",
+                "is_specialist": false,
+                "replaces": "Claws",
+                "costs": [10, 10]
+            }
+        ]
+    },
+    {
+        "slug": "swarmling",
+        "name": "Swarmling (Zergling)",
+        "race": "zerg",
+        "abbreviation": "SWL",
+        "army_slot": "core",
+        "is_unique": false,
+        "tags": ["Zerg"],
+        "compositions": [
+            {
+                "models": 18,
+                "supply": 1,
+                "mineral_cost": 210
+            }
+        ],
+        "upgrades": [
+            {
+                "name": "Burrow Ambush",
+                "is_specialist": false,
+                "replaces": null,
+                "costs": [20]
+            }
+        ]
+    },
+    {
+        "slug": "vileling",
+        "name": "Vileling (Zergling)",
+        "race": "zerg",
+        "abbreviation": "VLG",
+        "army_slot": "core",
+        "is_unique": false,
+        "tags": ["Zerg", "Zagara's Swarm"],
+        "compositions": [
+            {
+                "models": 18,
+                "supply": 2,
+                "mineral_cost": 180
+            }
+        ],
+        "upgrades": []
+    },
+    {
+        "slug": "roach",
+        "name": "Roach",
+        "race": "zerg",
+        "abbreviation": "RCH",
+        "army_slot": "core",
+        "is_unique": false,
+        "tags": ["Zerg"],
+        "compositions": [
+            {
+                "models": 3,
+                "supply": 1,
+                "mineral_cost": 170
+            }
+        ],
+        "upgrades": [
+            {
+                "name": "Burrow Ambush",
+                "is_specialist": false,
+                "replaces": null,
+                "costs": [20]
+            },
+            {
+                "name": "Glial Reconstitution",
+                "is_specialist": false,
+                "replaces": null,
+                "costs": [10]
+            },
+            {
+                "name": "Hydriodic Bile",
+                "is_specialist": false,
+                "replaces": null,
+                "costs": [10]
+            },
+            {
+                "name": "Tunneling Claws",
+                "is_specialist": false,
+                "replaces": null,
+                "costs": [10]
+            }
+        ]
+    },
+    {
+        "slug": "vile",
+        "name": "Vile (Roach)",
+        "race": "zerg",
+        "abbreviation": "VIL",
+        "army_slot": "core",
+        "is_unique": false,
+        "tags": ["Zerg"],
+        "compositions": [
+            {
+                "models": 3,
+                "supply": 1,
+                "mineral_cost": 190
+            }
+        ],
+        "upgrades": [
+            {
+                "name": "Burrow Ambush",
+                "is_specialist": false,
+                "replaces": null,
+                "costs": [20]
+            },
+            {
+                "name": "Glial Reconstitution",
+                "is_specialist": false,
+                "replaces": null,
+                "costs": [10]
+            },
+            {
+                "name": "Hydriodic Bile",
+                "is_specialist": false,
+                "replaces": null,
+                "costs": [10]
+            },
+            {
+                "name": "Tunneling Claws",
+                "is_specialist": false,
+                "replaces": null,
+                "costs": [10]
+            }
+        ]
+    },
+    {
+        "slug": "corpser",
+        "name": "Corpser (Roach)",
+        "race": "zerg",
+        "abbreviation": "CRP",
+        "army_slot": "core",
+        "is_unique": false,
+        "tags": ["Zerg"],
+        "compositions": [
+            {
+                "models": 3,
+                "supply": 1,
+                "mineral_cost": 220
+            }
+        ],
+        "upgrades": [
+            {
+                "name": "Burrow Ambush",
+                "is_specialist": false,
+                "replaces": null,
+                "costs": [20]
+            },
+            {
+                "name": "Glial Reconstitution",
+                "is_specialist": false,
+                "replaces": null,
+                "costs": [10]
+            },
+            {
+                "name": "Hydriodic Bile",
+                "is_specialist": false,
+                "replaces": null,
+                "costs": [10]
+            },
+            {
+                "name": "Tunneling Claws",
+                "is_specialist": false,
+                "replaces": null,
+                "costs": [10]
+            }
+        ]
+    },
+    {
+        "slug": "ravager",
+        "name": "Ravager",
+        "race": "zerg",
+        "abbreviation": "RVG",
+        "army_slot": "core",
+        "is_unique": false,
+        "tags": ["Zerg"],
+        "compositions": [
+            {
+                "models": 1,
+                "supply": 1,
+                "mineral_cost": 160
+            },
+            {
+                "models": 2,
+                "supply": 2,
+                "mineral_cost": 270
+            }
+        ],
+        "upgrades": [
+            {
+                "name": "Bloated Bile Ducts",
+                "is_specialist": false,
+                "replaces": null,
+                "costs": [20, 40]
+            },
+            {
+                "name": "Burrow Ambush",
+                "is_specialist": false,
+                "replaces": null,
+                "costs": [20, 40]
+            },
+            {
+                "name": "Potent Bile",
+                "is_specialist": false,
+                "replaces": null,
+                "costs": [20, 40]
+            }
+        ]
+    },
+    {
+        "slug": "inf-marine",
+        "name": "Infested Marine",
+        "race": "zerg",
+        "abbreviation": "IFM",
+        "army_slot": "core",
+        "is_unique": false,
+        "tags": ["Zerg"],
+        "compositions": [
+            {
+                "models": 6,
+                "supply": 2,
+                "mineral_cost": 160
+            }
+        ],
+        "upgrades": [
+            {
+                "name": "Burrow Ambush",
+                "is_specialist": false,
+                "replaces": null,
+                "costs": [20]
+            },
+            {
+                "name": "Plagued Munitions",
+                "is_specialist": false,
+                "replaces": null,
+                "costs": [10]
+            }
+        ]
+    },
+    {
+        "slug": "raptor",
+        "name": "Raptor (Zergling)",
+        "race": "zerg",
+        "abbreviation": "RAP",
+        "army_slot": "elite",
+        "is_unique": false,
+        "tags": ["Zerg"],
+        "compositions": [
+            {
+                "models": 12,
+                "supply": 1,
+                "mineral_cost": 210
+            },
+            {
+                "models": 18,
+                "supply": 2,
+                "mineral_cost": 260
+            }
+        ],
+        "upgrades": [
+            {
+                "name": "Adrenal Glands",
+                "is_specialist": false,
+                "replaces": null,
+                "costs": [20, 20]
+            },
+            {
+                "name": "Burrow Ambush",
+                "is_specialist": false,
+                "replaces": null,
+                "costs": [20, 30]
+            },
+            {
+                "name": "Shredding Claws",
+                "is_specialist": false,
+                "replaces": "Claws",
+                "costs": [10, 10]
+            }
+        ]
+    },
+    {
+        "slug": "ks-raptor",
+        "name": "Kerrigan Swarm Raptor",
+        "race": "zerg",
+        "abbreviation": "KSR",
+        "army_slot": "elite",
+        "is_unique": true,
+        "tags": ["Zerg", "Kerrigan's Swarm"],
+        "compositions": [
+            {
+                "models": 6,
+                "supply": 1,
+                "mineral_cost": 230
+            }
+        ],
+        "upgrades": []
+    },
+    {
+        "slug": "hydralisk",
+        "name": "Hydralisk",
+        "race": "zerg",
+        "abbreviation": "HYD",
+        "army_slot": "elite",
+        "is_unique": false,
+        "tags": ["Zerg"],
+        "compositions": [
+            {
+                "models": 2,
+                "supply": 2,
+                "mineral_cost": 140
+            },
+            {
+                "models": 4,
+                "supply": 3,
+                "mineral_cost": 260
+            }
+        ],
+        "upgrades": [
+            {
+                "name": "Ancillary Carapace",
+                "is_specialist": false,
+                "replaces": null,
+                "costs": [20, 30]
+            },
+            {
+                "name": "Burrow Ambush",
+                "is_specialist": false,
+                "replaces": null,
+                "costs": [20, 40]
+            },
+            {
+                "name": "Grooved Spines",
+                "is_specialist": false,
+                "replaces": null,
+                "costs": [20, 30]
+            },
+            {
+                "name": "Lurking",
+                "is_specialist": false,
+                "replaces": null,
+                "costs": [10, 10]
+            }
+        ]
+    },
+    {
+        "slug": "inf-trooper",
+        "name": "Infested Trooper",
+        "race": "zerg",
+        "abbreviation": "IFT",
+        "army_slot": "elite",
+        "is_unique": false,
+        "tags": ["Zerg", "Stukov's Forces"],
+        "compositions": [
+            {
+                "models": 3,
+                "supply": 1,
+                "mineral_cost": 210
+            }
+        ],
+        "upgrades": []
+    },
+    {
+        "slug": "queen",
+        "name": "Queen",
+        "race": "zerg",
+        "abbreviation": "QN",
+        "army_slot": "support",
+        "is_unique": false,
+        "tags": ["Zerg"],
+        "compositions": [
+            {
+                "models": 1,
+                "supply": 1,
+                "mineral_cost": 140
+            }
+        ],
+        "upgrades": [
+            {
+                "name": "Creep Speed",
+                "is_specialist": false,
+                "replaces": null,
+                "costs": [10]
+            },
+            {
+                "name": "Domineering Presence",
+                "is_specialist": false,
+                "replaces": null,
+                "costs": [10]
+            }
+        ]
+    },
+    {
+        "slug": "defiler",
+        "name": "Defiler",
+        "race": "zerg",
+        "abbreviation": "DEF",
+        "army_slot": "support",
+        "is_unique": false,
+        "tags": ["Zerg"],
+        "compositions": [
+            {
+                "models": 1,
+                "supply": 1,
+                "mineral_cost": 130
+            }
+        ],
+        "upgrades": [
+            {
+                "name": "Burrow Ambush",
+                "is_specialist": false,
+                "replaces": null,
+                "costs": [20]
+            },
+            {
+                "name": "Plague",
+                "is_specialist": false,
+                "replaces": null,
+                "costs": [20]
+            },
+            {
+                "name": "Cancerous Bite",
+                "is_specialist": false,
+                "replaces": null,
+                "costs": [20]
+            }
+        ]
+    },
+    {
+        "slug": "bile-launcher",
+        "name": "Bile Launcher",
+        "race": "zerg",
+        "abbreviation": "BIL",
+        "army_slot": "support",
+        "is_unique": true,
+        "tags": ["Zerg"],
+        "compositions": [
+            {
+                "models": 1,
+                "supply": 1,
+                "mineral_cost": 150
+            }
+        ],
+        "upgrades": []
+    },
+    {
+        "slug": "kerrigan",
+        "name": "Kerrigan",
+        "race": "zerg",
+        "abbreviation": "KER",
+        "army_slot": "hero",
+        "is_unique": true,
+        "tags": ["Zerg"],
+        "compositions": [
+            {
+                "models": 1,
+                "supply": 1,
+                "mineral_cost": 250
+            }
+        ],
+        "upgrades": []
+    },
+    {
+        "slug": "zagara",
+        "name": "Zagara",
+        "race": "zerg",
+        "abbreviation": "ZAG",
+        "army_slot": "hero",
+        "is_unique": true,
+        "tags": ["Zerg"],
+        "compositions": [
+            {
+                "models": 1,
+                "supply": 1,
+                "mineral_cost": 250
+            }
+        ],
+        "upgrades": []
+    },
+    {
+        "slug": "stukov",
+        "name": "Stukov",
+        "race": "zerg",
+        "abbreviation": "STU",
+        "army_slot": "hero",
+        "is_unique": true,
+        "tags": ["Zerg"],
+        "compositions": [
+            {
+                "models": 1,
+                "supply": 1,
+                "mineral_cost": 240
+            }
+        ],
+        "upgrades": []
+    },
+    {
+        "slug": "zealot",
+        "name": "Zealot",
+        "race": "protoss",
+        "abbreviation": "ZLT",
+        "army_slot": "core",
+        "is_unique": false,
+        "tags": ["Protoss"],
+        "compositions": [
+            {
+                "models": 3,
+                "supply": 2,
+                "mineral_cost": 170
+            }
+        ],
+        "upgrades": [
+            {
+                "name": "Leg Enhancements",
+                "is_specialist": false,
+                "replaces": null,
+                "costs": [20]
+            },
+            {
+                "name": "My Life for Aiur",
+                "is_specialist": false,
+                "replaces": null,
+                "costs": [10]
+            },
+            {
+                "name": "We Stand as One",
+                "is_specialist": false,
+                "replaces": null,
+                "costs": [20]
+            },
+            {
+                "name": "Zealous Round",
+                "is_specialist": false,
+                "replaces": null,
+                "costs": [10]
+            }
+        ]
+    },
+    {
+        "slug": "adept",
+        "name": "Adept",
+        "race": "protoss",
+        "abbreviation": "ADP",
+        "army_slot": "core",
+        "is_unique": false,
+        "tags": ["Protoss"],
+        "compositions": [
+            {
+                "models": 4,
+                "supply": 1,
+                "mineral_cost": 160
+            }
+        ],
+        "upgrades": [
+            {
+                "name": "Glaive Strike",
+                "is_specialist": false,
+                "replaces": "Strike",
+                "costs": [20]
+            },
+            {
+                "name": "Guidance",
+                "is_specialist": false,
+                "replaces": null,
+                "costs": [10]
+            },
+            {
+                "name": "Resonating Glaives",
+                "is_specialist": false,
+                "replaces": null,
+                "costs": [20]
+            }
+        ]
+    },
+    {
+        "slug": "nerazim-w",
+        "name": "Nerazim Watchers (Adept)",
+        "race": "protoss",
+        "abbreviation": "NWA",
+        "army_slot": "core",
+        "is_unique": false,
+        "tags": ["Protoss", "Nerazim"],
+        "compositions": [
+            {
+                "models": 4,
+                "supply": 1,
+                "mineral_cost": 210
+            }
+        ],
+        "upgrades": []
+    },
+    {
+        "slug": "praetor",
+        "name": "Praetor Guard (Zealot)",
+        "race": "protoss",
+        "abbreviation": "PRG",
+        "army_slot": "elite",
+        "is_unique": true,
+        "tags": ["Protoss", "Khalai"],
+        "compositions": [
+            {
+                "models": 3,
+                "supply": 2,
+                "mineral_cost": 260
+            }
+        ],
+        "upgrades": []
+    },
+    {
+        "slug": "stalker",
+        "name": "Stalker",
+        "race": "protoss",
+        "abbreviation": "STK",
+        "army_slot": "elite",
+        "is_unique": false,
+        "tags": ["Protoss"],
+        "compositions": [
+            {
+                "models": 1,
+                "supply": 1,
+                "mineral_cost": 160
+            },
+            {
+                "models": 2,
+                "supply": 2,
+                "mineral_cost": 270
+            }
+        ],
+        "upgrades": [
+            {
+                "name": "Fury of the Nerazim",
+                "is_specialist": false,
+                "replaces": null,
+                "costs": [20, 30]
+            },
+            {
+                "name": "Path of Shadows",
+                "is_specialist": false,
+                "replaces": null,
+                "costs": [20, 40]
+            }
+        ]
+    },
+    {
+        "slug": "slayer",
+        "name": "Slayer (Stalker)",
+        "race": "protoss",
+        "abbreviation": "SLY",
+        "army_slot": "elite",
+        "is_unique": false,
+        "tags": ["Protoss", "Tal'darim"],
+        "compositions": [
+            {
+                "models": 1,
+                "supply": 1,
+                "mineral_cost": 180
+            },
+            {
+                "models": 2,
+                "supply": 2,
+                "mineral_cost": 280
+            }
+        ],
+        "upgrades": []
+    },
+    {
+        "slug": "immortal",
+        "name": "Immortal",
+        "race": "protoss",
+        "abbreviation": "IMM",
+        "army_slot": "elite",
+        "is_unique": false,
+        "tags": ["Protoss"],
+        "compositions": [
+            {
+                "models": 1,
+                "supply": 2,
+                "mineral_cost": 280
+            }
+        ],
+        "upgrades": [
+            {
+                "name": "Shield Overcharge",
+                "is_specialist": false,
+                "replaces": null,
+                "costs": [20]
+            },
+            {
+                "name": "Left Phase Disruptor",
+                "is_specialist": false,
+                "replaces": null,
+                "costs": [20]
+            },
+            {
+                "name": "Right Phase Disruptor",
+                "is_specialist": false,
+                "replaces": null,
+                "costs": [20]
+            }
+        ]
+    },
+    {
+        "slug": "reaver",
+        "name": "Reaver",
+        "race": "protoss",
+        "abbreviation": "RVR",
+        "army_slot": "elite",
+        "is_unique": false,
+        "tags": ["Protoss"],
+        "compositions": [
+            {
+                "models": 1,
+                "supply": 2,
+                "mineral_cost": 200
+            }
+        ],
+        "upgrades": [
+            {
+                "name": "Solarite Scarab",
+                "is_specialist": false,
+                "replaces": null,
+                "costs": [20]
+            },
+            {
+                "name": "Phasing Scarab",
+                "is_specialist": false,
+                "replaces": null,
+                "costs": [20]
+            },
+            {
+                "name": "Shuttle",
+                "is_specialist": false,
+                "replaces": null,
+                "costs": [20]
+            }
+        ]
+    },
+    {
+        "slug": "sentry",
+        "name": "Sentry",
+        "race": "protoss",
+        "abbreviation": "SEN",
+        "army_slot": "support",
+        "is_unique": false,
+        "tags": ["Protoss"],
+        "compositions": [
+            {
+                "models": 2,
+                "supply": 1,
+                "mineral_cost": 130
+            }
+        ],
+        "upgrades": [
+            {
+                "name": "Hallucination",
+                "is_specialist": false,
+                "replaces": null,
+                "costs": [20]
+            },
+            {
+                "name": "Solid-Field Projectors",
+                "is_specialist": false,
+                "replaces": null,
+                "costs": [10]
+            }
+        ]
+    },
+    {
+        "slug": "high-templar",
+        "name": "High Templar",
+        "race": "protoss",
+        "abbreviation": "HT",
+        "army_slot": "support",
+        "is_unique": false,
+        "tags": ["Protoss"],
+        "compositions": [
+            {
+                "models": 2,
+                "supply": 1,
+                "mineral_cost": 130
+            },
+            {
+                "models": 4,
+                "supply": 2,
+                "mineral_cost": 200
+            }
+        ],
+        "upgrades": [
+            {
+                "name": "Psionic Storm",
+                "is_specialist": false,
+                "replaces": null,
+                "costs": [20, 30]
+            },
+            {
+                "name": "Farsight",
+                "is_specialist": false,
+                "replaces": null,
+                "costs": [20, 20]
+            }
+        ]
+    },
+    {
+        "slug": "twilight-t",
+        "name": "Twilight Templar (HT)",
+        "race": "protoss",
+        "abbreviation": "TWT",
+        "army_slot": "support",
+        "is_unique": true,
+        "tags": ["Protoss", "Templar Caste"],
+        "compositions": [
+            {
+                "models": 2,
+                "supply": 1,
+                "mineral_cost": 230
+            }
+        ],
+        "upgrades": []
+    },
+    {
+        "slug": "artanis",
+        "name": "Artanis",
+        "race": "protoss",
+        "abbreviation": "ART",
+        "army_slot": "hero",
+        "is_unique": true,
+        "tags": ["Protoss"],
+        "compositions": [
+            {
+                "models": 1,
+                "supply": 1,
+                "mineral_cost": 270
+            }
+        ],
+        "upgrades": []
+    },
+    {
+        "slug": "zeratul",
+        "name": "Zeratul",
+        "race": "protoss",
+        "abbreviation": "ZER",
+        "army_slot": "hero",
+        "is_unique": true,
+        "tags": ["Protoss"],
+        "compositions": [
+            {
+                "models": 1,
+                "supply": 1,
+                "mineral_cost": 230
+            }
+        ],
+        "upgrades": []
+    },
+    {
+        "slug": "tassadar",
+        "name": "Tassadar",
+        "race": "protoss",
+        "abbreviation": "TAS",
+        "army_slot": "hero",
+        "is_unique": true,
+        "tags": ["Protoss"],
+        "compositions": [
+            {
+                "models": 1,
+                "supply": 1,
+                "mineral_cost": 230
+            }
+        ],
+        "upgrades": []
+    },
+    {
+        "slug": "alarak",
+        "name": "Alarak",
+        "race": "protoss",
+        "abbreviation": "ALK",
+        "army_slot": "hero",
+        "is_unique": true,
+        "tags": ["Protoss"],
+        "compositions": [
+            {
+                "models": 1,
+                "supply": 1,
+                "mineral_cost": 260
+            }
+        ],
+        "upgrades": [
+            {
+                "name": "Fury Unyielding",
+                "is_specialist": false,
+                "replaces": null,
+                "costs": [20]
+            },
+            {
+                "name": "For the Ancients",
+                "is_specialist": false,
+                "replaces": null,
+                "costs": [20]
+            }
+        ]
+    }
+]

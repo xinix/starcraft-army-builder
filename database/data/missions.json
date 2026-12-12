@@ -1,0 +1,178 @@
+[
+    {
+        "slug": "supply-drop",
+        "name": "Supply Drop",
+        "abbreviation": "SD",
+        "note": "One random marker is activated each round.",
+        "sides": {
+            "standard": {
+                "starting_supply": 6,
+                "supply_per_round": 2,
+                "game_length": 5,
+                "instant_win_lead": 12,
+                "markers_start": "deactivated"
+            },
+            "skirmish": {
+                "starting_supply": 4,
+                "supply_per_round": 1,
+                "game_length": 4,
+                "instant_win_lead": 8,
+                "markers_start": "deactivated"
+            }
+        }
+    },
+    {
+        "slug": "hold-position",
+        "name": "Hold Position",
+        "abbreviation": "HP",
+        "note": null,
+        "sides": {
+            "standard": {
+                "starting_supply": 6,
+                "supply_per_round": 2,
+                "game_length": 5,
+                "instant_win_lead": 10,
+                "markers_start": "activated"
+            },
+            "skirmish": {
+                "starting_supply": 3,
+                "supply_per_round": 1,
+                "game_length": 5,
+                "instant_win_lead": 8,
+                "markers_start": "activated"
+            }
+        }
+    },
+    {
+        "slug": "frontlines",
+        "name": "Frontlines",
+        "abbreviation": "F",
+        "note": null,
+        "sides": {
+            "standard": {
+                "starting_supply": 6,
+                "supply_per_round": 2,
+                "game_length": 5,
+                "instant_win_lead": 10,
+                "markers_start": "activated"
+            },
+            "skirmish": {
+                "starting_supply": 3,
+                "supply_per_round": 1,
+                "game_length": 5,
+                "instant_win_lead": 8,
+                "markers_start": "activated"
+            }
+        }
+    },
+    {
+        "slug": "gather",
+        "name": "Gather the Resources",
+        "abbreviation": "GTR",
+        "note": "Units near a neutral or enemy marker can Gather for 1 VP.",
+        "sides": {
+            "standard": {
+                "starting_supply": 6,
+                "supply_per_round": 2,
+                "game_length": 5,
+                "instant_win_lead": 10,
+                "markers_start": "activated"
+            },
+            "skirmish": {
+                "starting_supply": 3,
+                "supply_per_round": 1,
+                "game_length": 5,
+                "instant_win_lead": 8,
+                "markers_start": "activated"
+            }
+        }
+    },
+    {
+        "slug": "divide",
+        "name": "Divide and Conquer",
+        "abbreviation": "DAC",
+        "note": "The battlefield is split into four quarters.",
+        "sides": {
+            "standard": {
+                "starting_supply": 8,
+                "supply_per_round": 2,
+                "game_length": 4,
+                "instant_win_lead": 10,
+                "markers_start": "activated"
+            },
+            "skirmish": {
+                "starting_supply": 4,
+                "supply_per_round": 1,
+                "game_length": 4,
+                "instant_win_lead": 8,
+                "markers_start": "activated"
+            }
+        }
+    },
+    {
+        "slug": "artefact",
+        "name": "Artefact Hunt",
+        "abbreviation": "AH",
+        "note": "Units claim markers and carry them.",
+        "sides": {
+            "standard": {
+                "starting_supply": 6,
+                "supply_per_round": 2,
+                "game_length": 5,
+                "instant_win_lead": null,
+                "markers_start": "activated"
+            },
+            "skirmish": {
+                "starting_supply": 3,
+                "supply_per_round": 1,
+                "game_length": 5,
+                "instant_win_lead": null,
+                "markers_start": "activated"
+            }
+        }
+    },
+    {
+        "slug": "fire-sky",
+        "name": "Fire in the Sky",
+        "abbreviation": "FTS",
+        "note": null,
+        "sides": {
+            "standard": {
+                "starting_supply": 5,
+                "supply_per_round": 3,
+                "game_length": 5,
+                "instant_win_lead": 10,
+                "markers_start": "activated"
+            },
+            "skirmish": {
+                "starting_supply": 3,
+                "supply_per_round": 2,
+                "game_length": 5,
+                "instant_win_lead": 8,
+                "markers_start": "activated"
+            }
+        }
+    },
+    {
+        "slug": "media-blitz",
+        "name": "Media Blitz",
+        "abbreviation": "MB",
+        "note": null,
+        "sides": {
+            "standard": {
+                "starting_supply": 6,
+                "supply_per_round": 2,
+                "game_length": 5,
+                "instant_win_lead": 10,
+                "markers_start": "activated"
+            },
+            "skirmish": {
+                "starting_supply": 3,
+                "supply_per_round": 1,
+                "game_length": 5,
+                "instant_win_lead": 8,
+                "markers_start": "activated"
+            }
+        }
+    }
+]
