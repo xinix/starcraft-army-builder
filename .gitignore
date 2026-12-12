@@ -39,7 +39,7 @@ yarn-error.log
 /.pi
 /.mcp.json
 /AGENTS.md
-/CLAUDE.md
+# /CLAUDE.md holds the project design rules and is committed on purpose.
 /boost.json
 /opencode.json
 /opencode.jsonc

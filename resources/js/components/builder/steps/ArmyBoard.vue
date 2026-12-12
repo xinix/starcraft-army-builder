@@ -131,7 +131,9 @@ const isSelected = (kind: 'card' | 'unit', indexes: number[]): boolean =>
                             <i
                                 :style="{ background: `var(--${group.slot})` }"
                             />{{ group.slot }}
-                            <span style="color: var(--muted); font-weight: 600">
+                            <span
+                                style="color: var(--sc-muted); font-weight: 600"
+                            >
                                 {{ slots[group.slot].used }} /
                                 {{ slots[group.slot].total }} slots
                             </span>

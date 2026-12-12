@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Link } from '@inertiajs/vue3';
-import { LayoutGrid, Swords } from '@lucide/vue';
+import { Swords } from '@lucide/vue';
 import AppLogo from '@/components/AppLogo.vue';
 import NavMain from '@/components/NavMain.vue';
 import NavUser from '@/components/NavUser.vue';
@@ -18,11 +18,6 @@ import { create as builder } from '@/routes/armies';
 import type { NavItem } from '@/types';
 
 const mainNavItems: NavItem[] = [
-    {
-        title: 'My armies',
-        href: dashboard(),
-        icon: LayoutGrid,
-    },
     {
         title: 'Army builder',
         href: builder(),

@@ -38,6 +38,10 @@ When a card changes, edit the JSON and run `php artisan db:seed --class=CardCata
 - Minerals, gas, compositions and upgrades: Archon Cost Table, 24.11.2026.
 - Army slots, faction tags, Unique flags, mission and deployment cards: Archon P2P card sheets (Terran W1–W4, Zerg W1–W4, Protoss W1–W4).
 
+## Design
+
+Every page, including future ones, has the stylized StarCraft II interface look. Pages get it by default through `resources/js/layouts/GameLayout.vue`. The full design rules are in [CLAUDE.md](CLAUDE.md).
+
 ## Rules the builder enforces
 
 - One faction card. Every tag on a unit or tactical card must also be on the faction card.

@@ -3,6 +3,8 @@ import { Head } from '@inertiajs/vue3';
 import { useEventListener } from '@vueuse/core';
 import BuilderTopBar from '@/components/builder/BuilderTopBar.vue';
 import CommandCard from '@/components/builder/CommandCard.vue';
+import GameMenu from '@/components/builder/GameMenu.vue';
+import SavedArmiesDialog from '@/components/builder/SavedArmiesDialog.vue';
 import SelectionPanel from '@/components/builder/SelectionPanel.vue';
 import SlotMatrix from '@/components/builder/SlotMatrix.vue';
 import ArmyBoard from '@/components/builder/steps/ArmyBoard.vue';
@@ -25,9 +27,27 @@ provideArmyBuilder(builder);
 
 const { state, race, toastMessage } = builder;
 
-/** Keyboard control like the game: grid hotkeys, F1-F4 for steps, Tab to cycle, Del to remove, Esc to go back. */
+/**
+ * Keyboard control like the game: grid hotkeys, F1-F4 for steps, F10 for the menu,
+ * Tab to cycle, Del to remove, Esc to go back. While a dialog is open it owns the keyboard.
+ */
 useEventListener(window, 'keydown', (event: KeyboardEvent) => {
     const target = event.target as HTMLElement | null;
+
+    if (event.key === 'F10') {
+        event.preventDefault();
+        builder.openDialog(state.dialog ? null : 'menu');
+
+        return;
+    }
+
+    if (state.dialog) {
+        if (event.key === 'Escape') {
+            builder.openDialog(state.dialog === 'armies' ? 'menu' : null);
+        }
+
+        return;
+    }
 
     if (target?.closest('input, textarea, select')) {
         return;
@@ -60,7 +80,7 @@ useEventListener(window, 'keydown', (event: KeyboardEvent) => {
 <template>
     <Head :title="armyList ? armyList.name : 'Army builder'" />
 
-    <div class="sc" :data-race="race">
+    <div class="sc dark" :data-race="race">
         <BuilderTopBar />
 
         <main class="main">
@@ -80,6 +100,9 @@ useEventListener(window, 'keydown', (event: KeyboardEvent) => {
                 <CommandCard />
             </section>
         </footer>
+
+        <GameMenu v-if="state.dialog === 'menu'" />
+        <SavedArmiesDialog v-else-if="state.dialog === 'armies'" />
 
         <div
             class="toast"

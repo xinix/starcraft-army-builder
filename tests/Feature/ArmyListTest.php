@@ -192,24 +192,46 @@ class ArmyListTest extends TestCase
         $this->assertCount(8, $armyList->units);
 
         $this->actingAs($user)
+            ->from(route('armies.edit', $armyList))
             ->delete(route('armies.destroy', $armyList))
-            ->assertRedirect(route('dashboard'));
+            ->assertRedirect(route('armies.create'));
 
         $this->assertModelMissing($armyList);
     }
 
-    public function test_the_dashboard_lists_the_users_armies(): void
+    public function test_deleting_another_list_returns_to_the_open_one(): void
+    {
+        $user = User::factory()->create();
+        $this->actingAs($user)->post(route('armies.store'), $this->raynorsRaiders());
+        $this->actingAs($user)->post(route('armies.store'), $this->raynorsRaiders());
+        [$open, $other] = ArmyList::query()->orderBy('id')->get()->all();
+
+        $this->actingAs($user)
+            ->from(route('armies.edit', $open))
+            ->delete(route('armies.destroy', $other))
+            ->assertRedirect(route('armies.edit', $open));
+    }
+
+    public function test_saved_lists_load_into_the_builder_only_when_asked(): void
     {
         $user = User::factory()->create();
         $this->actingAs($user)->post(route('armies.store'), $this->raynorsRaiders());
 
         $this->actingAs($user)
-            ->get(route('dashboard'))
+            ->get(route('armies.create'))
             ->assertInertia(fn ($page) => $page
-                ->component('armies/Index')
-                ->has('armyLists', 1)
-                ->where('armyLists.0.minerals.used', 1870)
-                ->where('armyLists.0.is_valid', true));
+                ->missing('armyLists')
+                ->reloadOnly('armyLists', fn ($reload) => $reload
+                    ->has('armyLists', 1)
+                    ->where('armyLists.0.minerals.used', 1870)
+                    ->where('armyLists.0.is_valid', true)));
+    }
+
+    public function test_the_dashboard_sends_users_to_the_builder(): void
+    {
+        $this->actingAs(User::factory()->create())
+            ->get(route('dashboard'))
+            ->assertRedirect(route('armies.create'));
     }
 
     /**

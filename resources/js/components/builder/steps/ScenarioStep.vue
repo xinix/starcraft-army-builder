@@ -154,7 +154,11 @@ const isSelected = (kind: 'mission' | 'deployment', slug: string): boolean =>
             </div>
             <p
                 class="note"
-                style="color: var(--muted); font-size: 13px; margin-top: 14px"
+                style="
+                    color: var(--sc-muted);
+                    font-size: 13px;
+                    margin-top: 14px;
+                "
             >
                 Deployment cards are double-sided: the other side of each card
                 is a {{ otherScale }} layout. Switch the engagement scale (F1)

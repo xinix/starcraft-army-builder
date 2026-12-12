@@ -12,7 +12,7 @@ const hovered = ref<{ command: Command; hotkey: string } | null>(null);
 
 <template>
     <div class="plabel">Command card</div>
-    <div class="grid">
+    <div class="cmd-grid">
         <template v-for="(command, i) in commands" :key="i">
             <div v-if="!command" class="cmd empty" />
             <button

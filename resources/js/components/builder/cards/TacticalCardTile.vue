@@ -32,7 +32,9 @@ const gains = computed(() =>
         </div>
         <div class="cost">
             <ResourceIcon type="gas" />{{ card.gas_cost }}
-            <span v-if="copies > 1" style="color: var(--muted); font-size: 11px"
+            <span
+                v-if="copies > 1"
+                style="color: var(--sc-muted); font-size: 11px"
                 >({{ card.gas_cost * copies }})</span
             >
         </div>

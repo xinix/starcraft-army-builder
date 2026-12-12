@@ -1,16 +1,29 @@
 import { router, usePage } from '@inertiajs/vue3';
 import { useStorage } from '@vueuse/core';
-import { computed, inject, provide, reactive, ref, watch } from 'vue';
+import {
+    computed,
+    inject,
+    onMounted,
+    onUnmounted,
+    provide,
+    reactive,
+    ref,
+    watch,
+} from 'vue';
 import type { InjectionKey, Ref } from 'vue';
 import {
+    destroy as destroyArmyList,
+    edit as editArmyList,
     store as storeArmyList,
     update as updateArmyList,
 } from '@/actions/App/Http/Controllers/ArmyListController';
 import { createArmyRules } from '@/lib/armyRules';
 import { login } from '@/routes';
+import { create as newArmyRoute } from '@/routes/armies';
 import { RACES } from '@/types/army';
 import type {
     ArmyDraft,
+    ArmyListSummary,
     ArmySlot,
     BuilderStep,
     Catalog,
@@ -113,6 +126,8 @@ export function useArmyBuilder(catalog: Catalog, saved: SavedArmyList | null) {
         saving: false,
         serverErrors: [] as string[],
         flash: null as number | null,
+        dialog: null as 'menu' | 'armies' | null,
+        loadingLists: false,
     });
 
     const toastMessage = ref<{ text: string; ok: boolean } | null>(null);
@@ -160,6 +175,11 @@ export function useArmyBuilder(catalog: Catalog, saved: SavedArmyList | null) {
             ? draft.value.units[state.selection.index]
             : undefined,
     );
+
+    // Other pages use the colours of the race the player last worked on.
+    watch(race, (value) => localStorage.setItem('army-builder:race', value), {
+        immediate: true,
+    });
 
     watch(
         () => state.step,
@@ -461,6 +481,72 @@ export function useArmyBuilder(catalog: Catalog, saved: SavedArmyList | null) {
             goTo(STEPS[index - 1].key);
         }
     }
+
+    // ------------------------------------------------------- menu and dialogs
+
+    /** Saved lists arrive as an optional prop, loaded when the Saved armies window opens. */
+    const savedLists = computed(
+        () => (page.props.armyLists as ArmyListSummary[] | undefined) ?? [],
+    );
+    const currentListId = saved?.id ?? null;
+
+    function refreshSavedLists(): void {
+        state.loadingLists = true;
+        router.reload({
+            only: ['armyLists'],
+            onFinish: () => (state.loadingLists = false),
+        });
+    }
+
+    function openDialog(dialog: 'menu' | 'armies' | null): void {
+        state.dialog = dialog;
+
+        if (dialog === 'armies' && page.props.auth.user) {
+            refreshSavedLists();
+        }
+    }
+
+    function newArmy(): void {
+        localStorage.removeItem(DRAFT_KEY);
+        router.visit(newArmyRoute());
+    }
+
+    function loadArmyList(id: number): void {
+        state.dialog = null;
+        router.visit(editArmyList(id));
+    }
+
+    function deleteArmyList(id: number): void {
+        const isOpen = id === currentListId;
+
+        // Deleting the open list lands on a fresh builder; otherwise keep the open list as it is.
+        router.delete(destroyArmyList.url(id), {
+            preserveState: !isOpen,
+            preserveScroll: true,
+            onSuccess: () => {
+                if (!isOpen) {
+                    refreshSavedLists();
+                }
+            },
+        });
+    }
+
+    /** Show server flash messages in the game-style message line. */
+    let stopFlash: (() => void) | undefined;
+
+    onMounted(() => {
+        stopFlash = router.on('flash', (event) => {
+            const flash = (event as CustomEvent).detail?.flash as
+                | { toast?: { type: string; message: string } }
+                | undefined;
+
+            if (flash?.toast) {
+                toast(flash.toast.message, flash.toast.type === 'success');
+            }
+        });
+    });
+
+    onUnmounted(() => stopFlash?.());
 
     function save(): void {
         if (errors.value.length) {
@@ -892,6 +978,12 @@ export function useArmyBuilder(catalog: Catalog, saved: SavedArmyList | null) {
         runCommand,
         runHotkey,
         toast,
+        savedLists,
+        currentListId,
+        openDialog,
+        newArmy,
+        loadArmyList,
+        deleteArmyList,
     };
 }
 

@@ -15,7 +15,7 @@ useEventListener(window, 'keydown', (event: KeyboardEvent) => {
 <template>
     <Head title="Welcome" />
 
-    <div class="sc welcome" data-race="terran">
+    <div class="sc welcome dark" data-race="terran">
         <header class="topbar">
             <span class="brand">ARMY BUILDER<small>STARCRAFT TMG</small></span>
             <div class="spacer" />

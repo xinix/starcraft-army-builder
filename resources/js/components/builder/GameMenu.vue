@@ -1,0 +1,104 @@
+<script setup lang="ts">
+import { Link, router, usePage } from '@inertiajs/vue3';
+import { useEventListener } from '@vueuse/core';
+import { computed } from 'vue';
+import { useBuilder } from '@/composables/useArmyBuilder';
+import { login, logout, register } from '@/routes';
+import { edit as profile } from '@/routes/profile';
+
+const builder = useBuilder();
+const page = usePage();
+const signedIn = computed(() => page.props.auth.user !== null);
+
+type Item = { label: string; hotkey: string; run: () => void };
+
+const items = computed<Item[]>(() =>
+    signedIn.value
+        ? [
+              {
+                  label: 'Saved armies',
+                  hotkey: 'A',
+                  run: () => builder.openDialog('armies'),
+              },
+              { label: 'New army', hotkey: 'N', run: builder.newArmy },
+              {
+                  label: 'Settings',
+                  hotkey: 'S',
+                  run: () => router.visit(profile()),
+              },
+          ]
+        : [
+              {
+                  label: 'Log in',
+                  hotkey: 'L',
+                  run: () => router.visit(login()),
+              },
+              {
+                  label: 'Register',
+                  hotkey: 'R',
+                  run: () => router.visit(register()),
+              },
+              { label: 'New army', hotkey: 'N', run: builder.newArmy },
+          ],
+);
+
+function logOut(): void {
+    router.flushAll();
+}
+
+useEventListener(window, 'keydown', (event: KeyboardEvent) => {
+    const item = items.value.find((i) => i.hotkey === event.key.toUpperCase());
+
+    if (item) {
+        event.preventDefault();
+        item.run();
+    } else if (signedIn.value && event.key.toUpperCase() === 'Q') {
+        event.preventDefault();
+        router.post(logout.url(), {}, { onBefore: logOut });
+    }
+});
+</script>
+
+<template>
+    <div class="dialog-backdrop" @click.self="builder.openDialog(null)">
+        <div
+            class="dialog menu-dialog"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="game-menu-title"
+        >
+            <h2 id="game-menu-title" class="dialog-title">Menu</h2>
+
+            <div class="menu-items">
+                <button
+                    v-for="item in items"
+                    :key="item.label"
+                    type="button"
+                    class="menu-item"
+                    @click="item.run"
+                >
+                    <span class="hk">{{ item.hotkey }}</span>{{ item.label }}
+                </button>
+
+                <Link
+                    v-if="signedIn"
+                    :href="logout()"
+                    as="button"
+                    class="menu-item"
+                    data-test="logout-button"
+                    @click="logOut"
+                >
+                    <span class="hk">Q</span>Log out
+                </Link>
+            </div>
+
+            <button
+                type="button"
+                class="menu-item return"
+                @click="builder.openDialog(null)"
+            >
+                <span class="hk">Esc</span>Return to builder
+            </button>
+        </div>
+    </div>
+</template>

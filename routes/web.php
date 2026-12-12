@@ -8,7 +8,8 @@ Route::inertia('/', 'Welcome')->name('home');
 Route::get('builder', [ArmyListController::class, 'create'])->name('armies.create');
 
 Route::middleware(['auth', 'verified'])->group(function () {
-    Route::get('dashboard', [ArmyListController::class, 'index'])->name('dashboard');
+    // Login and e-mail verification land on /dashboard; the builder is the home screen.
+    Route::redirect('dashboard', '/builder')->name('dashboard');
 
     Route::resource('armies', ArmyListController::class)
         ->only(['store', 'edit', 'update', 'destroy'])

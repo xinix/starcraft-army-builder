@@ -44,7 +44,7 @@ const centimetres = computed(() =>
                     :x="10 + width / 2"
                     y="64"
                     text-anchor="middle"
-                    fill="var(--muted)"
+                    fill="var(--sc-muted)"
                     font-size="11"
                 >
                     {{ scale.battlefield[1] }}″ × {{ scale.battlefield[0] }}″

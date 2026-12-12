@@ -24,7 +24,11 @@ const paths: Record<CommandIcon, string> = {
 </script>
 
 <template>
-    <svg viewBox="0 0 100 100" aria-hidden="true" style="color: var(--accent)">
+    <svg
+        viewBox="0 0 100 100"
+        aria-hidden="true"
+        style="color: var(--sc-accent)"
+    >
         <path
             :d="paths[name]"
             stroke="currentColor"

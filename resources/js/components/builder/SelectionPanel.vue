@@ -127,7 +127,10 @@ const problems = computed(() =>
                         upgrade.costs[position] ?? upgrade.costs[0]
                     }}</span>
                 </label>
-                <span v-if="!unit.upgrades.length" style="color: var(--muted)">
+                <span
+                    v-if="!unit.upgrades.length"
+                    style="color: var(--sc-muted)"
+                >
                     No upgrades listed for this unit.
                 </span>
             </div>
@@ -165,7 +168,7 @@ const problems = computed(() =>
                     </span>
                 </template>
             </div>
-            <p style="margin: 0; color: var(--muted); font-size: 14px">
+            <p style="margin: 0; color: var(--sc-muted); font-size: 14px">
                 {{
                     selectedCard.card.is_unique
                         ? 'Unique: one copy per army.'
@@ -199,7 +202,7 @@ const problems = computed(() =>
                     <b>{{ mission.sides[draft.scale]!.game_length }}</b></span
                 >
             </div>
-            <p style="margin: 4px 0 0; color: var(--muted); font-size: 14px">
+            <p style="margin: 4px 0 0; color: var(--sc-muted); font-size: 14px">
                 {{ mission.note }} <span class="k">DEL</span> removes it from
                 your pair.
             </p>
@@ -220,7 +223,7 @@ const problems = computed(() =>
                 >
                 <span>Markers <b>{{ deployment.markers }}</b></span>
             </div>
-            <p style="margin: 4px 0 0; color: var(--muted); font-size: 14px">
+            <p style="margin: 4px 0 0; color: var(--sc-muted); font-size: 14px">
                 Entry edges, Zones of Influence and marker positions are printed
                 on the card.
                 <span class="k">DEL</span> removes it from your pair.

@@ -50,9 +50,9 @@ function pips(slot: (typeof ARMY_SLOTS)[number]): string[] {
         </template>
     </div>
     <div class="legend">
-        <span><i class="pip" style="color: var(--muted)" />faction</span>
-        <span><i class="pip b" style="color: var(--muted)" />building</span>
-        <span><i class="pip f" style="color: var(--muted)" />used</span>
+        <span><i class="pip" style="color: var(--sc-muted)" />faction</span>
+        <span><i class="pip b" style="color: var(--sc-muted)" />building</span>
+        <span><i class="pip f" style="color: var(--sc-muted)" />used</span>
     </div>
     <div class="bars">
         <div class="bar" style="color: var(--mineral)">

@@ -1,14 +1,13 @@
 <script setup lang="ts">
-import { Link, usePage } from '@inertiajs/vue3';
+import { Link } from '@inertiajs/vue3';
 import { computed } from 'vue';
 import ResourceIcon from '@/components/builder/ResourceIcon.vue';
 import { STEPS, useBuilder } from '@/composables/useArmyBuilder';
-import { dashboard, home, login } from '@/routes';
+import { home } from '@/routes';
 import { ARMY_SLOTS } from '@/types/army';
 
 const builder = useBuilder();
 const { draft, state, limits, gasUsed, mineralsUsed, slots } = builder;
-const page = usePage();
 
 const stepIndex = computed(() => STEPS.findIndex((s) => s.key === state.step));
 const slotsUsed = computed(() =>
@@ -78,9 +77,13 @@ const slotsTotal = computed(() =>
             </div>
         </div>
 
-        <Link v-if="page.props.auth.user" :href="dashboard()" class="menu-btn">
-            MY ARMIES
-        </Link>
-        <Link v-else :href="login()" class="menu-btn">LOG IN</Link>
+        <button
+            type="button"
+            class="menu-btn"
+            :aria-expanded="state.dialog !== null"
+            @click="builder.openDialog(state.dialog ? null : 'menu')"
+        >
+            MENU<kbd>F10</kbd>
+        </button>
     </header>
 </template>

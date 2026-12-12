@@ -18,31 +18,14 @@ use Inertia\Response;
 class ArmyListController extends Controller
 {
     /**
-     * Show the user's saved army lists.
-     */
-    public function index(Request $request): Response
-    {
-        /** @var User $user */
-        $user = $request->user();
-
-        $armyLists = $user->armyLists()
-            ->with(['faction', 'tacticalCards', 'units.unit', 'units.composition', 'units.upgrades', 'missions', 'deployments'])
-            ->latest('updated_at')
-            ->get();
-
-        return Inertia::render('armies/Index', [
-            'armyLists' => ArmyListSummaryResource::collection($armyLists)->resolve(),
-        ]);
-    }
-
-    /**
      * Show the builder for a new army. Guests may build; saving needs an account.
      */
-    public function create(CardCatalog $catalog): Response
+    public function create(Request $request, CardCatalog $catalog): Response
     {
         return Inertia::render('armies/Builder', [
             'catalog' => $catalog->toArray(),
             'armyList' => null,
+            'armyLists' => Inertia::optional(fn (): array => $this->savedArmyLists($request)),
         ]);
     }
 
@@ -64,7 +47,7 @@ class ArmyListController extends Controller
     /**
      * Show the builder for a saved army list.
      */
-    public function edit(ArmyList $armyList, CardCatalog $catalog): Response
+    public function edit(Request $request, ArmyList $armyList, CardCatalog $catalog): Response
     {
         Gate::authorize('update', $armyList);
 
@@ -73,6 +56,7 @@ class ArmyListController extends Controller
         return Inertia::render('armies/Builder', [
             'catalog' => $catalog->toArray(),
             'armyList' => (new ArmyListResource($armyList))->resolve(),
+            'armyLists' => Inertia::optional(fn (): array => $this->savedArmyLists($request)),
         ]);
     }
 
@@ -100,10 +84,34 @@ class ArmyListController extends Controller
     {
         Gate::authorize('delete', $armyList);
 
+        $deletingOpenList = url()->previous() === route('armies.edit', $armyList);
+
         $armyList->delete();
 
         Inertia::flash('toast', ['type' => 'success', 'message' => __('Army list deleted.')]);
 
-        return to_route('dashboard');
+        return $deletingOpenList ? to_route('armies.create') : back();
+    }
+
+    /**
+     * The signed-in user's lists for the Saved armies window, newest first.
+     *
+     * @return list<array<string, mixed>>
+     */
+    private function savedArmyLists(Request $request): array
+    {
+        $user = $request->user();
+
+        if (! $user instanceof User) {
+            return [];
+        }
+
+        $armyLists = $user->armyLists()
+            ->with(['faction', 'tacticalCards', 'units.unit', 'units.composition', 'units.upgrades', 'missions', 'deployments'])
+            ->latest('updated_at')
+            ->get();
+
+        /** @var list<array<string, mixed>> */
+        return ArmyListSummaryResource::collection($armyLists)->resolve();
     }
 }
