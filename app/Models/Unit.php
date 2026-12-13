@@ -20,12 +20,13 @@ use Illuminate\Support\Carbon;
  * @property ArmySlot $army_slot
  * @property bool $is_unique
  * @property list<string> $tags
+ * @property array<string, mixed>|null $profile Stat card: stats, combat tags, weapons and abilities per phase, tokens.
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  * @property-read Collection<int, UnitComposition> $compositions
  * @property-read Collection<int, UnitUpgrade> $upgrades
  */
-#[Fillable(['slug', 'name', 'race', 'abbreviation', 'army_slot', 'is_unique', 'tags'])]
+#[Fillable(['slug', 'name', 'race', 'abbreviation', 'army_slot', 'is_unique', 'tags', 'profile'])]
 class Unit extends Model
 {
     use HasFactionTags;
@@ -42,6 +43,7 @@ class Unit extends Model
             'army_slot' => ArmySlot::class,
             'is_unique' => 'boolean',
             'tags' => 'array',
+            'profile' => 'array',
         ];
     }
 

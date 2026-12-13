@@ -1,7 +1,9 @@
 <script setup lang="ts">
+import { router } from '@inertiajs/vue3';
 import { useEventListener } from '@vueuse/core';
 import { ref, watch } from 'vue';
 import { useBuilder } from '@/composables/useArmyBuilder';
+import { print as printRoute } from '@/routes/armies';
 
 const builder = useBuilder();
 const { savedLists, currentListId, state, listLimit } = builder;
@@ -18,6 +20,11 @@ const dateFormat = new Intl.DateTimeFormat('en-GB', {
     dateStyle: 'short',
     timeStyle: 'short',
 });
+
+/** Open the printable sheet of a saved list. */
+function print(id: number): void {
+    router.visit(printRoute(id));
+}
 
 function remove(id: number): void {
     if (confirming.value !== id) {
@@ -58,6 +65,9 @@ useEventListener(window, 'keydown', (event: KeyboardEvent) => {
     } else if (event.key.toUpperCase() === 'H') {
         event.preventDefault();
         builder.openShare(lists[active.value].id);
+    } else if (event.key.toUpperCase() === 'P') {
+        event.preventDefault();
+        print(lists[active.value].id);
     } else if (event.key === 'Delete' || event.key === 'Backspace') {
         event.preventDefault();
         remove(lists[active.value].id);
@@ -78,7 +88,8 @@ useEventListener(window, 'keydown', (event: KeyboardEvent) => {
                 <span class="meta"
                     >{{ savedLists.length
                     }}<template v-if="listLimit"> / {{ listLimit }}</template>
-                    lists · ↑↓ select · Enter load · H share · Del delete</span
+                    lists · ↑↓ select · Enter load · H share · P print · Del
+                    delete</span
                 >
             </h2>
 
@@ -163,6 +174,14 @@ useEventListener(window, 'keydown', (event: KeyboardEvent) => {
                         @click="builder.openShare(list.id)"
                     >
                         Share
+                    </button>
+                    <button
+                        type="button"
+                        class="army-share"
+                        :aria-label="`Print ${list.name}`"
+                        @click="print(list.id)"
+                    >
+                        Print
                     </button>
                     <button
                         type="button"

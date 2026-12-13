@@ -15,11 +15,12 @@ use Illuminate\Support\Carbon;
  * @property bool $is_specialist
  * @property string|null $replaces
  * @property list<int> $costs Mineral cost per composition position.
+ * @property array<string, mixed>|null $profile The weapons and abilities this upgrade adds, by phase.
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  * @property-read Unit $unit
  */
-#[Fillable(['unit_id', 'position', 'name', 'is_specialist', 'replaces', 'costs'])]
+#[Fillable(['unit_id', 'position', 'name', 'is_specialist', 'replaces', 'costs', 'profile'])]
 class UnitUpgrade extends Model
 {
     /**
@@ -32,6 +33,7 @@ class UnitUpgrade extends Model
         return [
             'is_specialist' => 'boolean',
             'costs' => 'array',
+            'profile' => 'array',
         ];
     }
 

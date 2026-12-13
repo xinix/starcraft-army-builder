@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Head, router } from '@inertiajs/vue3';
+import { Head, Link, router } from '@inertiajs/vue3';
 import { computed, ref } from 'vue';
 import ResourceIcon from '@/components/builder/ResourceIcon.vue';
 import DeploymentCardTile from '@/components/builder/cards/DeploymentCardTile.vue';
@@ -142,6 +142,9 @@ function copyToBuilder(): void {
                     >
                         Copy to my builder
                     </button>
+                    <Link :href="shared.print_url" class="menu-item">
+                        Print / save as PDF
+                    </Link>
                 </div>
             </div>
 

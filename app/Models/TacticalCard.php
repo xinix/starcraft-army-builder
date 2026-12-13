@@ -20,11 +20,12 @@ use Illuminate\Support\Carbon;
  * @property int $gas_cost
  * @property bool $is_unique
  * @property list<string> $tags
+ * @property list<array<string, mixed>>|null $tokens Stat cards of the tokens this card can put on the battlefield.
  * @property array<string, int> $slots
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  */
-#[Fillable(['slug', 'name', 'race', 'abbreviation', 'category', 'gas_cost', 'is_unique', 'tags', 'slots'])]
+#[Fillable(['slug', 'name', 'race', 'abbreviation', 'category', 'gas_cost', 'is_unique', 'tags', 'slots', 'tokens'])]
 class TacticalCard extends Model
 {
     use HasFactionTags;
@@ -41,6 +42,7 @@ class TacticalCard extends Model
             'category' => CardCategory::class,
             'is_unique' => 'boolean',
             'tags' => 'array',
+            'tokens' => 'array',
             'slots' => 'array',
         ];
     }

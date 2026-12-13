@@ -14,9 +14,11 @@ All pages, including future ones, must have the stylized StarCraft II game inter
 - **shadcn-vue components** (buttons, inputs, dialogs) are re-themed inside the shell by the token mapping at the end of `builder.css`. Use them for forms; don't restyle them per page.
 - **Keyboard.** The game is played from the keyboard: give new screens hotkeys where it makes sense, shown as yellow key badges (`.k`, `.hk`), and let Esc close or go back.
 - **Card art.** The cards' artwork belongs to Blizzard and Archon. Use the generic glyphs in `GameIcon.vue` and abbreviations; don't add card art to the repository.
+- **Print exception.** The printable army sheet (`armies/Print`) keeps the game shell on screen, but the sheet itself is white paper with dark ink, so a printout doesn't use a cartridge of ink. It still uses Orbitron/Rajdhani, chamfered stat boxes and the race colour (`--ink-accent`). Anything meant for paper follows this pattern.
 
 ## Rules and data
 
 - Card data: `database/data/*.json`, loaded by `CardCatalogSeeder`. Edit the JSON, then run `php artisan db:seed --class=CardCatalogSeeder`.
+- Stat cards: `database/data/unit_profiles.json` holds stats, weapons and abilities per phase for every unit (`units`), the weapons and abilities each upgrade adds (keyed by upgrade name, so renaming an upgrade in `units.json` means renaming it here too), token cards (`tokens`) and which unit, faction or tactical card brings each token (`links`). The data was extracted from the Archon card sheet PDFs; the merge of chosen upgrades into a unit's card is in `resources/js/lib/armySheet.ts`.
 - Army building rules exist twice and must stay in step, with the same messages: `app/Support/Army/ArmyValidator.php` (decides on save) and `resources/js/lib/armyRules.ts` (live feedback).
 - Cached values must be plain arrays: Laravel 13 refuses to unserialize objects from the cache (see `CardCatalog::plain()`).

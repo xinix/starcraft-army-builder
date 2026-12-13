@@ -144,5 +144,6 @@ export type SharedInfo = {
     updated_at: string | null;
     url: string;
     qr_url: string;
+    print_url: string;
     is_valid: boolean;
 };

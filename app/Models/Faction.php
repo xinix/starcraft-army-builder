@@ -16,13 +16,14 @@ use Illuminate\Support\Carbon;
  * @property Race $race
  * @property string $abbreviation
  * @property list<string> $tags
+ * @property list<array<string, mixed>>|null $tokens Stat cards of the tokens this card can put on the battlefield.
  * @property array<string, int> $slots
  * @property CardCategory|null $required_card_category
  * @property int|null $required_card_count
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  */
-#[Fillable(['slug', 'name', 'race', 'abbreviation', 'tags', 'slots', 'required_card_category', 'required_card_count'])]
+#[Fillable(['slug', 'name', 'race', 'abbreviation', 'tags', 'slots', 'required_card_category', 'required_card_count', 'tokens'])]
 class Faction extends Model
 {
     /**
@@ -35,6 +36,7 @@ class Faction extends Model
         return [
             'race' => Race::class,
             'tags' => 'array',
+            'tokens' => 'array',
             'slots' => 'array',
             'required_card_category' => CardCategory::class,
         ];

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ArmyListController;
+use App\Http\Controllers\ArmyListPrintController;
 use App\Http\Controllers\ArmyListShareController;
 use App\Http\Controllers\SharedArmyListController;
 use Illuminate\Support\Facades\Route;
@@ -12,6 +13,7 @@ Route::get('builder', [ArmyListController::class, 'create'])->name('armies.creat
 // Public, read-only links; a revoked link has no token and returns 404.
 Route::get('shared/{armyList:share_token}', [SharedArmyListController::class, 'show'])->name('armies.shared');
 Route::get('shared/{armyList:share_token}/qr.svg', [SharedArmyListController::class, 'qr'])->name('armies.shared.qr');
+Route::get('shared/{armyList:share_token}/print', [ArmyListPrintController::class, 'shared'])->name('armies.shared.print');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     // Login and e-mail verification land on /dashboard; the builder is the home screen.
@@ -20,6 +22,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::resource('armies', ArmyListController::class)
         ->only(['store', 'edit', 'update', 'destroy'])
         ->parameters(['armies' => 'armyList']);
+
+    Route::get('armies/{armyList}/print', [ArmyListPrintController::class, 'show'])->name('armies.print');
 
     Route::post('armies/{armyList}/share', [ArmyListShareController::class, 'store'])->name('armies.share.store');
     Route::delete('armies/{armyList}/share', [ArmyListShareController::class, 'destroy'])->name('armies.share.destroy');

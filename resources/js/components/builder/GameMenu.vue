@@ -4,6 +4,7 @@ import { useEventListener } from '@vueuse/core';
 import { computed } from 'vue';
 import { useBuilder } from '@/composables/useArmyBuilder';
 import { login, logout, register } from '@/routes';
+import { print } from '@/routes/armies';
 import { edit as profile } from '@/routes/profile';
 
 const builder = useBuilder();
@@ -27,6 +28,12 @@ const items = computed<Item[]>(() =>
                             hotkey: 'H',
                             run: () =>
                                 builder.openShare(builder.currentListId!),
+                        },
+                        {
+                            label: 'Print / save as PDF',
+                            hotkey: 'P',
+                            run: () =>
+                                router.visit(print(builder.currentListId!)),
                         },
                     ]
                   : []),

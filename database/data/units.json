@@ -658,6 +658,24 @@
                 "is_specialist": false,
                 "replaces": null,
                 "costs": [10]
+            },
+            {
+                "name": "Infested Missile Launcher - Acid Blast",
+                "is_specialist": true,
+                "replaces": "Infested C-14 Rifle",
+                "costs": [20]
+            },
+            {
+                "name": "Infested Missile Launcher - Scourgeshot",
+                "is_specialist": true,
+                "replaces": "Infested C-14 Rifle",
+                "costs": [20]
+            },
+            {
+                "name": "Wild Mutation",
+                "is_specialist": false,
+                "replaces": "Infested C-14 Rifle",
+                "costs": [0]
             }
         ]
     },
@@ -1111,11 +1129,23 @@
             {
                 "name": "Left Phase Disruptor",
                 "is_specialist": false,
-                "replaces": null,
+                "replaces": "Left Photon Disruptor",
                 "costs": [20]
             },
             {
                 "name": "Right Phase Disruptor",
+                "is_specialist": false,
+                "replaces": "Right Photon Disruptor",
+                "costs": [20]
+            },
+            {
+                "name": "Fury Unyielding",
+                "is_specialist": false,
+                "replaces": null,
+                "costs": [20]
+            },
+            {
+                "name": "For the Ancients",
                 "is_specialist": false,
                 "replaces": null,
                 "costs": [20]
@@ -1306,19 +1336,6 @@
                 "mineral_cost": 260
             }
         ],
-        "upgrades": [
-            {
-                "name": "Fury Unyielding",
-                "is_specialist": false,
-                "replaces": null,
-                "costs": [20]
-            },
-            {
-                "name": "For the Ancients",
-                "is_specialist": false,
-                "replaces": null,
-                "costs": [20]
-            }
-        ]
+        "upgrades": []
     }
 ]

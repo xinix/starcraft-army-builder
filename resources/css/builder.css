@@ -1589,7 +1589,7 @@
     color: #ffc4b0;
 }
 .sc .armies-dialog {
-    width: min(1100px, 94vw);
+    width: min(1190px, 94vw);
 }
 .sc .dialog-empty {
     margin: 10px 0 22px;
@@ -2225,6 +2225,11 @@
     color: var(--sc-muted);
     font-weight: 500;
 }
+.sc .shared-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
 .sc .shared-actions .menu-item {
     width: auto;
     padding: 0 28px;
@@ -2238,4 +2243,408 @@
 .sc .share-card .share-qr {
     width: 160px;
     height: 160px;
+}
+
+/* ── Printable army sheet ──────────────────────────────────────────────
+ * On screen the sheet sits on the SC2 backdrop as a sheet of paper; in print only the
+ * paper is left. Paper keeps the game's type and race colour but trades the dark panels
+ * for white, so a printout doesn't use a cartridge of ink.
+ */
+.sc.sheet-page {
+    position: static;
+    display: block;
+    min-height: 100vh;
+    overflow: visible;
+    user-select: text;
+    padding-bottom: 48px;
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            color-mix(in srgb, var(--sc-accent) 14%, transparent),
+            transparent 55%
+        ),
+        var(--bg);
+    --ink: #10161d;
+    --ink-muted: #5b6875;
+    --ink-line: #d3d9df;
+    --ink-accent: #1565a8;
+    --ink-tint: #e8f1fa;
+}
+.sc.sheet-page[data-race='zerg'] {
+    --ink-accent: #7b2c97;
+    --ink-tint: #f4e9f8;
+}
+.sc.sheet-page[data-race='protoss'] {
+    --ink-accent: #8c6a0b;
+    --ink-tint: #f8f1dc;
+}
+.sc .sheet-bar {
+    position: sticky;
+    top: 0;
+    height: 46px;
+}
+.sc .sheet-bar-title {
+    font-family: var(--head);
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    color: var(--sc-accent2);
+    text-transform: uppercase;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.sc .sheet-bar .spacer {
+    flex: 1;
+}
+.sc .sheet-bar-hint {
+    font-size: 13px;
+    color: var(--sc-muted);
+}
+.sc .sheet-print {
+    border-color: var(--sc-accent);
+    color: var(--sc-accent2);
+    box-shadow: 0 0 12px var(--glow);
+}
+.sc .sheet {
+    width: 210mm;
+    max-width: calc(100% - 32px);
+    margin: 28px auto 0;
+    padding: 12mm;
+    background: #fff;
+    color: var(--ink);
+    font-size: 12px;
+    line-height: 1.35;
+    clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 0 100%);
+    box-shadow: 0 0 0 1px var(--edge-hi);
+}
+.sc .sheet small {
+    font-size: 0.85em;
+    color: var(--ink-muted);
+    font-weight: 500;
+}
+.sc .sheet .muted {
+    color: var(--ink-muted);
+}
+.sc .sheet-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 10px;
+    border-bottom: 3px solid var(--ink-accent);
+}
+.sc .sheet-kicker {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+}
+.sc .sheet-title {
+    font-family: var(--head);
+    font-weight: 900;
+    font-size: 24px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-accent);
+    margin: 2px 0 6px;
+}
+.sc .sheet-totals {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    font-size: 13px;
+}
+.sc .sheet-totals b {
+    font-size: 15px;
+}
+.sc .sheet-valid {
+    font-weight: 700;
+    color: #1d7a3a;
+}
+.sc .sheet-valid.bad {
+    color: #b3261e;
+}
+.sc .sheet-qr {
+    margin: 0;
+    text-align: center;
+    font-size: 10px;
+    color: var(--ink-muted);
+}
+.sc .sheet-qr img {
+    width: 84px;
+    height: 84px;
+}
+.sc .sheet-h {
+    font-family: var(--head);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-accent);
+    margin: 14px 0 6px;
+}
+.sc .sheet-overview {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr);
+    gap: 18px;
+}
+.sc .sheet-table,
+.sc .weapon-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.sc .sheet-table th,
+.sc .weapon-table th {
+    text-align: left;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    border-bottom: 1px solid var(--ink);
+    padding: 3px 5px;
+}
+.sc .sheet-table td {
+    padding: 4px 5px;
+    border-bottom: 1px solid var(--ink-line);
+    vertical-align: top;
+}
+.sc .sheet-table .num {
+    text-align: right;
+    white-space: nowrap;
+}
+.sc .sheet-table td.num small {
+    display: block;
+}
+.sc .sheet-table tfoot td {
+    font-weight: 700;
+    border-bottom: 0;
+    border-top: 1px solid var(--ink);
+}
+.sc .sheet-table .slot {
+    display: block;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 9px;
+}
+.sc .sheet-table .upgrades span {
+    display: block;
+}
+.sc .sheet-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.sc .sheet-list li {
+    padding: 4px 5px;
+    border-bottom: 1px solid var(--ink-line);
+}
+.sc .sheet-list small {
+    display: inline-block;
+    width: 74px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 9px;
+}
+.sc .sheet-h-cards {
+    margin-top: 22px;
+}
+.sc .stat-card {
+    border: 1px solid var(--ink-line);
+    border-left: 4px solid var(--ink-accent);
+    margin-bottom: 10px;
+    break-inside: avoid;
+}
+.sc .stat-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 6px 8px;
+    background: var(--ink-tint);
+}
+.sc .stat-name h3 {
+    font-family: var(--head);
+    font-weight: 800;
+    font-size: 14px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin: 0;
+}
+.sc .stat-name .copies {
+    color: var(--ink-accent);
+    margin-left: 4px;
+}
+.sc .stat-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 10px;
+    font-size: 11px;
+    color: var(--ink-muted);
+}
+.sc .stat-upgrades {
+    font-size: 11px;
+    font-weight: 600;
+}
+.sc .stat-boxes {
+    display: flex;
+    gap: 4px;
+    margin: 0;
+}
+.sc .stat-boxes div {
+    min-width: 42px;
+    text-align: center;
+    background: #fff;
+    border: 1px solid var(--ink-accent);
+    clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 0 100%);
+    padding: 2px 4px 1px;
+}
+.sc .stat-boxes dd {
+    margin: 0;
+    font-family: var(--head);
+    font-weight: 800;
+    font-size: 15px;
+}
+.sc .stat-boxes dt {
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+}
+.sc .stat-phase {
+    padding: 4px 8px 6px;
+    border-top: 1px solid var(--ink-line);
+}
+.sc .stat-phase h4 {
+    font-family: var(--head);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-accent);
+    margin: 0 0 3px;
+}
+.sc .weapon-table {
+    font-size: 11px;
+    margin-bottom: 4px;
+    /* Same column widths in every table, so stats line up down the page. */
+    table-layout: fixed;
+}
+.sc .weapon-table th:nth-child(1) {
+    width: 22%;
+}
+.sc .weapon-table th:nth-child(2),
+.sc .weapon-table th:nth-child(4),
+.sc .weapon-table th:nth-child(5),
+.sc .weapon-table th:nth-child(8) {
+    width: 6%;
+}
+.sc .weapon-table th:nth-child(3) {
+    width: 9%;
+}
+.sc .weapon-table th:nth-child(6) {
+    width: 12%;
+}
+.sc .weapon-table th:nth-child(7) {
+    width: 7%;
+    white-space: nowrap;
+}
+.sc .weapon-table td {
+    padding: 2px 5px;
+    border-bottom: 1px solid var(--ink-line);
+    vertical-align: top;
+}
+.sc .weapon-table .weapon-name {
+    font-weight: 700;
+    white-space: normal;
+}
+.sc .weapon-table .weapon-name small {
+    display: block;
+    font-weight: 500;
+}
+.sc .weapon-table .keywords {
+    white-space: normal;
+}
+.sc .sheet .upgraded {
+    background: #fff4cc;
+}
+.sc .ability {
+    margin: 3px 0;
+    font-size: 11px;
+}
+.sc .ability.upgraded {
+    padding: 1px 4px;
+}
+.sc .ability-type,
+.sc .ability-cost {
+    display: inline-block;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #fff;
+    background: #5b6875;
+    padding: 0 4px;
+    margin: 0 2px;
+    border-radius: 2px;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+}
+.sc .ability-type.passive {
+    background: #c62828;
+}
+.sc .ability-type.active {
+    background: #1976d2;
+}
+.sc .ability-type.reaction {
+    background: #d97a00;
+}
+.sc .ability-cost {
+    background: #2e7d32;
+}
+.sc .sheet-foot {
+    margin-top: 14px;
+    font-size: 10px;
+    color: var(--ink-muted);
+}
+
+@media print {
+    @page {
+        size: A4;
+        margin: 12mm;
+    }
+    html,
+    body {
+        background: #fff !important;
+    }
+    .sc.sheet-page {
+        background: none;
+        padding: 0;
+    }
+    .sc .sheet-bar {
+        display: none;
+    }
+    .sc .sheet {
+        width: auto;
+        max-width: none;
+        margin: 0;
+        padding: 0;
+        clip-path: none;
+        box-shadow: none;
+    }
+    .sc .sheet .upgraded,
+    .sc .stat-head {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+    /* Stat cards start on their own page, so the overview stays one sheet to hand around. */
+    .sc .sheet-h-cards {
+        break-before: page;
+        margin-top: 0;
+    }
+    .sc .sheet-cards + .sheet-cards .sheet-h-cards {
+        break-before: auto;
+        margin-top: 14px;
+    }
 }

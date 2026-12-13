@@ -38,6 +38,7 @@ class SharedArmyListController extends Controller
                 'updated_at' => $armyList->updated_at?->toIso8601String(),
                 'url' => $armyList->shareUrl(),
                 'qr_url' => route('armies.shared.qr', $armyList->share_token),
+                'print_url' => route('armies.shared.print', $armyList->share_token),
                 'is_valid' => app(ArmyValidator::class)->validate(Roster::fromArmyList($armyList)) === [],
             ],
         ]);
