@@ -28,7 +28,7 @@ class SiteStats
      */
     private function build(): array
     {
-        $factions = DB::table('army_lists')
+        $factions = array_values(DB::table('army_lists')
             ->join('factions', 'factions.id', '=', 'army_lists.faction_id')
             ->select('factions.name', 'factions.race', 'factions.abbreviation', DB::raw('count(*) as armies'))
             ->groupBy('factions.id', 'factions.name', 'factions.race', 'factions.abbreviation')
@@ -41,7 +41,7 @@ class SiteStats
                 'abbreviation' => (string) $row->abbreviation,
                 'armies' => (int) $row->armies,
             ])
-            ->all();
+            ->all());
 
         $races = ['terran' => 0, 'zerg' => 0, 'protoss' => 0];
 
@@ -76,7 +76,7 @@ class SiteStats
      */
     private function popularUnits(bool $heroes, int $limit = 3): array
     {
-        return DB::table('army_list_units')
+        return array_values(DB::table('army_list_units')
             ->join('units', 'units.id', '=', 'army_list_units.unit_id')
             ->where('units.army_slot', $heroes ? '=' : '!=', ArmySlot::Hero->value)
             ->select('units.name', 'units.race', DB::raw('count(distinct army_list_units.army_list_id) as armies'))
@@ -90,7 +90,6 @@ class SiteStats
                 'race' => (string) $row->race,
                 'armies' => (int) $row->armies,
             ])
-            ->values()
-            ->all();
+            ->all());
     }
 }

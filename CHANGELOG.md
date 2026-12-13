@@ -2,6 +2,12 @@
 
 What's new in the StarCraft TMG Army Builder. Versions follow `package.json`; dates are DD/MM/YYYY.
 
+## v0.4.1 - 13/12/2026
+
+### 🐛 Fixes
+
+- v0.4.0 didn't reach the website because an automatic code check failed. This release publishes it: the new homepage, community stats and Ko-fi support.
+
 ## v0.4.0 - 13/12/2026
 
 ### ✨ New features
