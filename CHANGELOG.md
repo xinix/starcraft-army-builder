@@ -2,6 +2,12 @@
 
 What's new in the StarCraft TMG Army Builder. Versions follow `package.json`; dates are DD/MM/YYYY.
 
+## v0.2.1 - 13/12/2026
+
+### 🔧 Improvements
+
+- **New app icon**: the browser tab and phone home screen now show the Army Builder's own icon, three stacked chevrons on a dark panel, instead of the default Laravel logo.
+
 ## v0.2.0 - 13/12/2026
 
 The builder now works on phones and tablets.
