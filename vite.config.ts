@@ -3,7 +3,7 @@ import { wayfinder } from '@laravel/vite-plugin-wayfinder';
 import tailwindcss from '@tailwindcss/vite';
 import vue from '@vitejs/plugin-vue';
 import laravel from 'laravel-vite-plugin';
-import { bunny } from 'laravel-vite-plugin/fonts';
+import { bunny, local } from 'laravel-vite-plugin/fonts';
 import { readFileSync } from 'node:fs';
 import { defineConfig, lazyPlugins } from 'vite-plus';
 
@@ -24,8 +24,14 @@ export default defineConfig({
                 bunny('Instrument Sans', {
                     weights: [400, 500, 600],
                 }),
-                bunny('Rajdhani', {
-                    weights: [400, 500, 600, 700],
+                // Self-hosted woff2 only, with glyph bounding boxes fixed:
+                // Bunny's files make Firefox warn "Glyph bbox was incorrect".
+                // See resources/fonts/rajdhani/README.md.
+                local('Rajdhani', {
+                    variants: [400, 500, 600, 700].map((weight) => ({
+                        src: `resources/fonts/rajdhani/rajdhani-latin-${weight}-normal.woff2`,
+                        weight,
+                    })),
                 }),
                 bunny('Orbitron', {
                     weights: [500, 700, 900],
