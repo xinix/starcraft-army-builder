@@ -2,6 +2,12 @@
 
 What's new in the StarCraft TMG Army Builder. Versions follow `package.json`; dates are DD/MM/YYYY.
 
+## v0.4.2 - 13/12/2026
+
+### 🐛 Fixes
+
+- Armies with two units of the same type that share an upgrade, such as two Stalkers that both take Path of Shadows, can be saved again. Before, saving failed with "field has a duplicate value" messages; this also affected the Protoss Starter preset.
+
 ## v0.4.1 - 13/12/2026
 
 ### 🐛 Fixes

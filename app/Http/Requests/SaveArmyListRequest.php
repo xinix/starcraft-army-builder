@@ -6,6 +6,7 @@ use App\Enums\EngagementScale;
 use App\Models\User;
 use App\Support\Army\ArmyValidator;
 use App\Support\Army\Roster;
+use Closure;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
@@ -31,13 +32,25 @@ class SaveArmyListRequest extends FormRequest
             'units' => ['present', 'array', 'max:40'],
             'units.*.unit' => ['required', 'string', Rule::exists('units', 'slug')],
             'units.*.composition' => ['required', 'integer'],
-            'units.*.upgrades' => ['present', 'array'],
-            'units.*.upgrades.*' => ['integer', 'distinct'],
+            // Each upgrade once per unit; two units of the same type may buy the same upgrades.
+            // (A 'distinct' rule on units.*.upgrades.* would compare across all units.)
+            'units.*.upgrades' => ['present', 'array', $this->noRepeatedUpgrades(...)],
+            'units.*.upgrades.*' => ['integer'],
             'missions' => ['present', 'array'],
             'missions.*' => ['string', 'distinct', Rule::exists('missions', 'slug')],
             'deployments' => ['present', 'array'],
             'deployments.*' => ['string', 'distinct', Rule::exists('deployments', 'slug')],
         ];
+    }
+
+    /**
+     * @param  Closure(string): mixed  $fail
+     */
+    private function noRepeatedUpgrades(string $attribute, mixed $value, Closure $fail): void
+    {
+        if (is_array($value) && count($value) !== count(array_unique($value))) {
+            $fail('A unit can buy each upgrade only once.');
+        }
     }
 
     /**

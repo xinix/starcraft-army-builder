@@ -7,6 +7,7 @@ use App\Models\Unit;
 use App\Models\User;
 use Database\Seeders\CardCatalogSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\File;
 use Tests\TestCase;
 
 class ArmyListTest extends TestCase
@@ -270,6 +271,36 @@ class ArmyListTest extends TestCase
             ->assertSessionHasNoErrors();
     }
 
+    public function test_valid_preset_armies_can_be_saved(): void
+    {
+        // The Protoss Starter fields two Stalkers with the same upgrades: allowed, as they are different units.
+        $presets = collect(File::json(database_path('data/preset_armies.json')))
+            ->whereIn('slug', ['zerg-starter', 'zerg-founders', 'protoss-starter']);
+
+        $user = User::factory()->create();
+
+        foreach ($presets as $preset) {
+            $this->actingAs($user)
+                ->post(route('armies.store'), [
+                    ...$preset,
+                    'units' => array_map(fn (array $entry) => $this->unit($entry['unit'], $this->composition($entry['unit'], $entry['models']), $entry['upgrades']), $preset['units']),
+                ])
+                ->assertSessionHasNoErrors();
+        }
+
+        $this->assertSame(3, $user->armyLists()->count());
+    }
+
+    public function test_a_unit_cannot_buy_the_same_upgrade_twice(): void
+    {
+        $army = $this->raynorsRaiders();
+        $army['units'][0]['upgrades'][] = $army['units'][0]['upgrades'][0];
+
+        $this->actingAs(User::factory()->create())
+            ->post(route('armies.store'), $army)
+            ->assertSessionHasErrors('units.0.upgrades');
+    }
+
     public function test_the_dashboard_sends_users_to_the_homepage(): void
     {
         $this->actingAs(User::factory()->create())
@@ -303,6 +334,19 @@ class ArmyListTest extends TestCase
             'missions' => ['supply-drop', 'gather'],
             'deployments' => ['acropolis', 'proving-grounds'],
         ];
+    }
+
+    /**
+     * Position of the composition with this many models.
+     */
+    private function composition(string $slug, int $models): int
+    {
+        $index = Unit::query()->with('compositions')->where('slug', $slug)->sole()
+            ->compositions->search(fn ($composition) => $composition->models === $models);
+
+        $this->assertIsInt($index, "{$slug} has no {$models}-model composition");
+
+        return $index;
     }
 
     /**
