@@ -99,7 +99,12 @@
             "hero": 1
         },
         "required_card_category": "virus",
-        "required_card_count": 1
+        "required_card_count": 1,
+        "allied_units": {
+            "faction_tag": "Terran",
+            "combat_tags": ["Ground", "Mechanical"],
+            "gains_combat_tag": "Infested"
+        }
     },
     {
         "slug": "daelaam",

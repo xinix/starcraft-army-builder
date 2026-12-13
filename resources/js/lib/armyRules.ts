@@ -18,7 +18,7 @@ import type {
     UnitComposition,
 } from '@/types/army';
 
-type Tagged = { tags: string[] };
+type Tagged = { tags: string[]; combat_tags?: string[] };
 
 export type SlotBreakdown = Record<
     ArmySlot,
@@ -43,13 +43,39 @@ export const emptySlots = (): SlotCounts => ({
     hero: 0,
 });
 
+/**
+ * Whether a faction card passive lets this unit in from another faction, such as Stukov's
+ * Forces taking units with the Terran tag and both Ground and Mechanical combat tags.
+ */
+export function isAllied(card: Tagged, faction: Faction): boolean {
+    const rule = faction.allied_units;
+
+    return (
+        rule !== null &&
+        card.combat_tags !== undefined &&
+        card.tags.includes(rule.faction_tag) &&
+        rule.combat_tags.every((tag) => card.combat_tags!.includes(tag))
+    );
+}
+
+/** The faction tags the faction card covers for this card: its own, plus the allied faction's tag. */
+function tagsAllowedBy(card: Tagged, faction: Faction): string[] {
+    return isAllied(card, faction)
+        ? [...faction.tags, faction.allied_units!.faction_tag]
+        : faction.tags;
+}
+
 /** Every tag on the card must also appear on the faction card (rulebook 9.1.2). */
 export function isAllowed(card: Tagged, faction: Faction): boolean {
-    return card.tags.every((tag) => faction.tags.includes(tag));
+    const allowed = tagsAllowedBy(card, faction);
+
+    return card.tags.every((tag) => allowed.includes(tag));
 }
 
 export function missingTag(card: Tagged, faction: Faction): string | null {
-    return card.tags.find((tag) => !faction.tags.includes(tag)) ?? null;
+    const allowed = tagsAllowedBy(card, faction);
+
+    return card.tags.find((tag) => !allowed.includes(tag)) ?? null;
 }
 
 export function createArmyRules(catalog: Catalog) {

@@ -48,6 +48,27 @@ class Unit extends Model
     }
 
     /**
+     * Combat tags from the unit's stat card (Ground, Mechanical, Biological, ...).
+     *
+     * @return list<string>
+     */
+    public function combatTags(): array
+    {
+        /** @var list<string> */
+        return $this->profile['combat_tags'] ?? [];
+    }
+
+    /**
+     * Faction card passives can let in units from another faction (see Faction::allies()).
+     *
+     * @return list<string>
+     */
+    protected function tagsAllowedBy(Faction $faction): array
+    {
+        return $faction->tagsFor($this);
+    }
+
+    /**
      * The model counts this unit can be fielded at, smallest first.
      *
      * @return HasMany<UnitComposition, $this>

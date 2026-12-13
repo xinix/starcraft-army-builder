@@ -3,6 +3,7 @@ import factions from '../../../database/data/factions.json';
 import missions from '../../../database/data/missions.json';
 import tacticalCards from '../../../database/data/tactical_cards.json';
 import presets from '../../../database/data/preset_armies.json';
+import unitProfiles from '../../../database/data/unit_profiles.json';
 import units from '../../../database/data/units.json';
 import { ARMY_SLOTS } from '@/types/army';
 import type { Catalog, PresetArmy, SlotCounts } from '@/types/army';
@@ -37,6 +38,7 @@ export function catalog(): Catalog {
                       count: f.required_card_count!,
                   }
                 : null,
+            allied_units: f.allied_units ?? null,
         })) as Catalog['factions'],
         tactical_cards: tacticalCards.map((c) => ({
             ...c,
@@ -44,6 +46,13 @@ export function catalog(): Catalog {
         })) as Catalog['tactical_cards'],
         units: units.map((u) => ({
             ...u,
+            combat_tags:
+                (
+                    unitProfiles.units as Record<
+                        string,
+                        { combat_tags?: string[] }
+                    >
+                )[u.slug]?.combat_tags ?? [],
             compositions: u.compositions.map((c) => ({ ...c, id: ++id })),
             upgrades: u.upgrades.map((g) => ({ ...g, id: ++id })),
         })) as Catalog['units'],

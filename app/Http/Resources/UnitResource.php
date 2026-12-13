@@ -28,6 +28,7 @@ class UnitResource extends JsonResource
             'army_slot' => $this->army_slot,
             'is_unique' => $this->is_unique,
             'tags' => $this->tags,
+            'combat_tags' => $this->combatTags(),
             'compositions' => $this->compositions->map(fn (UnitComposition $composition) => [
                 'id' => $composition->id,
                 'models' => $composition->models,

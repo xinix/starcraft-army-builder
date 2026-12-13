@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\ArmyList;
+use App\Models\Faction;
 use App\Models\Unit;
 use App\Models\User;
 use Database\Seeders\CardCatalogSeeder;
@@ -105,6 +106,52 @@ class ArmyListTest extends TestCase
         $this->actingAs(User::factory()->create())
             ->post(route('armies.store'), $payload)
             ->assertSessionHasErrors(['units.9.unit' => "Raynor's Raiders (Marine) needs the Raynor's Raiders faction tag."]);
+    }
+
+    public function test_stukovs_forces_can_take_terran_ground_and_mechanical_units(): void
+    {
+        $payload = $this->stukovsForces();
+
+        $this->actingAs(User::factory()->create())
+            ->post(route('armies.store'), $payload)
+            ->assertSessionHasNoErrors();
+
+        $this->assertSame(['stukov', 'goliath', 'siege-tank'], ArmyList::query()->sole()->units->map(fn ($entry) => $entry->unit->slug)->all());
+    }
+
+    public function test_stukovs_forces_cannot_take_other_terran_units(): void
+    {
+        $payload = $this->stukovsForces();
+        $payload['units'][] = $this->unit('marine');
+        $payload['units'][] = $this->unit('raven');
+
+        $this->actingAs(User::factory()->create())
+            ->post(route('armies.store'), $payload)
+            ->assertSessionHasErrors([
+                'units.3.unit' => 'Marine needs the Terran faction tag.',
+                'units.4.unit' => 'Raven needs the Terran faction tag.',
+            ]);
+    }
+
+    public function test_other_zerg_factions_cannot_take_terran_mechanical_units(): void
+    {
+        $payload = $this->stukovsForces();
+        $payload['faction'] = 'zerg-swarm';
+        $payload['tactical_cards'] = ['hydra-den', 'accel-creep'];
+        $payload['units'] = [$this->unit('goliath')];
+
+        $this->actingAs(User::factory()->create())
+            ->post(route('armies.store'), $payload)
+            ->assertSessionHasErrors(['units.0.unit' => 'Goliath needs the Terran faction tag.']);
+    }
+
+    public function test_allied_units_gain_the_infested_combat_tag(): void
+    {
+        $stukov = Faction::query()->where('slug', 'stukovs-forces')->sole();
+        $goliath = Unit::query()->where('slug', 'goliath')->sole();
+
+        $this->assertSame(['Armoured', 'Mechanical', 'Ground', 'Infested'], $stukov->combatTagsFor($goliath));
+        $this->assertSame(['Armoured', 'Mechanical', 'Ground'], Faction::query()->where('slug', 'raynors-raiders')->sole()->combatTagsFor($goliath));
     }
 
     public function test_units_must_fit_their_army_slots(): void
@@ -306,6 +353,24 @@ class ArmyListTest extends TestCase
         $this->actingAs(User::factory()->create())
             ->get(route('dashboard'))
             ->assertRedirect(route('home'));
+    }
+
+    /**
+     * Stukov with a Goliath and a Siege Tank let in by Ashes of the UED.
+     *
+     * @return array<string, mixed>
+     */
+    private function stukovsForces(): array
+    {
+        return [
+            'name' => 'Ashes of the UED',
+            'faction' => 'stukovs-forces',
+            'scale' => 'skirmish',
+            'tactical_cards' => ['heal-path', 'hydra-den'],
+            'units' => [$this->unit('stukov'), $this->unit('goliath'), $this->unit('siege-tank')],
+            'missions' => ['supply-drop', 'frontlines'],
+            'deployments' => ['agria-valley', 'dirt-side'],
+        ];
     }
 
     /**

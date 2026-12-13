@@ -30,6 +30,14 @@ export type Faction = {
     tags: string[];
     slots: SlotCounts;
     required_card: { category: CardCategory; count: number } | null;
+    /** Units of another faction this card lets in by combat tag (Stukov's Forces: Ashes of the UED). */
+    allied_units: AlliedUnits | null;
+};
+
+export type AlliedUnits = {
+    faction_tag: string;
+    combat_tags: string[];
+    gains_combat_tag: string | null;
 };
 
 export type TacticalCard = {
@@ -67,6 +75,7 @@ export type Unit = {
     army_slot: ArmySlot;
     is_unique: boolean;
     tags: string[];
+    combat_tags: string[];
     compositions: UnitComposition[];
     upgrades: UnitUpgrade[];
 };

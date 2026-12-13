@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vite-plus/test';
-import { createArmyRules } from '@/lib/armyRules';
+import { createArmyRules, isAllowed, missingTag } from '@/lib/armyRules';
 import { catalog } from '@/lib/testCatalog';
 import { ARMY_SLOTS } from '@/types/army';
 import type { ArmyDraft, DraftUnit } from '@/types/army';
@@ -107,6 +107,37 @@ describe('army rules', () => {
         expect(rules.unitBlock(draft, rules.unit('raynor'))).toBe(
             'Not enough hero slots.',
         );
+    });
+
+    it("lets Stukov's Forces take Terran Ground + Mechanical units", () => {
+        const draft: ArmyDraft = {
+            name: 'Ashes of the UED',
+            faction: 'stukovs-forces',
+            scale: 'skirmish',
+            tactical_cards: ['heal-path', 'hydra-den'],
+            units: [unit('stukov'), unit('goliath')],
+            missions: ['supply-drop', 'frontlines'],
+            deployments: ['agria-valley', 'dirt-side'],
+        };
+        const stukov = rules.factions.get('stukovs-forces')!;
+
+        expect(isAllowed(rules.unit('goliath'), stukov)).toBe(true);
+        expect(rules.unitBlock(draft, rules.unit('siege-tank'))).toBeNull();
+        // Biological, and Flying: both miss a combat tag the passive asks for.
+        expect(rules.unitBlock(draft, rules.unit('marine'))).toBe(
+            'Requires faction tag: Terran',
+        );
+        expect(rules.unitBlock(draft, rules.unit('raven'))).toBe(
+            'Requires faction tag: Terran',
+        );
+        expect(rules.errors(draft)).toEqual([]);
+    });
+
+    it('keeps Terran Ground + Mechanical units out of other Zerg factions', () => {
+        const swarm = rules.factions.get('kerrigans-swarm')!;
+
+        expect(isAllowed(rules.unit('goliath'), swarm)).toBe(false);
+        expect(missingTag(rules.unit('siege-tank'), swarm)).toBe('Terran');
     });
 
     it('requires exactly one Creep card for the Zerg swarms', () => {

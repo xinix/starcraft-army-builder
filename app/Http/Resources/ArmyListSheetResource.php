@@ -72,7 +72,10 @@ class ArmyListSheetResource extends JsonResource
                     'replaces' => $upgrade->replaces,
                     'profile' => $upgrade->profile,
                 ])->all(),
-                'profile' => $entry->unit->profile,
+                'profile' => $entry->unit->profile === null ? null : [
+                    ...$entry->unit->profile,
+                    'combat_tags' => $this->faction->combatTagsFor($entry->unit),
+                ],
             ])->all(),
             'missions' => $this->missions->map(fn (Mission $mission) => [
                 'name' => $mission->name,

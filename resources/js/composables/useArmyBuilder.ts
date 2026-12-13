@@ -23,7 +23,7 @@ import {
     update as updateArmyList,
 } from '@/actions/App/Http/Controllers/ArmyListController';
 import { GRID_CODES } from '@/composables/useKeyboardLayout';
-import { createArmyRules } from '@/lib/armyRules';
+import { createArmyRules, isAllowed } from '@/lib/armyRules';
 import { encodeDraft } from '@/lib/draftLink';
 import { presetDraft } from '@/lib/presets';
 import { login } from '@/routes';
@@ -246,11 +246,9 @@ export function useArmyBuilder(catalog: Catalog, saved: SavedArmyList | null) {
                     rules.card(s),
                 ) === null,
         );
-        draft.value.units = draft.value.units.filter((u) => {
-            const tags = rules.unit(u.unit).tags;
-
-            return tags.every((t) => f.tags.includes(t));
-        });
+        draft.value.units = draft.value.units.filter((u) =>
+            isAllowed(rules.unit(u.unit), f),
+        );
 
         const removed =
             before -
@@ -861,11 +859,12 @@ export function useArmyBuilder(catalog: Catalog, saved: SavedArmyList | null) {
 
     function recruitCommands(cells: (Command | null)[]): void {
         const f = faction.value;
-        const available = catalog.units.filter(
-            (u) =>
-                u.race === race.value &&
-                u.tags.every((t) => f.tags.includes(t)),
-        );
+        // The faction's own units first, then units a faction passive lets in from another race.
+        const available = catalog.units
+            .filter((u) => isAllowed(u, f))
+            .sort(
+                (a, b) => Number(a.race !== f.race) - Number(b.race !== f.race),
+            );
         const { items, pages, page: current } = paged(available);
 
         items.forEach((u, i) => {

@@ -14,7 +14,7 @@ trait HasFactionTags
      */
     public function isAllowedFor(Faction $faction): bool
     {
-        return array_diff($this->tags, $faction->tags) === [];
+        return array_diff($this->tags, $this->tagsAllowedBy($faction)) === [];
     }
 
     /**
@@ -22,6 +22,16 @@ trait HasFactionTags
      */
     public function missingTagFor(Faction $faction): ?string
     {
-        return array_values(array_diff($this->tags, $faction->tags))[0] ?? null;
+        return array_values(array_diff($this->tags, $this->tagsAllowedBy($faction)))[0] ?? null;
+    }
+
+    /**
+     * The tags the faction card covers for this card.
+     *
+     * @return list<string>
+     */
+    protected function tagsAllowedBy(Faction $faction): array
+    {
+        return $faction->tags;
     }
 }

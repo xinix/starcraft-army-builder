@@ -48,10 +48,9 @@ Every page, including future ones, has the stylized StarCraft II interface look.
 - Skirmish: 1000 minerals, 100 gas. Standard: 2000 minerals, 200 gas.
 - Tactical cards cost gas and add army slots. Unique cards can be taken once.
 - Zerg Swarm, Kerrigan's Swarm and Zagara's Swarm take exactly one Creep card. Stukov's Forces takes exactly one Virus card.
+- Stukov's Forces may also take Terran units with both the Ground and Mechanical combat tags (Ashes of the UED: Goliath, Siege Tank). They gain the Infested combat tag on the printed sheet.
 - A unit fills slots of its type equal to the supply value of the chosen composition. Units and upgrades cost minerals.
 - Two different Mission cards and two different Deployment cards. Deployments must match the scale.
-
-Not yet modelled: Stukov's Forces taking Terran Ground + Mechanical units, which needs combat tags in the data.
 
 ## Keyboard
 
