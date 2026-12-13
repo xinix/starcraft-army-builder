@@ -21,6 +21,11 @@ const items = computed<Item[]>(() =>
                   hotkey: 'A',
                   run: () => builder.openDialog('armies'),
               },
+              {
+                  label: 'Preset armies',
+                  hotkey: 'E',
+                  run: () => builder.openDialog('presets'),
+              },
               ...(builder.currentListId
                   ? [
                         {
@@ -54,6 +59,11 @@ const items = computed<Item[]>(() =>
                   label: 'Register',
                   hotkey: 'R',
                   run: () => router.visit(register()),
+              },
+              {
+                  label: 'Preset armies',
+                  hotkey: 'E',
+                  run: () => builder.openDialog('presets'),
               },
               { label: 'New army', hotkey: 'N', run: builder.newArmy },
           ],

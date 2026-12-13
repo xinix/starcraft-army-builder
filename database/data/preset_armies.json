@@ -1,0 +1,227 @@
+[
+    {
+        "slug": "terran-starter",
+        "name": "Terran Starter",
+        "source": "Rulebook p. 108",
+        "faction": "terran-armed",
+        "scale": "skirmish",
+        "tactical_cards": ["barracks", "factory", "orbital-command"],
+        "units": [
+            {
+                "unit": "marine",
+                "models": 9,
+                "upgrades": ["Combat Shield", "Grenades – Frag", "Bayonet"]
+            },
+            {
+                "unit": "marauder",
+                "models": 2,
+                "upgrades": ["Laser Targeting Systems"]
+            },
+            {
+                "unit": "marauder",
+                "models": 2,
+                "upgrades": ["Veteran of Tarsonis", "Kinetic Foam"]
+            },
+            {
+                "unit": "medic",
+                "models": 3,
+                "upgrades": ["Stabilizer Medpacks"]
+            },
+            {
+                "unit": "goliath",
+                "models": 1,
+                "upgrades": ["Scatter Missiles"]
+            }
+        ],
+        "missions": ["supply-drop", "gather"],
+        "deployments": ["abandoned-camp", "agria-valley"]
+    },
+    {
+        "slug": "terran-founders",
+        "name": "Terran Founders Edition Starter",
+        "source": "Rulebook p. 109",
+        "faction": "raynors-raiders",
+        "scale": "skirmish",
+        "tactical_cards": ["barracks", "academy", "orbital-command"],
+        "units": [
+            {
+                "unit": "marine",
+                "models": 6,
+                "upgrades": ["AGG-12", "Rocket Launcher"]
+            },
+            {
+                "unit": "rr-marine",
+                "models": 6,
+                "upgrades": []
+            },
+            {
+                "unit": "marauder",
+                "models": 2,
+                "upgrades": ["Kinetic Foam"]
+            },
+            {
+                "unit": "medic",
+                "models": 3,
+                "upgrades": ["Stabilizer Medpacks"]
+            },
+            {
+                "unit": "raynor",
+                "models": 1,
+                "upgrades": []
+            }
+        ],
+        "missions": ["supply-drop", "divide"],
+        "deployments": ["agria-valley", "dirt-side"]
+    },
+    {
+        "slug": "zerg-starter",
+        "name": "Zerg Starter",
+        "source": "Rulebook p. 110",
+        "faction": "zerg-swarm",
+        "scale": "skirmish",
+        "tactical_cards": ["accel-creep", "evo", "overseer", "hydra-den"],
+        "units": [
+            {
+                "unit": "swarmling",
+                "models": 18,
+                "upgrades": []
+            },
+            {
+                "unit": "corpser",
+                "models": 3,
+                "upgrades": [
+                    "Burrow Ambush",
+                    "Tunneling Claws",
+                    "Hydriodic Bile"
+                ]
+            },
+            {
+                "unit": "hydralisk",
+                "models": 4,
+                "upgrades": ["Ancillary Carapace"]
+            },
+            {
+                "unit": "queen",
+                "models": 1,
+                "upgrades": ["Creep Speed"]
+            }
+        ],
+        "missions": ["supply-drop", "gather"],
+        "deployments": ["abandoned-camp", "dirt-side"]
+    },
+    {
+        "slug": "zerg-founders",
+        "name": "Zerg Founders Edition Starter",
+        "source": "Rulebook p. 111",
+        "faction": "kerrigans-swarm",
+        "scale": "skirmish",
+        "tactical_cards": ["malig-creep", "evo", "overseer", "spawning-pool"],
+        "units": [
+            {
+                "unit": "zergling",
+                "models": 12,
+                "upgrades": []
+            },
+            {
+                "unit": "ks-raptor",
+                "models": 6,
+                "upgrades": []
+            },
+            {
+                "unit": "roach",
+                "models": 3,
+                "upgrades": []
+            },
+            {
+                "unit": "queen",
+                "models": 1,
+                "upgrades": []
+            },
+            {
+                "unit": "kerrigan",
+                "models": 1,
+                "upgrades": []
+            }
+        ],
+        "missions": ["frontlines", "hold-position"],
+        "deployments": ["frontier", "char-plains"]
+    },
+    {
+        "slug": "protoss-starter",
+        "name": "Protoss Starter",
+        "source": "Rulebook p. 112",
+        "faction": "daelaam",
+        "scale": "skirmish",
+        "tactical_cards": ["forge", "twilight", "observer"],
+        "units": [
+            {
+                "unit": "zealot",
+                "models": 3,
+                "upgrades": [
+                    "My Life for Aiur",
+                    "Leg Enhancements",
+                    "We Stand as One"
+                ]
+            },
+            {
+                "unit": "adept",
+                "models": 4,
+                "upgrades": ["Resonating Glaives", "Glaive Strike"]
+            },
+            {
+                "unit": "sentry",
+                "models": 2,
+                "upgrades": ["Solid-Field Projectors", "Hallucination"]
+            },
+            {
+                "unit": "stalker",
+                "models": 1,
+                "upgrades": ["Path of Shadows", "Fury of the Nerazim"]
+            },
+            {
+                "unit": "stalker",
+                "models": 1,
+                "upgrades": ["Path of Shadows", "Fury of the Nerazim"]
+            }
+        ],
+        "missions": ["hold-position", "gather"],
+        "deployments": ["abandoned-camp", "frontier"]
+    },
+    {
+        "slug": "protoss-founders",
+        "name": "Protoss Founders Edition Starter",
+        "source": "Rulebook p. 113",
+        "faction": "khalai",
+        "scale": "skirmish",
+        "tactical_cards": ["gateway", "warp-prism", "observer"],
+        "units": [
+            {
+                "unit": "zealot",
+                "models": 3,
+                "upgrades": ["My Life for Aiur"]
+            },
+            {
+                "unit": "praetor",
+                "models": 3,
+                "upgrades": []
+            },
+            {
+                "unit": "adept",
+                "models": 4,
+                "upgrades": ["Glaive Strike"]
+            },
+            {
+                "unit": "sentry",
+                "models": 2,
+                "upgrades": []
+            },
+            {
+                "unit": "artanis",
+                "models": 1,
+                "upgrades": []
+            }
+        ],
+        "missions": ["frontlines", "divide"],
+        "deployments": ["frontier", "char-plains"]
+    }
+]

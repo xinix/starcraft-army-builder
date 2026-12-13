@@ -1,57 +1,8 @@
 import { describe, expect, it } from 'vite-plus/test';
-import deployments from '../../../database/data/deployments.json';
-import factions from '../../../database/data/factions.json';
-import missions from '../../../database/data/missions.json';
-import tacticalCards from '../../../database/data/tactical_cards.json';
-import units from '../../../database/data/units.json';
 import { createArmyRules } from '@/lib/armyRules';
+import { catalog } from '@/lib/testCatalog';
 import { ARMY_SLOTS } from '@/types/army';
-import type { ArmyDraft, Catalog, DraftUnit, SlotCounts } from '@/types/army';
-
-/** Build the catalog the way the server does, with ids for compositions and upgrades. */
-function catalog(): Catalog {
-    let id = 0;
-    const slots = (s: Partial<SlotCounts>): SlotCounts =>
-        Object.fromEntries(ARMY_SLOTS.map((k) => [k, s[k] ?? 0])) as SlotCounts;
-
-    return {
-        scales: {
-            skirmish: {
-                name: 'Skirmish',
-                minerals: 1000,
-                gas: 100,
-                battlefield: [36, 36],
-            },
-            standard: {
-                name: 'Standard',
-                minerals: 2000,
-                gas: 200,
-                battlefield: [54, 36],
-            },
-        },
-        factions: factions.map((f) => ({
-            ...f,
-            slots: slots(f.slots),
-            required_card: f.required_card_category
-                ? {
-                      category: f.required_card_category,
-                      count: f.required_card_count!,
-                  }
-                : null,
-        })) as Catalog['factions'],
-        tactical_cards: tacticalCards.map((c) => ({
-            ...c,
-            slots: slots(c.slots),
-        })) as Catalog['tactical_cards'],
-        units: units.map((u) => ({
-            ...u,
-            compositions: u.compositions.map((c) => ({ ...c, id: ++id })),
-            upgrades: u.upgrades.map((g) => ({ ...g, id: ++id })),
-        })) as Catalog['units'],
-        missions: missions as Catalog['missions'],
-        deployments: deployments as Catalog['deployments'],
-    };
-}
+import type { ArmyDraft, DraftUnit } from '@/types/army';
 
 const data = catalog();
 const rules = createArmyRules(data);

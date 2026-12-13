@@ -2,6 +2,13 @@
 
 What's new in the StarCraft TMG Army Builder. Versions follow `package.json`; dates are DD/MM/YYYY.
 
+## v0.3.0 - 13/12/2026
+
+### ✨ New features
+
+- **Preset armies**: load one of the six example armies from the rulebook (pages 108-113) from the menu (E): the Terran, Zerg and Protoss Starter and Founders Edition Starter armies. Each comes with its units, upgrades, tactical cards, missions and deployments, and opens as a new army you can change and save. Works without an account.
+- **Up-to-date costs**: the preset list shows each army's minerals and gas at current prices. Three of the rulebook armies were printed at older prices and now come in 20 to 50 minerals over the Skirmish limit; they load as printed, so you can decide what to cut.
+
 ## v0.2.1 - 13/12/2026
 
 ### 🔧 Improvements

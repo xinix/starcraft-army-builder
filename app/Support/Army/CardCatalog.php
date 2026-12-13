@@ -14,6 +14,7 @@ use App\Models\Mission;
 use App\Models\TacticalCard;
 use App\Models\Unit;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\File;
 
 /**
  * Every card the builder needs, as one cached payload. The cache is cleared by CardCatalogSeeder.
@@ -47,6 +48,8 @@ class CardCatalog
             'units' => UnitResource::collection(Unit::query()->with(['compositions', 'upgrades'])->orderBy('id')->get())->resolve(),
             'missions' => MissionResource::collection(Mission::query()->orderBy('id')->get())->resolve(),
             'deployments' => DeploymentResource::collection(Deployment::query()->orderBy('id')->get())->resolve(),
+            // Ready-made armies (the rulebook's example armies); the builder resolves them to ids.
+            'presets' => File::json(database_path('data/preset_armies.json')),
         ];
     }
 

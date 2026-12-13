@@ -23,6 +23,7 @@ import {
 } from '@/actions/App/Http/Controllers/ArmyListController';
 import { GRID_CODES } from '@/composables/useKeyboardLayout';
 import { createArmyRules } from '@/lib/armyRules';
+import { presetDraft } from '@/lib/presets';
 import { login } from '@/routes';
 import { create as newArmyRoute } from '@/routes/armies';
 import { RACES } from '@/types/army';
@@ -42,6 +43,7 @@ import type {
     EngagementScale,
     Race,
     SavedArmyList,
+    PresetArmy,
 } from '@/types/army';
 
 export const STEPS: { key: BuilderStep; label: string; hotkey: string }[] = [
@@ -135,7 +137,7 @@ export function useArmyBuilder(catalog: Catalog, saved: SavedArmyList | null) {
         saving: false,
         serverErrors: [] as string[],
         flash: null as number | null,
-        dialog: null as 'menu' | 'armies' | 'share' | null,
+        dialog: null as 'menu' | 'armies' | 'presets' | 'share' | null,
         loadingLists: false,
         shareListId: null as number | null,
         shareReturn: null as 'menu' | 'armies' | null,
@@ -512,7 +514,7 @@ export function useArmyBuilder(catalog: Catalog, saved: SavedArmyList | null) {
         });
     }
 
-    function openDialog(dialog: 'menu' | 'armies' | null): void {
+    function openDialog(dialog: 'menu' | 'armies' | 'presets' | null): void {
         state.dialog = dialog;
 
         if (dialog === 'armies' && page.props.auth.user) {
@@ -544,6 +546,16 @@ export function useArmyBuilder(catalog: Catalog, saved: SavedArmyList | null) {
 
     function newArmy(): void {
         localStorage.removeItem(DRAFT_KEY);
+        router.visit(newArmyRoute());
+    }
+
+    /** Open a preset as a new, unsaved army; it replaces the current unsaved draft, like New army. */
+    function loadPreset(preset: PresetArmy): void {
+        localStorage.setItem(
+            DRAFT_KEY,
+            JSON.stringify(presetDraft(preset, catalog)),
+        );
+        state.dialog = null;
         router.visit(newArmyRoute());
     }
 
@@ -1033,6 +1045,7 @@ export function useArmyBuilder(catalog: Catalog, saved: SavedArmyList | null) {
         listLimit,
         newArmy,
         loadArmyList,
+        loadPreset,
         deleteArmyList,
     };
 }

@@ -102,6 +102,23 @@ export type Catalog = {
     units: Unit[];
     missions: Mission[];
     deployments: Deployment[];
+    presets: PresetArmy[];
+};
+
+/**
+ * A ready-made army, e.g. an example army from the rulebook. Units name their composition
+ * by model count and their upgrades by name, so the file doesn't depend on database ids.
+ */
+export type PresetArmy = {
+    slug: string;
+    name: string;
+    source: string;
+    faction: string;
+    scale: EngagementScale;
+    tactical_cards: string[];
+    units: { unit: string; models: number; upgrades: string[] }[];
+    missions: string[];
+    deployments: string[];
 };
 
 /** A recruited unit as the builder sends it to the server. */
