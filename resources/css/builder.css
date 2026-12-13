@@ -123,8 +123,9 @@
     color: var(--sc-muted);
 }
 .sc .step kbd {
-    font-family: var(--head);
-    font-size: 9px;
+    font-family: var(--font);
+    font-weight: 700;
+    font-size: 12px;
     color: var(--warn);
     opacity: 0.85;
 }
@@ -201,7 +202,7 @@
 }
 .sc .menu-btn kbd {
     color: var(--warn);
-    font-size: 10px;
+    font-size: 12px;
     margin-left: 4px;
 }
 .sc .main {
@@ -335,8 +336,9 @@
     border: 1px solid var(--edge-hi);
     background: #0d1722;
     color: var(--warn);
-    font-family: var(--head);
-    font-size: 10px;
+    font-family: var(--font);
+    font-weight: 700;
+    font-size: 12px;
     line-height: 17px;
     text-align: center;
     margin: 0 2px;
@@ -754,8 +756,8 @@
     cursor: not-allowed;
 }
 .sc .key {
-    font-family: var(--head);
-    font-size: 10px;
+    font-family: var(--font);
+    font-size: 12px;
     font-weight: 700;
     color: var(--warn);
     border: 1px solid rgba(255, 210, 63, 0.5);
@@ -1094,8 +1096,8 @@
     position: absolute;
     top: 2px;
     left: 4px;
-    font-family: var(--head);
-    font-size: 10px;
+    font-family: var(--font);
+    font-size: 12px;
     font-weight: 700;
     color: var(--warn);
     text-shadow:
@@ -1465,7 +1467,7 @@
     box-shadow: 0 0 22px var(--glow);
 }
 .sc .welcome-cta kbd {
-    font-size: 11px;
+    font-size: 12px;
     color: var(--warn);
 }
 .sc .topbar .menu-btn {
@@ -1483,9 +1485,10 @@
  * ------------------------------------------------------------------ */
 .sc .menu-btn kbd {
     color: var(--warn);
-    font-size: 10px;
+    font-size: 12px;
     margin-left: 6px;
-    font-family: var(--head);
+    font-family: var(--font);
+    font-weight: 700;
 }
 .sc .dialog-backdrop {
     position: fixed;
@@ -1579,8 +1582,9 @@
 .sc .menu-item .hk {
     position: absolute;
     left: 18px;
-    font-family: var(--head);
-    font-size: 10px;
+    font-family: var(--font);
+    font-weight: 700;
+    font-size: 12px;
     color: var(--warn);
 }
 .sc .menu-item.return {
