@@ -124,7 +124,7 @@ export function useArmyBuilder(catalog: Catalog, saved: SavedArmyList | null) {
     // Props are reactive proxies, which structuredClone() rejects; the list is plain JSON, so copy it that way.
     const draft: Ref<ArmyDraft> = saved
         ? ref(JSON.parse(JSON.stringify(saved)) as ArmyDraft)
-        : useStorage<ArmyDraft>(DRAFT_KEY, defaultDraft(), localStorage, {
+        : useStorage<ArmyDraft>(DRAFT_KEY, defaultDraft(), undefined, {
               mergeDefaults: true,
           });
 

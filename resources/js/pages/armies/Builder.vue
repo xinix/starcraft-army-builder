@@ -47,7 +47,7 @@ const CONSOLE_TABS: { key: ConsolePanel; label: string }[] = [
  * Keyboard control like the game: grid hotkeys, F1-F4 for steps, F10 for the menu,
  * Tab to cycle, Del to remove, Esc to go back. While a dialog is open it owns the keyboard.
  */
-useEventListener(window, 'keydown', (event: KeyboardEvent) => {
+useEventListener('keydown', (event: KeyboardEvent) => {
     const target = event.target as HTMLElement | null;
 
     if (event.key === 'F10') {

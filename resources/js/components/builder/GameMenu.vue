@@ -81,7 +81,7 @@ function logOut(): void {
     router.flushAll();
 }
 
-useEventListener(window, 'keydown', (event: KeyboardEvent) => {
+useEventListener('keydown', (event: KeyboardEvent) => {
     const item = items.value.find((i) => i.hotkey === event.key.toUpperCase());
 
     if (item) {

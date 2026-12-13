@@ -34,7 +34,7 @@ function primary(): void {
     }
 }
 
-useEventListener(window, 'keydown', (event: KeyboardEvent) => {
+useEventListener('keydown', (event: KeyboardEvent) => {
     const key = event.key.toUpperCase();
 
     if (key === 'C') {

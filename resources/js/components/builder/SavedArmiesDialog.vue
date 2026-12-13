@@ -39,7 +39,7 @@ function remove(id: number): void {
     builder.deleteArmyList(id);
 }
 
-useEventListener(window, 'keydown', (event: KeyboardEvent) => {
+useEventListener('keydown', (event: KeyboardEvent) => {
     const lists = savedLists.value;
 
     if (event.key.toUpperCase() === 'N') {

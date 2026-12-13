@@ -40,7 +40,7 @@ const presets = computed(() =>
 
 const active = ref(0);
 
-useEventListener(window, 'keydown', (event: KeyboardEvent) => {
+useEventListener('keydown', (event: KeyboardEvent) => {
     const list = presets.value;
 
     if (!list.length) {

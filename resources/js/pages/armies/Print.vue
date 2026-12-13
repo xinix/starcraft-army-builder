@@ -74,7 +74,7 @@ function back(): void {
     router.visit(props.backUrl);
 }
 
-useEventListener(window, 'keydown', (event: KeyboardEvent) => {
+useEventListener('keydown', (event: KeyboardEvent) => {
     if (event.ctrlKey || event.metaKey || event.altKey) {
         return;
     }

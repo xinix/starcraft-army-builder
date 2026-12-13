@@ -80,7 +80,7 @@ const scaleSplit = computed(() => {
     };
 });
 
-useEventListener(window, 'keydown', (event: KeyboardEvent) => {
+useEventListener('keydown', (event: KeyboardEvent) => {
     if (event.key.toLowerCase() === 'b' && !event.ctrlKey && !event.metaKey) {
         router.visit(builder());
     }
