@@ -12,7 +12,7 @@ All pages, including future ones, must have the stylized StarCraft II game inter
 - **Type.** Orbitron (`--head`) for titles and numbers, Rajdhani (`--font`) for everything else. Titles are uppercase with wide letter spacing.
 - **Shapes.** Chamfered corners via `clip-path`, thin bright borders, inner glow on hover and selection. No rounded corners and no light backgrounds.
 - **shadcn-vue components** (buttons, inputs, dialogs) are re-themed inside the shell by the token mapping at the end of `builder.css`. Use them for forms; don't restyle them per page.
-- **Keyboard.** The game is played from the keyboard: give new screens hotkeys where it makes sense, shown as yellow key badges (`.k`, `.hk`), and let Esc close or go back.
+- **Keyboard.** The game is played from the keyboard: give new screens hotkeys where it makes sense, shown as yellow key badges (`.k`, `.hk`), and let Esc close or go back. The command card grid works by key position (`event.code`, `GRID_CODES`), so it keeps its shape on QWERTZ and AZERTY; show its letters through `useKeyboardLayout()`, never hard-coded. Mnemonic menu keys (A for Saved armies, P for Print) stay on `event.key`.
 - **Card art.** The cards' artwork belongs to Blizzard and Archon. Use the generic glyphs in `GameIcon.vue` and abbreviations; don't add card art to the repository.
 - **Print exception.** The printable army sheet (`armies/Print`) keeps the game shell on screen, but the sheet itself is white paper with dark ink, so a printout doesn't use a cartridge of ink. It still uses Orbitron/Rajdhani, chamfered stat boxes and the race colour (`--ink-accent`). Anything meant for paper follows this pattern.
 

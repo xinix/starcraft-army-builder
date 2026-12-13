@@ -79,7 +79,7 @@ useEventListener(window, 'keydown', (event: KeyboardEvent) => {
         !event.altKey &&
         event.key.length === 1
     ) {
-        builder.runHotkey(event.key);
+        builder.runHotkey(event.code);
     }
 });
 </script>

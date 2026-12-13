@@ -2,6 +2,7 @@
 import { Link } from '@inertiajs/vue3';
 import { useCurrentUrl } from '@/composables/useCurrentUrl';
 import { toUrl } from '@/lib/utils';
+import { edit as editKeyboard } from '@/routes/keyboard';
 import { edit as editProfile } from '@/routes/profile';
 import { edit as editSecurity } from '@/routes/security';
 import type { NavItem } from '@/types';
@@ -9,6 +10,7 @@ import type { NavItem } from '@/types';
 const sidebarNavItems: NavItem[] = [
     { title: 'Profile', href: editProfile() },
     { title: 'Security', href: editSecurity() },
+    { title: 'Keyboard', href: editKeyboard() },
 ];
 
 const { isCurrentOrParentUrl } = useCurrentUrl();
@@ -21,7 +23,7 @@ const { isCurrentOrParentUrl } = useCurrentUrl();
             aria-labelledby="settings-title"
         >
             <h1 id="settings-title" class="dialog-title">
-                Settings <span class="meta">Profile and account</span>
+                Settings <span class="meta">Profile, account and keyboard</span>
             </h1>
 
             <div class="settings-grid">

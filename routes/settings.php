@@ -10,6 +10,9 @@ Route::middleware(['auth'])->group(function () {
 
     Route::get('settings/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('settings/profile', [ProfileController::class, 'update'])->name('profile.update');
+
+    // The layout is stored in the browser; the page only needs rendering.
+    Route::inertia('settings/keyboard', 'settings/Keyboard')->name('keyboard.edit');
 });
 
 Route::middleware(['auth', 'verified'])->group(function () {

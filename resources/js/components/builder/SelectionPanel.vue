@@ -2,10 +2,12 @@
 import { computed } from 'vue';
 import GameIcon from '@/components/builder/GameIcon.vue';
 import { useBuilder } from '@/composables/useArmyBuilder';
+import { useKeyboardLayout } from '@/composables/useKeyboardLayout';
 import { ARMY_SLOTS } from '@/types/army';
 
 const builder = useBuilder();
 const { draft, state, rules, catalog, limits, errors } = builder;
+const { label } = useKeyboardLayout();
 
 const selectedUnit = computed(() =>
     state.selection?.kind === 'unit'
@@ -240,12 +242,15 @@ const problems = computed(() =>
                     {{ problem }}
                 </li>
                 <li v-if="!problems.length" style="color: var(--gas)">
-                    Army list is valid. Press B to save.
+                    Army list is valid. Press {{ label(14) }} to save.
                 </li>
             </ul>
         </div>
         <div class="keys">
-            <span><span class="k">Q</span>…<span class="k">B</span></span
+            <span
+                ><span class="k">{{ label(0) }}</span>…<span class="k">{{
+                    label(14)
+                }}</span></span
             ><span>Command card</span>
             <span><span class="k">F1</span>…<span class="k">F4</span></span
             ><span>Switch step</span>

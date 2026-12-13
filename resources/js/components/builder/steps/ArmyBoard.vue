@@ -4,6 +4,7 @@ import FactionCard from '@/components/builder/cards/FactionCard.vue';
 import TacticalCardTile from '@/components/builder/cards/TacticalCardTile.vue';
 import UnitCardTile from '@/components/builder/cards/UnitCardTile.vue';
 import { useBuilder } from '@/composables/useArmyBuilder';
+import { useKeyboardLayout } from '@/composables/useKeyboardLayout';
 import { ARMY_SLOTS } from '@/types/army';
 
 const builder = useBuilder();
@@ -45,6 +46,7 @@ const unitGroups = computed(() =>
 
 const isSelected = (kind: 'card' | 'unit', indexes: number[]): boolean =>
     state.selection?.kind === kind && indexes.includes(state.selection.index);
+const { label } = useKeyboardLayout();
 </script>
 
 <template>
@@ -103,10 +105,10 @@ const isSelected = (kind: 'card' | 'unit', indexes: number[]): boolean =>
                 </div>
                 <div v-else class="hint">
                     No buildings yet. Press a hotkey on the command card (<kbd
-                        >Q</kbd
-                    > <kbd>W</kbd>
-                    <kbd>E</kbd> …) to add a tactical card. Each costs vespene
-                    gas and opens extra army slots.
+                        >{{ label(0) }}</kbd
+                    > <kbd>{{ label(1) }}</kbd>
+                    <kbd>{{ label(2) }}</kbd> …) to add a tactical card. Each
+                    costs vespene gas and opens extra army slots.
                 </div>
             </div>
 

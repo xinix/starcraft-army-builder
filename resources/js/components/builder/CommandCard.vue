@@ -2,9 +2,11 @@
 import { computed, ref } from 'vue';
 import CommandTooltip from '@/components/builder/CommandTooltip.vue';
 import GameIcon from '@/components/builder/GameIcon.vue';
-import { HOTKEYS, useBuilder } from '@/composables/useArmyBuilder';
+import { useBuilder } from '@/composables/useArmyBuilder';
+import { useKeyboardLayout } from '@/composables/useKeyboardLayout';
 
 const { commands, state, runCommand } = useBuilder();
+const { label } = useKeyboardLayout();
 
 /** Track the hovered cell, not the command, so the tooltip follows state changes after a click. */
 const hovered = ref<number | null>(null);
@@ -35,12 +37,12 @@ const hoveredCommand = computed(() =>
                         ? { borderBottom: `2px solid var(--${command.slot})` }
                         : undefined
                 "
-                :aria-label="`${command.title} (${HOTKEYS[i]})`"
+                :aria-label="`${command.title} (${label(i)})`"
                 @click="runCommand(i)"
                 @mouseenter="hovered = i"
                 @mouseleave="hovered = null"
             >
-                <span class="hk">{{ HOTKEYS[i] }}</span>
+                <span class="hk">{{ label(i) }}</span>
                 <span v-if="(command.count ?? 0) > 1" class="ct">{{
                     command.count
                 }}</span>
@@ -70,7 +72,7 @@ const hoveredCommand = computed(() =>
         <CommandTooltip
             v-if="hoveredCommand"
             :command="hoveredCommand"
-            :hotkey="HOTKEYS[hovered!]"
+            :hotkey="label(hovered!)"
         />
     </Teleport>
 </template>

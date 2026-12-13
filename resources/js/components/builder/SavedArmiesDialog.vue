@@ -3,10 +3,12 @@ import { router } from '@inertiajs/vue3';
 import { useEventListener } from '@vueuse/core';
 import { ref, watch } from 'vue';
 import { useBuilder } from '@/composables/useArmyBuilder';
+import { useKeyboardLayout } from '@/composables/useKeyboardLayout';
 import { print as printRoute } from '@/routes/armies';
 
 const builder = useBuilder();
 const { savedLists, currentListId, state, listLimit } = builder;
+const { label } = useKeyboardLayout();
 
 const active = ref(0);
 const confirming = ref<number | null>(null);
@@ -101,7 +103,8 @@ useEventListener(window, 'keydown', (event: KeyboardEvent) => {
             </p>
             <p v-else-if="!savedLists.length" class="dialog-empty">
                 No saved armies yet. Build one, then press
-                <span class="k">B</span> in the Scenario step to save it.
+                <span class="k">{{ label(14) }}</span> in the Scenario step to
+                save it.
             </p>
 
             <ul v-else class="army-rows">

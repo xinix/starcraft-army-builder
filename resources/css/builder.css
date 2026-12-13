@@ -2652,3 +2652,71 @@
         margin-top: 14px;
     }
 }
+
+/* Keyboard layout picker (settings) */
+.sc .kb-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+.sc .kb-option {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 12px 14px;
+    border: 1px solid var(--edge);
+    background: linear-gradient(var(--panel2), var(--panel));
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+    cursor: pointer;
+    text-align: left;
+}
+.sc .kb-option:hover,
+.sc .kb-option:focus-visible {
+    border-color: var(--edge-hi);
+    outline: none;
+}
+.sc .kb-option.on {
+    border-color: var(--sc-accent);
+    box-shadow: inset 0 0 18px var(--glow);
+}
+.sc .kb-name {
+    font-family: var(--head);
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--sc-accent2);
+}
+.sc .kb-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+.sc .kb-row {
+    display: flex;
+    gap: 3px;
+}
+/* Stagger the rows like a real keyboard. */
+.sc .kb-row:nth-child(2) {
+    margin-left: 8px;
+}
+.sc .kb-row:nth-child(3) {
+    margin-left: 16px;
+}
+.sc .kb-key {
+    width: 22px;
+    line-height: 20px;
+    text-align: center;
+    border: 1px solid var(--edge-hi);
+    background: #0d1722;
+    color: var(--warn);
+    font-family: var(--font);
+    font-weight: 700;
+    font-size: 12px;
+}
+.sc .kb-note,
+.sc .kb-saved {
+    font-size: 13px;
+    color: var(--sc-muted);
+}

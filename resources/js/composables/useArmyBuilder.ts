@@ -21,6 +21,7 @@ import {
     store as storeArmyList,
     update as updateArmyList,
 } from '@/actions/App/Http/Controllers/ArmyListController';
+import { GRID_CODES } from '@/composables/useKeyboardLayout';
 import { createArmyRules } from '@/lib/armyRules';
 import { login } from '@/routes';
 import { create as newArmyRoute } from '@/routes/armies';
@@ -43,23 +44,6 @@ import type {
     SavedArmyList,
 } from '@/types/army';
 
-export const HOTKEYS = [
-    'Q',
-    'W',
-    'E',
-    'R',
-    'T',
-    'A',
-    'S',
-    'D',
-    'F',
-    'G',
-    'Z',
-    'X',
-    'C',
-    'V',
-    'B',
-];
 export const STEPS: { key: BuilderStep; label: string; hotkey: string }[] = [
     { key: 'faction', label: 'Faction', hotkey: 'F1' },
     { key: 'buildings', label: 'Buildings', hotkey: 'F2' },
@@ -67,7 +51,7 @@ export const STEPS: { key: BuilderStep; label: string; hotkey: string }[] = [
     { key: 'scenario', label: 'Scenario', hotkey: 'F4' },
 ];
 
-/** Cells 0-12 hold cards; 13 (V) pages or switches; 14 (B) moves on. */
+/** Cells 0-12 hold cards; 13 (V on QWERTY) pages or switches; 14 (B) moves on. */
 const CARDS_PER_PAGE = 13;
 
 export type CommandIcon =
@@ -997,8 +981,9 @@ export function useArmyBuilder(catalog: Catalog, saved: SavedArmyList | null) {
         command.run();
     }
 
-    function runHotkey(key: string): void {
-        const index = HOTKEYS.indexOf(key.toUpperCase());
+    /** Run the command on a grid key, by position (`KeyboardEvent.code`) so every keyboard layout gets the same grid. */
+    function runHotkey(code: string): void {
+        const index = (GRID_CODES as readonly string[]).indexOf(code);
 
         if (index >= 0) {
             runCommand(index);
