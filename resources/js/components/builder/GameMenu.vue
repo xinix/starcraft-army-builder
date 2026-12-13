@@ -79,7 +79,7 @@ useEventListener(window, 'keydown', (event: KeyboardEvent) => {
 <template>
     <div class="dialog-backdrop" @click.self="builder.openDialog(null)">
         <div
-            class="dialog menu-dialog"
+            class="dialog menu-dialog crt"
             role="dialog"
             aria-modal="true"
             aria-labelledby="game-menu-title"

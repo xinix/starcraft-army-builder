@@ -16,6 +16,7 @@ import {
     STEPS,
     useArmyBuilder,
 } from '@/composables/useArmyBuilder';
+import { bootConsole } from '@/lib/consoleBoot';
 import type { Catalog, SavedArmyList } from '@/types/army';
 
 const props = defineProps<{
@@ -27,6 +28,9 @@ const builder = useArmyBuilder(props.catalog, props.armyList);
 provideArmyBuilder(builder);
 
 const { state, race, toastMessage } = builder;
+
+/** Slide the console in when arriving from another page, not after a save or load. */
+const consoleBoot = bootConsole();
 
 /**
  * Keyboard control like the game: grid hotkeys, F1-F4 for steps, F10 for the menu,
@@ -96,7 +100,7 @@ useEventListener(window, 'keydown', (event: KeyboardEvent) => {
             <ArmyBoard v-else />
         </main>
 
-        <footer class="console">
+        <footer class="console" :class="{ boot: consoleBoot }">
             <section class="cpanel cleft">
                 <SlotMatrix />
             </section>

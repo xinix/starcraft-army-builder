@@ -5,6 +5,7 @@ import ResourceIcon from '@/components/builder/ResourceIcon.vue';
 import { STEPS, useBuilder } from '@/composables/useArmyBuilder';
 import { home } from '@/routes';
 import { ARMY_SLOTS } from '@/types/army';
+import { APP_VERSION } from '@/lib/version';
 
 const builder = useBuilder();
 const { draft, state, limits, gasUsed, mineralsUsed, slots } = builder;
@@ -21,7 +22,9 @@ const slotsTotal = computed(() =>
 <template>
     <header class="topbar">
         <Link :href="home()" class="brand">
-            ARMY BUILDER<small>STARCRAFT TMG</small>
+            ARMY BUILDER<small
+                >STARCRAFT TMG<span class="ver">v{{ APP_VERSION }}</span></small
+            >
         </Link>
 
         <nav class="steps" aria-label="Builder steps">

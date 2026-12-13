@@ -5,6 +5,8 @@ import type { Auth } from '@/types/auth';
 declare module 'vite/client' {
     interface ImportMetaEnv {
         readonly VITE_APP_NAME: string;
+        /** From package.json, injected by vite.config.ts. */
+        readonly VITE_APP_VERSION: string;
         [key: string]: string | boolean | undefined;
     }
 

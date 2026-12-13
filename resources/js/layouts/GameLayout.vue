@@ -7,6 +7,7 @@ import { create as builder } from '@/routes/armies';
 import { edit as settings } from '@/routes/profile';
 import type { BreadcrumbItem } from '@/types';
 import type { Race } from '@/types/army';
+import { APP_VERSION } from '@/lib/version';
 
 /**
  * The StarCraft II shell for every page outside the builder: top bar, themed backdrop
@@ -25,7 +26,11 @@ const race = useStorage<Race>('army-builder:race', 'terran');
     <div class="sc sc-page dark" :data-race="race">
         <header class="topbar">
             <Link :href="home()" class="brand">
-                ARMY BUILDER<small>STARCRAFT TMG</small>
+                ARMY BUILDER<small
+                    >STARCRAFT TMG<span class="ver"
+                        >v{{ APP_VERSION }}</span
+                    ></small
+                >
             </Link>
             <div class="spacer" />
             <nav class="page-nav" aria-label="Main">

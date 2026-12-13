@@ -4,6 +4,7 @@ import { useEventListener } from '@vueuse/core';
 import { dashboard, login } from '@/routes';
 import { register } from '@/routes';
 import { create as builder } from '@/routes/armies';
+import { APP_VERSION } from '@/lib/version';
 
 useEventListener(window, 'keydown', (event: KeyboardEvent) => {
     if (event.key.toLowerCase() === 'b' && !event.ctrlKey && !event.metaKey) {
@@ -17,7 +18,13 @@ useEventListener(window, 'keydown', (event: KeyboardEvent) => {
 
     <div class="sc welcome dark" data-race="terran">
         <header class="topbar">
-            <span class="brand">ARMY BUILDER<small>STARCRAFT TMG</small></span>
+            <span class="brand"
+                >ARMY BUILDER<small
+                    >STARCRAFT TMG<span class="ver"
+                        >v{{ APP_VERSION }}</span
+                    ></small
+                ></span
+            >
             <div class="spacer" />
             <Link
                 v-if="$page.props.auth.user"

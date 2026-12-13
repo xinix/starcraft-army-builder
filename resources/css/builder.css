@@ -2720,3 +2720,180 @@
     font-size: 13px;
     color: var(--sc-muted);
 }
+
+/* ── Animations ──────────────────────────────────────────────────────── */
+
+/* The console rises from the bottom edge on the first visit of a session, panel by panel. */
+.sc .console.boot > * {
+    animation: sc-console-rise 620ms cubic-bezier(0.2, 0.9, 0.25, 1.06) both;
+}
+.sc .console.boot > .ccenter {
+    animation-delay: 110ms;
+}
+.sc .console.boot > .cright {
+    animation-delay: 220ms;
+}
+.sc .console.boot > .cpanel {
+    animation-name: sc-console-rise, sc-console-glow;
+    animation-duration: 620ms, 900ms;
+}
+@keyframes sc-console-rise {
+    from {
+        transform: translateY(105%);
+    }
+    to {
+        transform: translateY(0);
+    }
+}
+/* The top edge lights up as the panel locks into place. */
+@keyframes sc-console-glow {
+    0%,
+    55% {
+        border-top-color: var(--edge-hi);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+    70% {
+        border-top-color: var(--sc-accent2);
+        box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.1),
+            0 -6px 24px var(--glow);
+    }
+    100% {
+        border-top-color: var(--edge-hi);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+}
+
+/*
+ * Old TV switching on: a bright dot stretches into a line, the line opens into the
+ * picture with a little overshoot, then the white glare and scanlines fade.
+ */
+.sc .dialog.crt {
+    transform-origin: 50% 50%;
+    animation: sc-crt-on 560ms cubic-bezier(0.25, 0.8, 0.3, 1) both;
+}
+.sc .dialog.crt::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+        repeating-linear-gradient(
+            0deg,
+            rgba(0, 0, 0, 0.35) 0 1px,
+            transparent 1px 3px
+        ),
+        radial-gradient(
+            ellipse at 50% 50%,
+            rgba(255, 255, 255, 0.4),
+            color-mix(in srgb, var(--sc-accent2) 22%, transparent) 45%,
+            transparent 80%
+        );
+    animation: sc-crt-glare 760ms ease-out both;
+}
+.sc .dialog-backdrop:has(.crt) {
+    animation: sc-fade-in 180ms ease-out both;
+}
+/* The glowing scan line, drawn on its own so it stays crisp and bright. */
+.sc .dialog-backdrop:has(.crt)::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 380px;
+    height: 3px;
+    margin: -1.5px 0 0 -190px;
+    background: color-mix(in srgb, var(--sc-accent2) 75%, #fff);
+    box-shadow:
+        0 0 4px 1px color-mix(in srgb, var(--sc-accent2) 60%, transparent),
+        0 0 16px 3px var(--glow);
+    pointer-events: none;
+    animation: sc-crt-line 560ms ease-out both;
+}
+@keyframes sc-crt-line {
+    0% {
+        transform: scaleX(0);
+        opacity: 1;
+    }
+    26% {
+        transform: scaleX(1);
+        opacity: 1;
+    }
+    40%,
+    100% {
+        transform: scaleX(1);
+        opacity: 0;
+    }
+}
+@keyframes sc-crt-on {
+    0%,
+    24% {
+        transform: scale(1, 0.01);
+        filter: brightness(1.8);
+        opacity: 0;
+    }
+    26% {
+        transform: scale(1, 0.01);
+        filter: brightness(1.8);
+        opacity: 1;
+    }
+    55% {
+        transform: scale(1, 1.04);
+        filter: brightness(1.35);
+    }
+    68% {
+        transform: scale(1, 0.97);
+        filter: brightness(1.15);
+    }
+    80% {
+        transform: scale(1, 1.01);
+        filter: brightness(1.05);
+    }
+    100% {
+        transform: scale(1, 1);
+        filter: brightness(1);
+    }
+}
+@keyframes sc-crt-glare {
+    0%,
+    30% {
+        opacity: 0.7;
+    }
+    45% {
+        opacity: 0.4;
+    }
+    52% {
+        opacity: 0.55;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+@keyframes sc-fade-in {
+    from {
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sc .console.boot > *,
+    .sc .dialog.crt,
+    .sc .dialog.crt::after,
+    .sc .dialog-backdrop:has(.crt),
+    .sc .dialog-backdrop:has(.crt)::before {
+        animation: none;
+    }
+    .sc .dialog-backdrop:has(.crt)::before {
+        opacity: 0;
+    }
+    .sc .dialog.crt::after {
+        opacity: 0;
+    }
+}
+
+/* App version next to the brand subtitle. */
+.sc .brand .ver {
+    margin-left: 8px;
+    letter-spacing: 0.08em;
+    color: var(--dim);
+}
