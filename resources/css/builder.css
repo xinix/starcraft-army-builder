@@ -1443,9 +1443,15 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    text-align: center;
+    gap: 42px;
+    padding-top: 48px;
+}
+.sc .welcome-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     gap: 18px;
+    text-align: center;
 }
 .sc .welcome-main h1 {
     margin: 0;
@@ -1457,14 +1463,14 @@
     color: var(--sc-accent2);
     text-shadow: 0 0 18px var(--glow);
 }
-.sc .welcome-main p {
+.sc .welcome-hero p {
     margin: 0;
-    max-width: 620px;
+    max-width: 680px;
     font-size: 18px;
     color: var(--text);
     line-height: 1.4;
 }
-.sc .welcome-main .welcome-small {
+.sc .welcome-hero .welcome-small {
     font-size: 14px;
     color: var(--sc-muted);
 }
@@ -1497,6 +1503,227 @@
 .sc .topbar .menu-btn {
     color: var(--text);
 }
+
+/* Homepage sections: how it works, community stats, support. */
+.sc .welcome-section {
+    width: min(1080px, 100%);
+}
+.sc .welcome-h {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 0 0 16px;
+    font-family: var(--head);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--sc-accent2);
+}
+.sc .welcome-h::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--edge-hi), transparent);
+}
+.sc .welcome-section h3 {
+    margin: 0 0 8px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--sc-muted);
+}
+.sc .welcome-section p {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.5;
+}
+.sc .welcome-section kbd {
+    font-size: 12px;
+    color: var(--warn);
+}
+/* The homepage explains the keyboard controls, so its key badges stay visible on touch screens too. */
+@media (hover: none) and (pointer: coarse) {
+    .sc .welcome-section kbd {
+        display: inline !important;
+    }
+}
+.sc .welcome-steps {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin: 0 0 14px;
+    padding: 0;
+    list-style: none;
+}
+.sc .welcome-steps li,
+.sc .welcome-controls,
+.sc .stat-tile,
+.sc .stat-panel {
+    border: 1px solid var(--edge);
+    background: linear-gradient(var(--panel2), var(--panel));
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+}
+.sc .welcome-steps li {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px 14px;
+    font-size: 15px;
+    color: var(--sc-muted);
+}
+.sc .welcome-step-n {
+    font-family: var(--head);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text);
+}
+.sc .welcome-controls {
+    padding: 14px 16px;
+    border-left: 3px solid var(--sc-accent);
+}
+.sc .welcome-controls h3 {
+    color: var(--sc-accent2);
+}
+.sc .welcome-controls strong {
+    color: var(--warn);
+}
+.sc .stat-tiles {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 10px;
+}
+.sc .stat-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 14px 10px;
+    text-align: center;
+}
+.sc .stat-tile b {
+    font-family: var(--head);
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--sc-accent2);
+    text-shadow: 0 0 12px var(--glow);
+}
+.sc .stat-tile span {
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--sc-muted);
+}
+.sc .welcome-empty {
+    text-align: center;
+    color: var(--sc-muted);
+}
+.sc .stat-panels {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+.sc .stat-panel {
+    padding: 14px 16px;
+}
+.sc .stat-panel h3 + .stat-list {
+    margin-bottom: 14px;
+}
+.sc .race-terran {
+    --rc: #3fb0ff;
+}
+.sc .race-zerg {
+    --rc: #d05cff;
+}
+.sc .race-protoss {
+    --rc: #f2c94c;
+}
+.sc .race-split {
+    display: flex;
+    height: 10px;
+    margin-bottom: 10px;
+    background: var(--panel);
+}
+.sc .race-split span {
+    flex-basis: 0;
+    background: var(--rc);
+    box-shadow: 0 0 8px var(--rc);
+}
+.sc .stat-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.sc .stat-list li {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 5px 0 5px 10px;
+    border-left: 3px solid var(--rc, var(--edge));
+    font-size: 15px;
+}
+.sc .stat-list li + li {
+    margin-top: 3px;
+}
+.sc .stat-list li.muted {
+    color: var(--sc-muted);
+}
+.sc .stat-list b {
+    font-family: var(--head);
+    font-size: 14px;
+}
+.sc .stat-list small {
+    margin-left: 4px;
+    font-family: var(--font);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--sc-muted);
+}
+/* Faction rows double as bars, scaled to the most played faction. */
+.sc .stat-bars i {
+    position: absolute;
+    inset: 0 auto 0 0;
+    z-index: -1;
+    background: linear-gradient(
+        90deg,
+        color-mix(in srgb, var(--rc) 28%, transparent),
+        transparent
+    );
+}
+.sc .stat-bars li {
+    z-index: 0;
+}
+.sc .welcome-support {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 20px 22px;
+    border: 1px solid var(--edge);
+    border-left: 3px solid var(--warn);
+    background: linear-gradient(var(--panel2), var(--panel));
+}
+.sc .welcome-support .welcome-h {
+    width: 100%;
+    margin: 0;
+    color: var(--warn);
+}
+.sc .welcome-support p {
+    max-width: 820px;
+}
+.sc .welcome-kofi {
+    border-color: var(--warn);
+    background: linear-gradient(
+        color-mix(in srgb, var(--warn) 28%, #0d1722),
+        #0d1722
+    );
+}
+
 /* Tailwind's preflight makes svg block-level; keep inline icons on their line */
 .sc .price svg,
 .sc .tip svg,
@@ -3333,11 +3560,22 @@
     /* Homepage. */
     .sc .welcome-main {
         padding: 24px 16px;
+        gap: 30px;
+    }
+    .sc .welcome-steps,
+    .sc .stat-tiles {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .sc .stat-panels {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .sc .stat-tile b {
+        font-size: 22px;
     }
     .sc .welcome-main h1 {
         font-size: 28px;
     }
-    .sc .welcome-main p {
+    .sc .welcome-hero p {
         font-size: 16px;
     }
     .sc .welcome-legal {

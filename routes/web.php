@@ -3,10 +3,11 @@
 use App\Http\Controllers\ArmyListController;
 use App\Http\Controllers\ArmyListPrintController;
 use App\Http\Controllers\ArmyListShareController;
+use App\Http\Controllers\HomeController;
 use App\Http\Controllers\SharedArmyListController;
 use Illuminate\Support\Facades\Route;
 
-Route::inertia('/', 'Welcome')->name('home');
+Route::get('/', HomeController::class)->name('home');
 
 Route::get('builder', [ArmyListController::class, 'create'])->name('armies.create');
 
@@ -16,8 +17,8 @@ Route::get('shared/{armyList:share_token}/qr.svg', [SharedArmyListController::cl
 Route::get('shared/{armyList:share_token}/print', [ArmyListPrintController::class, 'shared'])->name('armies.shared.print');
 
 Route::middleware(['auth', 'verified'])->group(function () {
-    // Login and e-mail verification land on /dashboard; the builder is the home screen.
-    Route::redirect('dashboard', '/builder')->name('dashboard');
+    // Where Fortify sends you after logging in, registering or verifying your email.
+    Route::redirect('dashboard', '/')->name('dashboard');
 
     Route::resource('armies', ArmyListController::class)
         ->only(['store', 'edit', 'update', 'destroy'])

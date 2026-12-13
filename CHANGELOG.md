@@ -2,6 +2,18 @@
 
 What's new in the StarCraft TMG Army Builder. Versions follow `package.json`; dates are DD/MM/YYYY.
 
+## v0.4.0 - 13/12/2026
+
+### ✨ New features
+
+- **A real homepage**: a short introduction to the builder, the four steps of building an army, and how the video game style controls work. It also says plainly that the builder works best on a desktop or laptop with a keyboard.
+- **Community stats**: see how many commanders use the builder, how many armies they have built and shared, the split between Skirmish and Standard, armies per race and faction, and the most popular heroes and units.
+- **Support the site**: the builder is free and fan-made, and will stay free. If it's useful to you, you can now support the hosting costs with a voluntary contribution on Ko-fi.
+
+### 🔧 Improvements
+
+- **Land on the homepage after logging in**, registering or verifying your email, with quick links to the builder and your settings.
+
 ## v0.3.0 - 13/12/2026
 
 ### ✨ New features

@@ -270,11 +270,11 @@ class ArmyListTest extends TestCase
             ->assertSessionHasNoErrors();
     }
 
-    public function test_the_dashboard_sends_users_to_the_builder(): void
+    public function test_the_dashboard_sends_users_to_the_homepage(): void
     {
         $this->actingAs(User::factory()->create())
             ->get(route('dashboard'))
-            ->assertRedirect(route('armies.create'));
+            ->assertRedirect(route('home'));
     }
 
     /**
