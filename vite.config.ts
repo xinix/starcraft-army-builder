@@ -20,9 +20,13 @@ export default defineConfig({
         laravel({
             input: ['resources/css/app.css', 'resources/js/app.ts'],
             refresh: true,
+            // optimizedFallbacks is off: it needs the fontaine package, and
+            // builder.css names the families directly, so the generated
+            // "<Family> fallback" faces would never be used.
             fonts: [
                 bunny('Instrument Sans', {
                     weights: [400, 500, 600],
+                    optimizedFallbacks: false,
                 }),
                 // Self-hosted woff2 only, with glyph bounding boxes fixed:
                 // Bunny's files make Firefox warn "Glyph bbox was incorrect".
@@ -32,9 +36,11 @@ export default defineConfig({
                         src: `resources/fonts/rajdhani/rajdhani-latin-${weight}-normal.woff2`,
                         weight,
                     })),
+                    optimizedFallbacks: false,
                 }),
                 bunny('Orbitron', {
                     weights: [500, 700, 900],
+                    optimizedFallbacks: false,
                 }),
             ],
         }),
