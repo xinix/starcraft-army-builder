@@ -104,11 +104,18 @@ const { label } = useKeyboardLayout();
                     />
                 </div>
                 <div v-else class="hint">
-                    No buildings yet. Press a hotkey on the command card (<kbd
-                        >{{ label(0) }}</kbd
-                    > <kbd>{{ label(1) }}</kbd>
-                    <kbd>{{ label(2) }}</kbd> …) to add a tactical card. Each
-                    costs vespene gas and opens extra army slots.
+                    No buildings yet.
+                    <span class="kb-only"
+                        >Press a hotkey on the command card (<kbd>{{
+                            label(0)
+                        }}</kbd>
+                        <kbd>{{ label(1) }}</kbd> <kbd>{{ label(2) }}</kbd> …)
+                        to add a tactical card.</span
+                    >
+                    <span class="touch-only"
+                        >Tap a command to add a tactical card.</span
+                    >
+                    Each costs vespene gas and opens extra army slots.
                 </div>
             </div>
 
@@ -154,13 +161,21 @@ const { label } = useKeyboardLayout();
                 </template>
                 <div v-else class="hint">
                     <template v-if="state.step === 'recruit'">
-                        No units yet. Press a unit hotkey to recruit it. Select
-                        a unit (<kbd>Tab</kbd>) to change models and buy
-                        upgrades.
+                        No units yet.
+                        <span class="kb-only"
+                            >Press a unit hotkey to recruit it. Select a unit
+                            (<kbd>Tab</kbd>) to change models and buy
+                            upgrades.</span
+                        >
+                        <span class="touch-only"
+                            >Tap a unit command to recruit it. Tap a unit on the
+                            board to change models and buy upgrades.</span
+                        >
                     </template>
                     <template v-else
-                        >Units are recruited in step 3
-                        (<kbd>F3</kbd>).</template
+                        >Units are recruited in step 3<span class="kb-only">
+                            (<kbd>F3</kbd>)</span
+                        >.</template
                     >
                 </div>
             </div>

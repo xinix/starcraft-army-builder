@@ -20,10 +20,7 @@ const isSelected = (kind: 'mission' | 'deployment', slug: string): boolean =>
 </script>
 
 <template>
-    <div
-        class="board"
-        style="grid-template-columns: auto minmax(260px, 420px); gap: 40px"
-    >
+    <div class="board scenario-board">
         <div>
             <div class="sec">
                 <h2 class="sec-h">

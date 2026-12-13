@@ -54,5 +54,18 @@ useEventListener(window, 'keydown', (event: KeyboardEvent) => {
                 your army lists.
             </p>
         </main>
+
+        <footer class="welcome-legal">
+            <p>
+                Unofficial, fan-made army builder. Not affiliated with or
+                endorsed by Blizzard Entertainment or Archon.
+            </p>
+            <p>
+                StarCraft is a trademark of Blizzard Entertainment, Inc.
+                StarCraft: Tabletop Miniature Game is made by Archon under
+                licence from Blizzard. All names, card data and trademarks
+                belong to their respective owners.
+            </p>
+        </footer>
     </div>
 </template>

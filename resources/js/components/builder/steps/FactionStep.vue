@@ -3,6 +3,7 @@ import { computed } from 'vue';
 import GameIcon from '@/components/builder/GameIcon.vue';
 import FactionCard from '@/components/builder/cards/FactionCard.vue';
 import { useBuilder } from '@/composables/useArmyBuilder';
+import { useKeyboardLayout } from '@/composables/useKeyboardLayout';
 import { RACES } from '@/types/army';
 import type { EngagementScale } from '@/types/army';
 
@@ -18,9 +19,10 @@ const blurbs = {
 const factions = computed(() =>
     catalog.factions.filter((f) => f.race === race.value),
 );
-const factionKeys = computed(() =>
-    'ASDFG'.slice(0, factions.value.length).split(''),
-);
+const { label } = useKeyboardLayout();
+
+/** Races sit on the top row of the command card, factions on the middle row, scales on the bottom row. */
+const factionKeys = computed(() => factions.value.map((_, i) => label(5 + i)));
 const scales = Object.entries(catalog.scales) as [
     EngagementScale,
     (typeof catalog.scales)[EngagementScale],
@@ -30,7 +32,12 @@ const cm = (inches: number): number => Math.round(inches * 2.54);
 
 <template>
     <div class="sec">
-        <h2 class="sec-h">Select race <span class="meta">Q / W / E</span></h2>
+        <h2 class="sec-h">
+            Select race
+            <span class="meta kb-only"
+                >{{ label(0) }} / {{ label(1) }} / {{ label(2) }}</span
+            >
+        </h2>
         <div class="races">
             <button
                 v-for="(r, i) in RACES"
@@ -40,7 +47,7 @@ const cm = (inches: number): number => Math.round(inches * 2.54);
                 :class="[r[0], { on: race === r }]"
                 @click="builder.setRace(r)"
             >
-                <span class="key">{{ 'QWE'[i] }}</span>
+                <span class="key">{{ label(i) }}</span>
                 <GameIcon :name="r" />
                 <div class="nm">{{ r.toUpperCase() }}</div>
                 <div class="ds">{{ blurbs[r] }}</div>
@@ -60,7 +67,9 @@ const cm = (inches: number): number => Math.round(inches * 2.54);
             <h2 class="sec-h">
                 Faction card
                 <span class="meta"
-                    >{{ factionKeys.join(' / ') }} · exactly one per army</span
+                    ><span class="kb-only"
+                        >{{ factionKeys.join(' / ') }} · </span
+                    >exactly one per army</span
                 >
             </h2>
             <div class="row">
@@ -78,7 +87,11 @@ const cm = (inches: number): number => Math.round(inches * 2.54);
         <div class="sec">
             <h2 class="sec-h">
                 Engagement scale
-                <span class="meta">Z / X · gas = 10% of minerals</span>
+                <span class="meta"
+                    ><span class="kb-only"
+                        >{{ label(10) }} / {{ label(11) }} · </span
+                    >gas = 10% of minerals</span
+                >
             </h2>
             <div class="scales" style="flex-direction: column">
                 <button
@@ -89,7 +102,7 @@ const cm = (inches: number): number => Math.round(inches * 2.54);
                     :class="{ on: draft.scale === key }"
                     @click="builder.setScale(key)"
                 >
-                    <span class="key">{{ 'ZX'[i] }}</span>
+                    <span class="key">{{ label(10 + i) }}</span>
                     <div class="nm">{{ scale.name }}</div>
                     <div class="ln">
                         <span>Minerals</span

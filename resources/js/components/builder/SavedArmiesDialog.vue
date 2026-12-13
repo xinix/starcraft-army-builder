@@ -90,8 +90,10 @@ useEventListener(window, 'keydown', (event: KeyboardEvent) => {
                 <span class="meta"
                     >{{ savedLists.length
                     }}<template v-if="listLimit"> / {{ listLimit }}</template>
-                    lists · ↑↓ select · Enter load · H share · P print · Del
-                    delete</span
+                    lists<span class="kb-only">
+                        · ↑↓ select · Enter load · H share · P print · Del
+                        delete</span
+                    ></span
                 >
             </h2>
 

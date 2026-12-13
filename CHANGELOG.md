@@ -2,6 +2,22 @@
 
 What's new in the StarCraft TMG Army Builder. Versions follow `package.json`; dates are DD/MM/YYYY.
 
+## v0.2.0 - 13/12/2026
+
+The builder now works on phones and tablets.
+
+### ✨ New features
+
+- **Build on your phone or tablet**: the builder fits small screens. The bottom console shows one panel at a time (Commands, Selected and Army slots), with large buttons that are easy to tap. On tablets the step tabs move to a second line so everything stays on screen.
+- **Made for touch**: on touch screens the hotkey letters and keyboard tips are hidden, and the instructions tell you what to tap instead.
+- **Remove button**: selected tactical, mission and deployment cards now have a Remove button, so you don't need the Delete key.
+
+### 🔧 Improvements
+
+- **Every page fits a phone**: the menu, Saved armies, Share, Settings, shared armies and the print preview all adapt to small screens. Printing still uses the full A4 layout.
+- **Hotkey letters match your keyboard everywhere**: the race, faction and game-size keys and the unit size keys now follow your keyboard layout too.
+- **Fan-made notice**: the homepage now says this is an unofficial, fan-made army builder, and who owns StarCraft and the tabletop game.
+
 ## v0.1.0 - 13/12/2026
 
 The first release: build, save, share and print armies for StarCraft: Tabletop Miniature Game, in an interface styled after the StarCraft II game console.

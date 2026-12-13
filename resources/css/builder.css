@@ -320,6 +320,10 @@
     gap: 30px;
     align-items: start;
 }
+.sc .scenario-board {
+    grid-template-columns: auto minmax(260px, 420px);
+    gap: 40px;
+}
 .sc .hint {
     color: var(--sc-muted);
     font-size: 15px;
@@ -1413,7 +1417,27 @@
     display: flex;
 }
 .sc.welcome {
-    grid-template-rows: 46px 1fr;
+    grid-template-rows: 46px 1fr auto;
+}
+/* Fan-site disclaimer at the foot of the homepage. */
+.sc .welcome-legal {
+    padding: 14px 24px 18px;
+    border-top: 1px solid var(--edge);
+    background: rgba(0, 0, 0, 0.35);
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--sc-muted);
+}
+.sc .welcome-legal p {
+    margin: 0 auto;
+    max-width: 880px;
+}
+.sc .welcome-legal p:first-child {
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text);
 }
 .sc .welcome-main {
     display: flex;
@@ -2896,4 +2920,474 @@
     margin-left: 8px;
     letter-spacing: 0.08em;
     color: var(--dim);
+}
+
+/* ── Remove button in the selection panel ───────────────────────────── */
+.sc .sel-remove {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    height: 28px;
+    padding: 0 12px;
+    cursor: pointer;
+    border: 1px solid #6b3a3a;
+    background: linear-gradient(#2a1a1a, #0b0606);
+    color: #ffc4b0;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+.sc .sel-remove:hover {
+    border-color: var(--bad);
+}
+
+/* Console tabs exist for phones only (see the small-screen rules below). */
+.sc .console-tabs {
+    display: none;
+}
+
+/* ── Touch screens: no keyboard, so no hotkey badges or key hints ──────
+ * Based on the input device, not the screen size: a tablet with a keyboard
+ * and trackpad keeps its hints, a phone held sideways loses them.
+ */
+.sc .touch-only {
+    display: none;
+}
+@media (hover: none) and (pointer: coarse) {
+    .sc .kb-only,
+    .sc .hk,
+    .sc .k,
+    .sc kbd,
+    .sc .key,
+    .sc .keys {
+        display: none !important;
+    }
+    .sc .touch-only {
+        display: inline;
+    }
+    .sc .summary {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ── Small screens ───────────────────────────────────────────────────── */
+/* ── Tablets and narrow windows ──────────────────────────────────────
+ * The full builder needs about 1180 px. Below that the step tabs and the army
+ * name move to a second line; below 960 px the console shows one panel at a time.
+ */
+@media screen and (max-width: 1180px) {
+    .sc {
+        grid-template-rows: auto minmax(0, 1fr) 236px;
+    }
+    /* Builder top bar: brand, resources and menu first, steps and name below. */
+    .sc .topbar {
+        flex-wrap: wrap;
+        row-gap: 6px;
+        padding-top: 6px;
+        padding-bottom: 6px;
+    }
+    .sc .steps {
+        order: 5;
+        flex: 1;
+        margin-left: 0;
+    }
+    .sc .step {
+        flex: 1;
+        justify-content: center;
+    }
+    .sc .topbar .list-name {
+        order: 6;
+        width: 280px;
+    }
+}
+@media screen and (max-width: 960px) {
+    .sc {
+        grid-template-rows: auto minmax(0, 1fr) auto;
+    }
+    /* Console: one panel at a time, picked with the tabs. */
+    .sc .console {
+        grid-template-columns: minmax(0, 1fr);
+        align-items: stretch;
+        background: #05080c;
+        border-top: 2px solid var(--edge-hi);
+    }
+    .sc .console-tabs {
+        display: flex;
+        gap: 3px;
+        padding: 6px 8px 0;
+    }
+    .sc .console-tabs button {
+        position: relative;
+        flex: 1;
+        height: 32px;
+        cursor: pointer;
+        border: 1px solid var(--edge);
+        border-bottom: 0;
+        background: linear-gradient(#152434, #0a121b);
+        color: var(--sc-muted);
+        font-weight: 700;
+        font-size: 12px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+    }
+    .sc .console-tabs button.on {
+        border-color: var(--sc-accent);
+        color: var(--sc-accent2);
+        background: linear-gradient(
+            color-mix(in srgb, var(--sc-accent) 30%, #0d1722),
+            #0a121b
+        );
+    }
+    /* Something is selected: a dot on the Selected tab. */
+    .sc .console-tabs button.dot::after {
+        content: '';
+        position: absolute;
+        top: 6px;
+        right: 8px;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--warn);
+        box-shadow: 0 0 6px var(--warn);
+    }
+    .sc .console > .cpanel,
+    .sc .console > .ccenter {
+        display: none;
+        height: auto;
+        margin: 0;
+        clip-path: none;
+        border-top: 1px solid var(--edge);
+    }
+    .sc .console[data-tab='commands'] > .cright,
+    .sc .console[data-tab='selection'] > .ccenter,
+    .sc .console[data-tab='slots'] > .cleft {
+        display: block;
+    }
+    .sc .cpanel {
+        padding: 10px;
+    }
+    .sc .plabel {
+        display: none;
+    }
+    .sc .ccenter {
+        max-height: 38dvh;
+        overflow: auto;
+        padding: 12px;
+    }
+    .sc .cmd-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        grid-template-rows: none;
+        gap: 6px;
+        justify-content: stretch;
+        max-width: 460px;
+        margin: 0 auto;
+    }
+    .sc .cmd {
+        aspect-ratio: 1;
+    }
+    .sc .selp {
+        grid-template-columns: 72px minmax(0, 1fr);
+        gap: 12px;
+    }
+    .sc .selp .art {
+        width: 72px;
+        height: 96px;
+    }
+    .sc .summary {
+        grid-template-columns: 1fr;
+    }
+    .sc .keys {
+        display: none;
+    }
+    .sc .toast {
+        bottom: auto;
+        top: 120px;
+        max-width: calc(100vw - 24px);
+    }
+}
+
+@media screen and (max-width: 760px) {
+    /* Shell: top bar grows to fit, the console takes what it needs. */
+    .sc {
+        grid-template-rows: auto minmax(0, 1fr) auto;
+    }
+    .sc.sc-page,
+    .sc.welcome {
+        grid-template-rows: auto minmax(0, 1fr) auto;
+    }
+    .sc .topbar {
+        flex-wrap: wrap;
+        gap: 6px 8px;
+        padding: 6px 10px;
+    }
+    .sc .brand {
+        font-size: 12px;
+        letter-spacing: 0.14em;
+    }
+    .sc .brand small {
+        font-size: 9px;
+        letter-spacing: 0.1em;
+    }
+    .sc .topbar .menu-btn {
+        padding: 0 9px;
+        font-size: 11px;
+    }
+    .sc .page-nav {
+        gap: 6px;
+    }
+
+    /* Builder top bar: brand, resources and menu on the first line;
+       step tabs and the army name each get a full line below. */
+    .sc .steps {
+        flex: none;
+        width: 100%;
+        gap: 3px;
+    }
+    .sc .step {
+        flex: 1;
+        justify-content: center;
+        gap: 4px;
+        padding: 0 4px;
+        font-size: 12px;
+        letter-spacing: 0.04em;
+        clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+    }
+    .sc .step-n,
+    .sc .step kbd {
+        display: none;
+    }
+    .sc .topbar .list-name {
+        width: 100%;
+        height: 30px;
+    }
+    .sc .res {
+        gap: 8px;
+        font-size: 12px;
+    }
+    .sc .res .lim {
+        display: none;
+    }
+    .sc .res .r {
+        gap: 4px;
+    }
+
+    /* Board: one column, cards two abreast. */
+    .sc .main {
+        padding: 14px 12px 24px;
+    }
+    .sc .board,
+    .sc .scenario-board {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+    }
+    .sc .row {
+        gap: 10px;
+    }
+    .sc .ucard,
+    .sc .tcard {
+        width: calc(50% - 5px);
+    }
+    .sc .scard {
+        width: 100%;
+        min-height: 0;
+    }
+    .sc .races {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+    }
+    .sc .race {
+        width: auto;
+        height: 110px;
+    }
+    .sc .race .ds {
+        display: none;
+    }
+    .sc .race .nm {
+        font-size: 13px;
+        letter-spacing: 0.08em;
+    }
+    .sc .scales {
+        width: 100%;
+    }
+    .sc .scale {
+        width: 100%;
+    }
+    .sc .sec-h {
+        flex-wrap: wrap;
+    }
+
+    /* Dialogs fill the width and scroll when they're taller than the screen. */
+    .sc .dialog {
+        max-width: calc(100vw - 20px);
+        max-height: calc(100dvh - 20px);
+        overflow: auto;
+        padding: 16px 14px 14px;
+    }
+    .sc .dialog-title {
+        font-size: 15px;
+        letter-spacing: 0.16em;
+        flex-wrap: wrap;
+        gap: 4px 10px;
+    }
+    .sc .menu-dialog {
+        width: min(380px, calc(100vw - 20px));
+    }
+    .sc .armies-dialog {
+        width: calc(100vw - 20px);
+    }
+    .sc .army-row {
+        flex-wrap: wrap;
+    }
+    .sc .army-main {
+        flex-basis: 100%;
+        grid-template-columns: 38px repeat(3, minmax(0, 1fr));
+        gap: 4px 10px;
+        padding: 8px 10px;
+    }
+    .sc .army-badge {
+        grid-row: span 2;
+        height: 34px;
+    }
+    .sc .army-name {
+        grid-column: 2 / -1;
+        font-size: 15px;
+    }
+    .sc .army-res {
+        text-align: left;
+    }
+    .sc .army-status {
+        font-size: 10px;
+        letter-spacing: 0.06em;
+        padding: 2px 4px;
+    }
+    .sc .army-date {
+        display: none;
+    }
+    .sc .army-share,
+    .sc .army-delete {
+        flex: 1;
+        height: 34px;
+    }
+    .sc .dialog-actions {
+        flex-wrap: wrap;
+    }
+    .sc .share-body {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        gap: 14px;
+    }
+    .sc .share-body .share-qr {
+        width: 160px;
+        height: 160px;
+    }
+    .sc .share-side {
+        width: 100%;
+    }
+
+    /* Settings: menu as a row of tabs above the form. */
+    .sc .page-center {
+        padding: 12px 0;
+    }
+    .sc .page-main {
+        padding: 12px 10px 24px;
+    }
+    .sc .settings-dialog {
+        width: calc(100vw - 20px);
+    }
+    .sc .settings-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+    .sc .settings-grid .menu-items {
+        display: flex;
+        gap: 6px;
+    }
+    .sc .settings-grid .menu-item {
+        flex: 1;
+        justify-content: center;
+        padding: 0 6px;
+        height: 34px;
+        font-size: 12px;
+    }
+    .sc .kb-options {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* Shared army page. */
+    .sc .shared-title {
+        font-size: 22px;
+    }
+    .sc .share-card {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        width: 100%;
+    }
+    .sc .share-side,
+    .sc .share-card .share-side {
+        width: 100%;
+    }
+
+    /* Homepage. */
+    .sc .welcome-main {
+        padding: 24px 16px;
+    }
+    .sc .welcome-main h1 {
+        font-size: 28px;
+    }
+    .sc .welcome-main p {
+        font-size: 16px;
+    }
+    .sc .welcome-legal {
+        padding: 12px 14px 14px;
+        font-size: 11px;
+    }
+
+    /* Print page on screen (printing itself keeps the A4 layout). */
+    .sc .sheet-bar-title,
+    .sc .sheet-bar-hint {
+        display: none;
+    }
+    .sc .sheet {
+        width: auto;
+        max-width: none;
+        margin: 10px 8px 0;
+        padding: 16px 12px;
+        clip-path: none;
+    }
+    .sc .sheet-title {
+        font-size: 19px;
+    }
+    .sc .sheet-overview {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 4px;
+    }
+    .sc .sheet-overview > div,
+    .sc .stat-phase {
+        overflow-x: auto;
+    }
+    .sc .sheet-overview .sheet-table {
+        min-width: 420px;
+    }
+    .sc .weapon-table {
+        min-width: 560px;
+    }
+    .sc .stat-head {
+        flex-direction: column;
+    }
+    .sc .stat-boxes {
+        flex-wrap: wrap;
+    }
+}
+
+/* The narrowest phones: keep the version, drop the subtitle, so MENU stays on the first line. */
+@media screen and (max-width: 380px) {
+    .sc .brand-sub {
+        display: none;
+    }
+    .sc .brand-sub + .ver {
+        margin-left: 0;
+    }
 }

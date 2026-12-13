@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { Head } from '@inertiajs/vue3';
 import { useEventListener } from '@vueuse/core';
+import { ref } from 'vue';
 import BuilderTopBar from '@/components/builder/BuilderTopBar.vue';
 import CommandCard from '@/components/builder/CommandCard.vue';
 import GameMenu from '@/components/builder/GameMenu.vue';
@@ -31,6 +32,15 @@ const { state, race, toastMessage } = builder;
 
 /** Slide the console in when arriving from another page, not after a save or load. */
 const consoleBoot = bootConsole();
+
+/** On phones the console shows one panel at a time; on wider screens all three. */
+type ConsolePanel = 'commands' | 'selection' | 'slots';
+const consoleTab = ref<ConsolePanel>('commands');
+const CONSOLE_TABS: { key: ConsolePanel; label: string }[] = [
+    { key: 'commands', label: 'Commands' },
+    { key: 'selection', label: 'Selected' },
+    { key: 'slots', label: 'Army slots' },
+];
 
 /**
  * Keyboard control like the game: grid hotkeys, F1-F4 for steps, F10 for the menu,
@@ -100,7 +110,26 @@ useEventListener(window, 'keydown', (event: KeyboardEvent) => {
             <ArmyBoard v-else />
         </main>
 
-        <footer class="console" :class="{ boot: consoleBoot }">
+        <footer
+            class="console"
+            :class="{ boot: consoleBoot }"
+            :data-tab="consoleTab"
+        >
+            <nav class="console-tabs" aria-label="Console panels">
+                <button
+                    v-for="tab in CONSOLE_TABS"
+                    :key="tab.key"
+                    type="button"
+                    :class="{
+                        on: consoleTab === tab.key,
+                        dot: tab.key === 'selection' && state.selection,
+                    }"
+                    :aria-pressed="consoleTab === tab.key"
+                    @click="consoleTab = tab.key"
+                >
+                    {{ tab.label }}
+                </button>
+            </nav>
             <section class="cpanel cleft">
                 <SlotMatrix />
             </section>

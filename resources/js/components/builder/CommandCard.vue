@@ -10,6 +10,13 @@ const { label } = useKeyboardLayout();
 
 /** Track the hovered cell, not the command, so the tooltip follows state changes after a click. */
 const hovered = ref<number | null>(null);
+/** Card details follow the mouse only; on touch a tap runs the command, the Selected tab shows details. */
+function hoverWithMouse(event: PointerEvent, index: number): void {
+    if (event.pointerType === 'mouse') {
+        hovered.value = index;
+    }
+}
+
 const hoveredCommand = computed(() =>
     hovered.value === null ? null : commands.value[hovered.value],
 );
@@ -39,8 +46,8 @@ const hoveredCommand = computed(() =>
                 "
                 :aria-label="`${command.title} (${label(i)})`"
                 @click="runCommand(i)"
-                @mouseenter="hovered = i"
-                @mouseleave="hovered = null"
+                @pointerenter="hoverWithMouse($event, i)"
+                @pointerleave="hovered = null"
             >
                 <span class="hk">{{ label(i) }}</span>
                 <span v-if="(command.count ?? 0) > 1" class="ct">{{

@@ -23,7 +23,8 @@ const slotsTotal = computed(() =>
     <header class="topbar">
         <Link :href="home()" class="brand">
             ARMY BUILDER<small
-                >STARCRAFT TMG<span class="ver">v{{ APP_VERSION }}</span></small
+                ><span class="brand-sub">STARCRAFT TMG</span
+                ><span class="ver">v{{ APP_VERSION }}</span></small
             >
         </Link>
 
@@ -36,7 +37,11 @@ const slotsTotal = computed(() =>
                 :class="{ on: step.key === state.step, done: i < stepIndex }"
                 @click="builder.goTo(step.key)"
             >
-                <kbd>{{ step.hotkey }}</kbd>{{ i + 1 }}. {{ step.label }}
+                <kbd>{{ step.hotkey }}</kbd
+                ><span
+                    ><span class="step-n">{{ i + 1 }}. </span
+                    >{{ step.label }}</span
+                >
             </button>
         </nav>
 

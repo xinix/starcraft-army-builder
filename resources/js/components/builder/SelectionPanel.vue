@@ -113,7 +113,7 @@ const problems = computed(() =>
                 >
                     {{ composition.models }} models ·
                     {{ composition.mineral_cost
-                    }}<span class="k">{{ 'QW'[i] }}</span>
+                    }}<span class="k">{{ label(i) }}</span>
                 </button>
             </div>
             <div class="upgl">
@@ -171,13 +171,26 @@ const problems = computed(() =>
                 </template>
             </div>
             <p style="margin: 0; color: var(--sc-muted); font-size: 14px">
-                {{
-                    selectedCard.card.is_unique
-                        ? 'Unique: one copy per army.'
-                        : "Press the card's hotkey again to add another copy."
-                }}
-                <span class="k">DEL</span> removes this one.
+                <template v-if="selectedCard.card.is_unique"
+                    >Unique: one copy per army.</template
+                >
+                <template v-else>
+                    <span class="kb-only"
+                        >Press the card's hotkey again to add another
+                        copy.</span
+                    >
+                    <span class="touch-only"
+                        >Tap its command again to add another copy.</span
+                    >
+                </template>
             </p>
+            <button
+                type="button"
+                class="sel-remove"
+                @click="builder.removeSelected()"
+            >
+                Remove<span class="k">Del</span>
+            </button>
         </div>
     </div>
 
@@ -205,9 +218,15 @@ const problems = computed(() =>
                 >
             </div>
             <p style="margin: 4px 0 0; color: var(--sc-muted); font-size: 14px">
-                {{ mission.note }} <span class="k">DEL</span> removes it from
-                your pair.
+                {{ mission.note }}
             </p>
+            <button
+                type="button"
+                class="sel-remove"
+                @click="builder.removeSelected()"
+            >
+                Remove<span class="k">Del</span>
+            </button>
         </div>
     </div>
 
@@ -228,8 +247,14 @@ const problems = computed(() =>
             <p style="margin: 4px 0 0; color: var(--sc-muted); font-size: 14px">
                 Entry edges, Zones of Influence and marker positions are printed
                 on the card.
-                <span class="k">DEL</span> removes it from your pair.
             </p>
+            <button
+                type="button"
+                class="sel-remove"
+                @click="builder.removeSelected()"
+            >
+                Remove<span class="k">Del</span>
+            </button>
         </div>
     </div>
 
@@ -242,11 +267,13 @@ const problems = computed(() =>
                     {{ problem }}
                 </li>
                 <li v-if="!problems.length" style="color: var(--gas)">
-                    Army list is valid. Press {{ label(14) }} to save.
+                    Army list is valid.
+                    <span class="kb-only">Press {{ label(14) }} to save.</span>
+                    <span class="touch-only">Tap SAVE to save it.</span>
                 </li>
             </ul>
         </div>
-        <div class="keys">
+        <div class="keys kb-only">
             <span
                 ><span class="k">{{ label(0) }}</span>…<span class="k">{{
                     label(14)
