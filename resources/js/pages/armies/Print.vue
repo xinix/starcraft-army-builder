@@ -110,8 +110,10 @@ useEventListener(window, 'keydown', (event: KeyboardEvent) => {
             <header class="sheet-head">
                 <div>
                     <div class="sheet-kicker">
-                        {{ sheet.faction.name }} · {{ scaleName }} · by
-                        {{ sheet.author }}
+                        {{ sheet.faction.name }} · {{ scaleName }}
+                        <template v-if="sheet.author">
+                            · by {{ sheet.author }}</template
+                        >
                         <template v-if="updated"> · {{ updated }}</template>
                     </div>
                     <h1 class="sheet-title">{{ sheet.name }}</h1>

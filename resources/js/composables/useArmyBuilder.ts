@@ -15,6 +15,7 @@ import {
     destroy as stopSharingRoute,
     store as shareRoute,
 } from '@/actions/App/Http/Controllers/ArmyListShareController';
+import { draft as draftPrintRoute } from '@/actions/App/Http/Controllers/ArmyListPrintController';
 import {
     destroy as destroyArmyList,
     edit as editArmyList,
@@ -23,6 +24,7 @@ import {
 } from '@/actions/App/Http/Controllers/ArmyListController';
 import { GRID_CODES } from '@/composables/useKeyboardLayout';
 import { createArmyRules } from '@/lib/armyRules';
+import { encodeDraft } from '@/lib/draftLink';
 import { presetDraft } from '@/lib/presets';
 import { login } from '@/routes';
 import { create as newArmyRoute } from '@/routes/armies';
@@ -559,6 +561,21 @@ export function useArmyBuilder(catalog: Catalog, saved: SavedArmyList | null) {
         router.visit(newArmyRoute());
     }
 
+    /** Print the army in the builder without saving it; the draft stays in localStorage for the way back. */
+    function printDraft(): void {
+        state.dialog = null;
+        router.visit(
+            draftPrintRoute.url({ query: { army: encodeDraft(draft.value) } }),
+            {
+                onError: (bag: Record<string, string>) =>
+                    toast(
+                        Object.values(bag)[0] ??
+                            'The army list could not be printed.',
+                    ),
+            },
+        );
+    }
+
     function loadArmyList(id: number): void {
         state.dialog = null;
         router.visit(editArmyList(id));
@@ -1046,6 +1063,7 @@ export function useArmyBuilder(catalog: Catalog, saved: SavedArmyList | null) {
         newArmy,
         loadArmyList,
         loadPreset,
+        printDraft,
         deleteArmyList,
     };
 }

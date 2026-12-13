@@ -96,6 +96,89 @@ class ArmyListPrintTest extends TestCase
         $this->get(route('armies.shared.print', $token))->assertNotFound();
     }
 
+    public function test_a_guest_can_print_an_unsaved_army(): void
+    {
+        $this->get(route('armies.draft.print', ['army' => $this->encode($this->raidersDraft())]))
+            ->assertOk()
+            ->assertInertia(fn ($page) => $page
+                ->component('armies/Print')
+                ->where('sheet.name', 'Mar Sara Militia')
+                ->where('sheet.author', '')
+                ->where('sheet.updated_at', null)
+                ->where('sheet.share_url', null)
+                ->where('sheet.faction.name', "Raynor's Raiders")
+                ->where('sheet.tactical_cards.0.name', 'Orbital Command')
+                ->where('sheet.units.0.name', 'Marine')
+                ->where('sheet.units.0.models', 6)
+                ->where('sheet.units.0.upgrades.0.name', 'AGG-12')
+                ->where('sheet.units.0.mineral_cost', 180)
+                ->where('sheet.tokens.0.sources', ['Orbital Command'])
+                ->where('backUrl', route('armies.create')));
+
+        $this->assertSame(0, ArmyList::query()->count());
+    }
+
+    public function test_a_signed_in_user_prints_an_unsaved_army_under_their_name(): void
+    {
+        $user = User::factory()->create(['name' => 'Jim Raynor']);
+
+        $this->actingAs($user)
+            ->get(route('armies.draft.print', ['army' => $this->encode([...$this->raidersDraft(), 'name' => ''])]))
+            ->assertOk()
+            ->assertInertia(fn ($page) => $page
+                ->where('sheet.name', 'Unsaved army')
+                ->where('sheet.author', 'Jim Raynor'));
+
+        $this->assertSame(0, $user->armyLists()->count());
+    }
+
+    public function test_an_unsaved_army_with_a_size_from_another_card_does_not_print(): void
+    {
+        $draft = $this->raidersDraft();
+        $draft['units'][0]['composition'] = Unit::query()->with('compositions')->where('slug', 'marauder')->sole()->compositions[0]->id;
+
+        $this->get(route('armies.draft.print', ['army' => $this->encode($draft)]))
+            ->assertSessionHasErrors('units.0');
+    }
+
+    public function test_a_broken_print_link_does_not_print(): void
+    {
+        $this->get(route('armies.draft.print', ['army' => 'not-an-army']))
+            ->assertSessionHasErrors('faction');
+    }
+
+    /**
+     * The same army as raidersList(), as the builder sends it.
+     *
+     * @return array<string, mixed>
+     */
+    private function raidersDraft(): array
+    {
+        $marine = Unit::query()->with(['compositions', 'upgrades'])->where('slug', 'marine')->sole();
+
+        return [
+            'name' => 'Mar Sara Militia',
+            'faction' => 'raynors-raiders',
+            'scale' => 'skirmish',
+            'tactical_cards' => ['orbital-command'],
+            'units' => [[
+                'unit' => 'marine',
+                'composition' => $marine->compositions[0]->id,
+                'upgrades' => [$marine->upgrades->firstWhere('name', 'AGG-12')?->id],
+            ]],
+            'missions' => [],
+            'deployments' => [],
+        ];
+    }
+
+    /**
+     * @param  array<string, mixed>  $draft
+     */
+    private function encode(array $draft): string
+    {
+        return rtrim(strtr(base64_encode((string) json_encode($draft)), '+/', '-_'), '=');
+    }
+
     private function raidersList(): ArmyList
     {
         $armyList = ArmyList::factory()->create([

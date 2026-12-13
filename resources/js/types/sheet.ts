@@ -91,6 +91,7 @@ export type SheetUnit = {
 
 export type ArmySheet = {
     name: string;
+    /** Empty when a guest prints an unsaved army. */
     author: string;
     updated_at: string | null;
     faction: { name: string; race: Race; abbreviation: string };

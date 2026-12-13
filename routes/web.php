@@ -10,6 +10,8 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', HomeController::class)->name('home');
 
 Route::get('builder', [ArmyListController::class, 'create'])->name('armies.create');
+// Print the army in the builder without saving it; the army travels in the query string.
+Route::get('builder/print', [ArmyListPrintController::class, 'draft'])->name('armies.draft.print');
 
 // Public, read-only links; a revoked link has no token and returns 404.
 Route::get('shared/{armyList:share_token}', [SharedArmyListController::class, 'show'])->name('armies.shared');

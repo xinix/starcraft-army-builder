@@ -2,6 +2,12 @@
 
 What's new in the StarCraft TMG Army Builder. Versions follow `package.json`; dates are DD/MM/YYYY.
 
+## v0.4.3 - 13/12/2026
+
+### 🐛 Fixes
+
+- **Print any army, saved or not**: preset armies and other unsaved armies can now be printed or saved as a PDF from the menu (P). Before, the print option only appeared once an army was saved. Guests can print too, without an account.
+
 ## v0.4.2 - 13/12/2026
 
 ### 🐛 Fixes

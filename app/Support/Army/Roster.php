@@ -12,6 +12,8 @@ use App\Models\Mission;
 use App\Models\TacticalCard;
 use App\Models\Unit;
 use App\Models\UnitUpgrade;
+use App\Models\User;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Support\Collection;
 
 /**
@@ -91,6 +93,38 @@ final readonly class Roster
             missions: $armyList->missions->toBase(),
             deployments: $armyList->deployments->toBase(),
         );
+    }
+
+    /**
+     * The roster as an army list that is never saved, with every relation the printable sheet reads already set.
+     */
+    public function toUnsavedArmyList(string $name, User $author): ArmyList
+    {
+        $armyList = new ArmyList;
+        $armyList->forceFill([
+            'name' => $name,
+            'faction_id' => $this->faction->id,
+            'scale' => $this->scale,
+            'share_token' => null,
+        ]);
+
+        $units = $this->units->values()->map(function (RosterUnit $entry, int $position): ArmyListUnit {
+            $unit = new ArmyListUnit;
+            $unit->forceFill(['position' => $position]);
+
+            return $unit
+                ->setRelation('unit', $entry->unit)
+                ->setRelation('composition', $entry->composition)
+                ->setRelation('upgrades', new EloquentCollection($entry->upgrades->all()));
+        });
+
+        return $armyList
+            ->setRelation('user', $author)
+            ->setRelation('faction', $this->faction)
+            ->setRelation('tacticalCards', new EloquentCollection($this->tacticalCards->all()))
+            ->setRelation('units', new EloquentCollection($units->all()))
+            ->setRelation('missions', new EloquentCollection($this->missions->all()))
+            ->setRelation('deployments', new EloquentCollection($this->deployments->all()));
     }
 
     public function gasUsed(): int

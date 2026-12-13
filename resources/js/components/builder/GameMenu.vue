@@ -13,6 +13,13 @@ const signedIn = computed(() => page.props.auth.user !== null);
 
 type Item = { label: string; hotkey: string; run: () => void };
 
+/** An unsaved army (a preset, or a guest's army) prints straight from the builder. */
+const printDraftItem: Item = {
+    label: 'Print / save as PDF',
+    hotkey: 'P',
+    run: builder.printDraft,
+};
+
 const items = computed<Item[]>(() =>
     signedIn.value
         ? [
@@ -41,7 +48,7 @@ const items = computed<Item[]>(() =>
                                 router.visit(print(builder.currentListId!)),
                         },
                     ]
-                  : []),
+                  : [printDraftItem]),
               { label: 'New army', hotkey: 'N', run: builder.newArmy },
               {
                   label: 'Settings',
@@ -65,6 +72,7 @@ const items = computed<Item[]>(() =>
                   hotkey: 'E',
                   run: () => builder.openDialog('presets'),
               },
+              printDraftItem,
               { label: 'New army', hotkey: 'N', run: builder.newArmy },
           ],
 );
