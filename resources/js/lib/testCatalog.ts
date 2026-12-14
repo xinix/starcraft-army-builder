@@ -6,7 +6,35 @@ import presets from '../../../database/data/preset_armies.json';
 import unitProfiles from '../../../database/data/unit_profiles.json';
 import units from '../../../database/data/units.json';
 import { ARMY_SLOTS } from '@/types/army';
-import type { Catalog, PresetArmy, SlotCounts } from '@/types/army';
+import type {
+    Catalog,
+    CardAbility,
+    PresetArmy,
+    SlotCounts,
+} from '@/types/army';
+
+type Section = {
+    phase?: string | null;
+    abilities?: Omit<CardAbility, 'phase'>[];
+};
+
+/** Flatten a stat card's phase sections to abilities, as UnitResource does. */
+const abilities = (sections: Section[]): CardAbility[] =>
+    sections.flatMap((section) =>
+        (section.abilities ?? []).map((ability) => ({
+            phase: section.phase ?? null,
+            ...ability,
+        })),
+    );
+
+const profiles = unitProfiles.units as Record<
+    string,
+    {
+        combat_tags?: string[];
+        phases?: Section[];
+        upgrades?: Record<string, Section>;
+    }
+>;
 
 /** Test helper: the catalog built the way the server does, with ids for compositions and upgrades. */
 export function catalog(): Catalog {
@@ -46,15 +74,18 @@ export function catalog(): Catalog {
         })) as Catalog['tactical_cards'],
         units: units.map((u) => ({
             ...u,
-            combat_tags:
-                (
-                    unitProfiles.units as Record<
-                        string,
-                        { combat_tags?: string[] }
-                    >
-                )[u.slug]?.combat_tags ?? [],
+            combat_tags: profiles[u.slug]?.combat_tags ?? [],
+            abilities: abilities(profiles[u.slug]?.phases ?? []),
             compositions: u.compositions.map((c) => ({ ...c, id: ++id })),
-            upgrades: u.upgrades.map((g) => ({ ...g, id: ++id })),
+            upgrades: u.upgrades.map((g) => {
+                const profile = profiles[u.slug]?.upgrades?.[g.name];
+
+                return {
+                    ...g,
+                    id: ++id,
+                    abilities: profile ? abilities([profile]) : [],
+                };
+            }),
         })) as Catalog['units'],
         missions: missions as Catalog['missions'],
         deployments: deployments as Catalog['deployments'],

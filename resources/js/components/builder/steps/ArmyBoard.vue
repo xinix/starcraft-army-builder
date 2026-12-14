@@ -5,6 +5,7 @@ import TacticalCardTile from '@/components/builder/cards/TacticalCardTile.vue';
 import UnitCardTile from '@/components/builder/cards/UnitCardTile.vue';
 import { useBuilder } from '@/composables/useArmyBuilder';
 import { useKeyboardLayout } from '@/composables/useKeyboardLayout';
+import { tacticalCards } from '@/lib/cardArt';
 import { ARMY_SLOTS } from '@/types/army';
 
 const builder = useBuilder();
@@ -54,6 +55,13 @@ const { label } = useKeyboardLayout();
         <div>
             <h2 class="sec-h">Faction</h2>
             <FactionCard :faction="faction" @click="builder.goTo('faction')" />
+            <button
+                type="button"
+                class="card-link"
+                @click="builder.viewCards(tacticalCards(faction, 'faction'))"
+            >
+                View card
+            </button>
         </div>
         <div>
             <div

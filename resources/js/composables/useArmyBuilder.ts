@@ -24,6 +24,8 @@ import {
 } from '@/actions/App/Http/Controllers/ArmyListController';
 import { GRID_CODES } from '@/composables/useKeyboardLayout';
 import { createArmyRules, isAllowed } from '@/lib/armyRules';
+import { tacticalCards, unitCards } from '@/lib/cardArt';
+import type { CardView } from '@/lib/cardArt';
 import { encodeDraft } from '@/lib/draftLink';
 import { presetDraft } from '@/lib/presets';
 import { login } from '@/routes';
@@ -139,7 +141,11 @@ export function useArmyBuilder(catalog: Catalog, saved: SavedArmyList | null) {
         saving: false,
         serverErrors: [] as string[],
         flash: null as number | null,
-        dialog: null as 'menu' | 'armies' | 'presets' | 'share' | null,
+        dialog: null as 'menu' | 'armies' | 'presets' | 'share' | 'card' | null,
+        /** Cards shown in the card viewer: the selected card first, then its tokens. */
+        cards: [] as CardView[],
+        /** The card behind the hovered command: I shows that card while its tooltip is open. */
+        hovered: null as CommandDetail | null,
         loadingLists: false,
         shareListId: null as number | null,
         shareReturn: null as 'menu' | 'armies' | null,
@@ -520,6 +526,57 @@ export function useArmyBuilder(catalog: Catalog, saved: SavedArmyList | null) {
         if (dialog === 'armies' && page.props.auth.user) {
             refreshSavedLists();
         }
+    }
+
+    /** Archon's printed cards for the selection, or for the faction card when nothing is selected. */
+    const selectionCards = computed((): CardView[] => {
+        const selection = state.selection;
+
+        if (selection?.kind === 'unit') {
+            const entry = draft.value.units[selection.index];
+
+            return entry ? unitCards(rules.unit(entry.unit)) : [];
+        }
+
+        if (selection?.kind === 'card') {
+            const slug = draft.value.tactical_cards[selection.index];
+
+            return slug ? tacticalCards(rules.card(slug)) : [];
+        }
+
+        return faction.value ? tacticalCards(faction.value, 'faction') : [];
+    });
+
+    /** Archon's printed cards behind a command: units, tactical cards and faction cards have one. */
+    function commandCards(
+        detail: CommandDetail | null | undefined,
+    ): CardView[] {
+        switch (detail?.kind) {
+            case 'unit':
+            case 'composition':
+            case 'upgrade':
+                return unitCards(detail.unit);
+            case 'tactical':
+                return tacticalCards(detail.card);
+            case 'faction':
+                return tacticalCards(detail.faction, 'faction');
+            default:
+                return [];
+        }
+    }
+
+    /** Show printed cards in the card viewer: the hovered command's card, else the selection's. Esc closes it. */
+    function viewCards(
+        cards: CardView[] = commandCards(state.hovered).length
+            ? commandCards(state.hovered)
+            : selectionCards.value,
+    ): void {
+        if (!cards.length) {
+            return;
+        }
+
+        state.cards = cards;
+        state.dialog = 'card';
     }
 
     /** Open the share window for a saved list; Esc returns to where it was opened from. */
@@ -1051,6 +1108,9 @@ export function useArmyBuilder(catalog: Catalog, saved: SavedArmyList | null) {
         save,
         runCommand,
         runHotkey,
+        selectionCards,
+        viewCards,
+        commandCards,
         toast,
         savedLists,
         currentListId,

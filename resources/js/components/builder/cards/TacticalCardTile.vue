@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import GameIcon from '@/components/builder/GameIcon.vue';
+import CardArt from '@/components/builder/CardArt.vue';
 import ResourceIcon from '@/components/builder/ResourceIcon.vue';
+import { cardThumb } from '@/lib/cardArt';
 import { ARMY_SLOTS } from '@/types/army';
 import type { TacticalCard } from '@/types/army';
 
@@ -27,8 +28,11 @@ const gains = computed(() =>
         </div>
         <div class="ttl" style="font-size: 14px">{{ card.name }}</div>
         <div class="art">
-            <GameIcon name="building" />
-            <b>{{ card.abbreviation }}</b>
+            <CardArt
+                :src="cardThumb(card.slug)"
+                icon="building"
+                :abbreviation="card.abbreviation"
+            />
         </div>
         <div class="cost">
             <ResourceIcon type="gas" />{{ card.gas_cost }}

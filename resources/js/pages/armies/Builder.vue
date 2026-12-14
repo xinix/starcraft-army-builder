@@ -3,6 +3,7 @@ import { Head } from '@inertiajs/vue3';
 import { useEventListener } from '@vueuse/core';
 import { ref } from 'vue';
 import BuilderTopBar from '@/components/builder/BuilderTopBar.vue';
+import CardViewerDialog from '@/components/builder/CardViewerDialog.vue';
 import CommandCard from '@/components/builder/CommandCard.vue';
 import GameMenu from '@/components/builder/GameMenu.vue';
 import PresetArmiesDialog from '@/components/builder/PresetArmiesDialog.vue';
@@ -45,7 +46,8 @@ const CONSOLE_TABS: { key: ConsolePanel; label: string }[] = [
 
 /**
  * Keyboard control like the game: grid hotkeys, F1-F4 for steps, F10 for the menu,
- * Tab to cycle, Del to remove, Esc to go back. While a dialog is open it owns the keyboard.
+ * I for the printed card, Tab to cycle, Del to remove, Esc to go back. While a dialog
+ * is open it owns the keyboard.
  */
 useEventListener('keydown', (event: KeyboardEvent) => {
     const target = event.target as HTMLElement | null;
@@ -88,6 +90,14 @@ useEventListener('keydown', (event: KeyboardEvent) => {
         builder.removeSelected();
     } else if (event.key === 'Escape') {
         builder.back();
+    } else if (
+        (event.key === 'i' || event.key === 'I') &&
+        !event.ctrlKey &&
+        !event.metaKey &&
+        !event.altKey
+    ) {
+        event.preventDefault();
+        builder.viewCards();
     } else if (
         !event.ctrlKey &&
         !event.metaKey &&
@@ -146,6 +156,7 @@ useEventListener('keydown', (event: KeyboardEvent) => {
         <SavedArmiesDialog v-else-if="state.dialog === 'armies'" />
         <PresetArmiesDialog v-else-if="state.dialog === 'presets'" />
         <ShareDialog v-else-if="state.dialog === 'share'" />
+        <CardViewerDialog v-else-if="state.dialog === 'card'" />
 
         <div
             class="toast"

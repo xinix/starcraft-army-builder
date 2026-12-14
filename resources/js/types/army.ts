@@ -22,6 +22,19 @@ export type ScaleInfo = {
     battlefield: [number, number];
 };
 
+export type AbilityType = 'Active' | 'Passive' | 'Reaction';
+
+/** A special ability as printed on a card: phase label, name, type badge, resource cost and rules text. */
+export type CardAbility = {
+    /** Movement, Assault, Combat or Any; null when the card gives none. */
+    phase: string | null;
+    name: string;
+    type: AbilityType | null;
+    /** Resource cost, e.g. "1 CP", "2 BM", "1 PE". */
+    cost: string | null;
+    text: string;
+};
+
 export type Faction = {
     slug: string;
     name: string;
@@ -32,6 +45,7 @@ export type Faction = {
     required_card: { category: CardCategory; count: number } | null;
     /** Units of another faction this card lets in by combat tag (Stukov's Forces: Ashes of the UED). */
     allied_units: AlliedUnits | null;
+    abilities: CardAbility[];
 };
 
 export type AlliedUnits = {
@@ -50,6 +64,7 @@ export type TacticalCard = {
     is_unique: boolean;
     tags: string[];
     slots: SlotCounts;
+    abilities: CardAbility[];
 };
 
 export type UnitComposition = {
@@ -65,6 +80,8 @@ export type UnitUpgrade = {
     is_specialist: boolean;
     replaces: string | null;
     costs: number[];
+    /** Abilities this upgrade adds to the unit's card. */
+    abilities: CardAbility[];
 };
 
 export type Unit = {
@@ -76,6 +93,8 @@ export type Unit = {
     is_unique: boolean;
     tags: string[];
     combat_tags: string[];
+    /** The unit's own abilities, from its stat card. */
+    abilities: CardAbility[];
     compositions: UnitComposition[];
     upgrades: UnitUpgrade[];
 };

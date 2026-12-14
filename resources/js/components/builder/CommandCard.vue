@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed, onBeforeUnmount, ref, watch } from 'vue';
 import CommandTooltip from '@/components/builder/CommandTooltip.vue';
 import GameIcon from '@/components/builder/GameIcon.vue';
 import { useBuilder } from '@/composables/useArmyBuilder';
@@ -20,6 +20,18 @@ function hoverWithMouse(event: PointerEvent, index: number): void {
 const hoveredCommand = computed(() =>
     hovered.value === null ? null : commands.value[hovered.value],
 );
+
+// I opens the hovered command's printed card while its tooltip is open.
+watch(hoveredCommand, (command) => (state.hovered = command?.detail ?? null));
+watch(
+    () => state.dialog,
+    (dialog) => {
+        if (dialog) {
+            hovered.value = null;
+        }
+    },
+);
+onBeforeUnmount(() => (state.hovered = null));
 </script>
 
 <template>

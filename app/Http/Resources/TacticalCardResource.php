@@ -28,6 +28,7 @@ class TacticalCardResource extends JsonResource
             'gas_cost' => $this->gas_cost,
             'is_unique' => $this->is_unique,
             'tags' => $this->tags,
+            'abilities' => $this->abilities ?? [],
             'slots' => collect(ArmySlot::cases())->mapWithKeys(fn (ArmySlot $slot) => [$slot->value => $this->slotsFor($slot)])->all(),
         ];
     }

@@ -3163,6 +3163,361 @@
     border-color: var(--bad);
 }
 
+/* ── Archon card art ────────────────────────────────────────────────────
+ * Portraits and illustrations cut from Archon's card sheets fill the .art
+ * boxes; the card viewer shows the whole printed card.
+ */
+/* Illustrations are cut free from the card, so they fit inside the box over its race glow. */
+.sc .art .art-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 6%;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.7));
+}
+/* Portraits are photos: they fill the box, head in view. */
+.sc .art .art-img.portrait {
+    padding: 0;
+    object-fit: cover;
+    object-position: 50% 12%;
+    filter: none;
+}
+/* The abbreviation stays on top of the art, as on the tiles before the art. */
+.sc .art .art-abbr {
+    z-index: 2;
+    text-shadow:
+        0 0 12px var(--glow),
+        0 0 2px var(--sc-accent),
+        0 1px 3px #000,
+        0 0 8px #000;
+}
+.sc .art:has(.art-img.portrait)::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.75);
+    background: linear-gradient(transparent 70%, rgba(0, 0, 0, 0.35));
+}
+.sc .art-btn {
+    padding: 0;
+    cursor: pointer;
+    font: inherit;
+    color: inherit;
+}
+.sc .art-btn:hover,
+.sc .art-btn:focus-visible {
+    border-color: var(--edge-hi);
+    box-shadow: 0 0 14px var(--glow);
+    outline: none;
+}
+.sc .art-cta {
+    position: absolute;
+    z-index: 1;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 12px 4px 4px;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.88));
+    font-family: var(--head);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--sc-accent2);
+}
+.sc .card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 10px;
+    height: 28px;
+    padding: 0 12px;
+    cursor: pointer;
+    border: 1px solid var(--edge);
+    background: linear-gradient(var(--panel2), var(--panel));
+    color: var(--sc-accent2);
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+.sc .card-link:hover,
+.sc .card-link:focus-visible {
+    border-color: var(--edge-hi);
+    box-shadow: inset 0 0 12px var(--glow);
+    outline: none;
+}
+.sc .card-viewer {
+    width: min(94vw, 980px);
+}
+.sc .card-viewer.portrait {
+    width: min(94vw, 560px);
+}
+.sc .cv-stage {
+    margin: 0;
+    display: grid;
+    place-items: center;
+    filter: drop-shadow(0 0 14px var(--glow));
+}
+.sc .cv-stage img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: calc(100vh - 230px);
+    clip-path: polygon(
+        14px 0,
+        100% 0,
+        100% calc(100% - 14px),
+        calc(100% - 14px) 100%,
+        0 100%,
+        0 14px
+    );
+}
+.sc .cv-faces {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 14px 0 10px;
+}
+.sc .cv-faces button {
+    height: 28px;
+    padding: 0 12px;
+    cursor: pointer;
+    border: 1px solid var(--edge);
+    background: linear-gradient(var(--panel2), var(--panel));
+    color: var(--text);
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+.sc .cv-faces button.token {
+    color: var(--sc-muted);
+}
+.sc .cv-faces button:hover {
+    border-color: var(--edge-hi);
+}
+.sc .cv-faces button.on {
+    border-color: var(--sc-accent);
+    color: #fff;
+    box-shadow: inset 0 0 12px var(--glow);
+}
+.sc .cv-foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 16px;
+    font-size: 12px;
+    color: var(--sc-muted);
+}
+
+/* ── Special abilities ─────────────────────────────────────────────────
+ * As printed on the cards: phase label, ability name, type badge (Active blue,
+ * Reaction gold, Passive red), cost in the race resource, rules text.
+ */
+.sc .abil {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.sc .abil li {
+    padding: 0 0 0 8px;
+    border-left: 2px solid var(--edge);
+}
+.sc .abil-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 3px 6px;
+}
+.sc .abil-phase {
+    padding: 0 5px;
+    font-size: 9px;
+    font-weight: 700;
+    line-height: 15px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ph, var(--sc-muted));
+    border: 1px solid
+        color-mix(in srgb, var(--ph, var(--sc-muted)) 55%, transparent);
+    background: color-mix(in srgb, var(--ph, var(--sc-muted)) 14%, transparent);
+}
+.sc .abil-phase.ph-movement {
+    --ph: var(--sc-accent);
+}
+.sc .abil-phase.ph-assault {
+    --ph: var(--hero);
+}
+.sc .abil-phase.ph-combat {
+    --ph: var(--bad);
+}
+.sc .abil-name {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #fff;
+}
+.sc .abil-type {
+    padding: 0 4px;
+    font-size: 9px;
+    font-weight: 700;
+    line-height: 14px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #04070c;
+    background: var(--sc-muted);
+}
+.sc .abil-type.t-active {
+    background: var(--mineral);
+}
+.sc .abil-type.t-reaction {
+    background: var(--warn);
+}
+.sc .abil-type.t-passive {
+    background: var(--bad);
+    color: #fff;
+}
+.sc .abil-cost {
+    margin-left: auto;
+    font-family: var(--head);
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--sc-accent);
+}
+.sc .abil-src {
+    display: block;
+    margin-top: 1px;
+    font-size: 11px;
+    color: var(--warn);
+    letter-spacing: 0.04em;
+}
+.sc .abil-text {
+    margin: 2px 0 0;
+    font-family: var(--font);
+    font-size: 13px;
+    line-height: 1.3;
+    color: var(--text);
+    white-space: pre-line;
+}
+.sc .tip .abil-text {
+    margin: 2px 0 0;
+    color: var(--text);
+}
+.sc .tip .abil {
+    gap: 6px;
+    margin-top: 2px;
+}
+/* The tooltip can't scroll: keep it on screen, long texts shortened to four lines. */
+.sc .tip {
+    max-height: calc(100dvh - 300px);
+    overflow: hidden;
+}
+.sc .tip .abil-text {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
+    overflow: hidden;
+}
+.sc .tip-view {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+    padding-top: 6px;
+    border-top: 1px solid var(--edge);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--sc-accent2);
+}
+
+/* Selection panel: info beside a scrollable list of abilities. */
+.sc .selp.with-abil {
+    grid-template-columns: 116px minmax(0, 1.25fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+}
+.sc .selp-info {
+    min-width: 0;
+    min-height: 0;
+    overflow-y: auto;
+}
+.sc .selp-abil {
+    min-width: 0;
+    min-height: 0;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+.sc .selp-abil .sec-h {
+    margin-bottom: 6px;
+    font-size: 11px;
+}
+.sc .card-link .k {
+    margin-left: 2px;
+}
+/* Upgrades that add an ability: hover the name for its text. */
+.sc .upgl .upg-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.sc .upgl .upg-name.has-abil {
+    text-decoration: underline dotted var(--sc-muted);
+    text-underline-offset: 3px;
+}
+.sc .selp-title {
+    display: flex;
+    align-items: center;
+    gap: 6px 12px;
+    flex-wrap: wrap;
+}
+.sc .selp-title .card-link,
+.sc .selp-title .sel-remove {
+    margin-top: 0;
+    height: 24px;
+    padding: 0 8px;
+    font-size: 11px;
+}
+@media screen and (max-width: 1400px) {
+    /* Narrower console: abilities go under the info and the panel scrolls. */
+    .sc .selp.with-abil {
+        grid-template-columns: 116px minmax(0, 1fr);
+        grid-template-rows: none;
+        overflow-y: auto;
+        align-content: start;
+    }
+    .sc .selp.with-abil .selp-info,
+    .sc .selp.with-abil .selp-abil {
+        overflow: visible;
+    }
+    .sc .selp.with-abil .art {
+        position: sticky;
+        top: 0;
+    }
+    .sc .selp-abil {
+        grid-column: 2;
+    }
+}
+@media screen and (max-width: 960px) {
+    .sc .selp.with-abil {
+        grid-template-columns: 72px minmax(0, 1fr);
+    }
+    .sc .selp-abil {
+        grid-column: 1 / -1;
+    }
+}
+
 /* Console tabs exist for phones only (see the small-screen rules below). */
 .sc .console-tabs {
     display: none;

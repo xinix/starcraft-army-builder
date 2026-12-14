@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue';
+import AbilityList from '@/components/builder/AbilityList.vue';
 import GameIcon from '@/components/builder/GameIcon.vue';
 import ResourceIcon from '@/components/builder/ResourceIcon.vue';
 import { useBuilder } from '@/composables/useArmyBuilder';
@@ -18,7 +19,7 @@ const props = defineProps<{
     hotkey: string;
 }>();
 
-const { catalog, draft } = useBuilder();
+const { catalog, draft, commandCards } = useBuilder();
 
 const detail = computed(() => props.command.detail);
 
@@ -69,6 +70,26 @@ const copies = computed(() => {
 
     return 0;
 });
+
+/** Abilities printed on the card behind the command; an upgrade shows what it adds. */
+const abilities = computed(() => {
+    const d = detail.value;
+
+    switch (d?.kind) {
+        case 'faction':
+            return d.faction.abilities;
+        case 'tactical':
+            return d.card.abilities;
+        case 'unit':
+            return d.unit.abilities;
+        case 'upgrade':
+            return d.upgrade.abilities;
+        default:
+            return [];
+    }
+});
+
+const hasCard = computed(() => commandCards(detail.value).length > 0);
 
 const subtitle = computed(() => {
     const d = detail.value;
@@ -364,6 +385,21 @@ const subtitle = computed(() => {
 
         <p v-else-if="command.description">{{ command.description }}</p>
 
+        <template v-if="abilities.length">
+            <div class="tip-label">
+                {{
+                    detail?.kind === 'upgrade'
+                        ? 'Adds abilities'
+                        : 'Special abilities'
+                }}
+            </div>
+            <AbilityList :abilities="abilities" />
+        </template>
+
         <p v-if="command.error" class="err">{{ command.error }}</p>
+
+        <div v-if="hasCard" class="tip-view kb-only">
+            <span class="k">I</span> View card
+        </div>
     </div>
 </template>

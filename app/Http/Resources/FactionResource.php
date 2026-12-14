@@ -31,6 +31,7 @@ class FactionResource extends JsonResource
                 'count' => $this->required_card_count,
             ],
             'allied_units' => $this->allied_units,
+            'abilities' => $this->abilities ?? [],
         ];
     }
 }

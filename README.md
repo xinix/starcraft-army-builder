@@ -37,6 +37,7 @@ When a card changes, edit the JSON and run `php artisan db:seed --class=CardCata
 
 - Minerals, gas, compositions and upgrades: Archon Cost Table, 24.11.2026.
 - Army slots, faction tags, Unique flags, mission and deployment cards: Archon P2P card sheets (Terran W1–W4, Zerg W1–W4, Protoss W1–W4).
+- Card images in `public/cards`: cut from the same P2P card sheets with `python3 scripts/extract-card-art.py` (needs `pdftoppm`, Pillow and numpy; the PDFs go in `../archon`). The cards are © Archon and Blizzard Entertainment and are shown with Archon's permission; they are not covered by this project's licence.
 
 ## Design
 

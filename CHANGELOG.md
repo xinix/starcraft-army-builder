@@ -2,6 +2,19 @@
 
 What's new in the StarCraft TMG Army Builder. Versions follow `package.json`; dates are DD/MM/YYYY.
 
+## v0.5.0 - 14/12/2026
+
+### ✨ New
+
+- **Archon's cards in the builder**, shown with Archon's permission. Unit tiles and the selection panel show the miniature from the unit card, and tactical and faction cards show their illustration.
+- **Card viewer**: press I (or click the portrait, or View card under the faction card) to see the printed card. Flip between the stat and upgrade sides with the arrow keys, and see token cards that come with it, such as the Reaver's Scarabs or the Khalai Pylon.
+- **Ability text**: select a unit or tactical card to read its special abilities in the selection panel, with phase, Active, Reaction or Passive, cost and the full rules text. A unit also lists what its chosen upgrades add; hover an upgrade name with a dotted underline to read its ability. Hover a unit, tactical, faction or upgrade command to see the same abilities in its tooltip. All 47 tactical cards and 12 faction cards now carry their printed abilities.
+- **View card button**: the selection panel has a View card button (I) next to the unit or card name, and the command tooltip shows "I · View card". Pressing I while you hover a command opens that command's card.
+
+### 🎨 Changes
+
+- **Tile art**: tactical and faction illustrations are cut out from the card's light background and fit inside their box, and every tile shows its abbreviation on top of the art again.
+
 ## v0.4.3 - 13/12/2026
 
 ### 🐛 Fixes

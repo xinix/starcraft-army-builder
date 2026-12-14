@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import GameIcon from '@/components/builder/GameIcon.vue';
+import CardArt from '@/components/builder/CardArt.vue';
+import { cardThumb } from '@/lib/cardArt';
 import { ARMY_SLOTS } from '@/types/army';
 import type { Faction } from '@/types/army';
 
@@ -22,8 +23,11 @@ const resources = {
         <div class="sub">FACTION CARD</div>
         <div class="ttl">{{ faction.name }}</div>
         <div class="art">
-            <GameIcon :name="faction.race" />
-            <b>{{ faction.abbreviation }}</b>
+            <CardArt
+                :src="cardThumb(faction.slug)"
+                :icon="faction.race"
+                :abbreviation="faction.abbreviation"
+            />
         </div>
         <div class="tags">
             <span v-for="tag in faction.tags" :key="tag" class="tag">{{

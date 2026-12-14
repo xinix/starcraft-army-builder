@@ -10,7 +10,16 @@
         "tags": ["Terran"],
         "slots": {
             "core": 1
-        }
+        },
+        "abilities": [
+            {
+                "phase": "Movement",
+                "name": "Go! Go! Go!",
+                "type": "Active",
+                "cost": "1 CP",
+                "text": "The active Biological Unit performs a 2\" Move action. This does not count towards its action limit."
+            }
+        ]
     },
     {
         "slug": "barracks-proxy",
@@ -23,7 +32,23 @@
         "tags": ["Terran"],
         "slots": {
             "core": 2
-        }
+        },
+        "abilities": [
+            {
+                "phase": "Movement",
+                "name": "Go! Go! Go!",
+                "type": "Active",
+                "cost": "2 CP",
+                "text": "The active Biological Unit performs a 2\" Move action. This does not count towards its action limit."
+            },
+            {
+                "phase": "Movement",
+                "name": "Armed and Ready",
+                "type": "Active",
+                "cost": "2 CP",
+                "text": "The active Biological Unit Deploys from any table edge that is not a player's Entry Edge. No model may be placed Within 10\" of any Enemy model. This ability cannot be used if another Friendly Biological Unit has already been Deployed this Round."
+            }
+        ]
     },
     {
         "slug": "barracks-tech",
@@ -37,7 +62,23 @@
         "slots": {
             "core": 1,
             "elite": 1
-        }
+        },
+        "abilities": [
+            {
+                "phase": "Movement",
+                "name": "Go! Go! Go!",
+                "type": "Active",
+                "cost": "2 CP",
+                "text": "The active Biological Unit performs a 2\" Move action. This does not count towards its action limit."
+            },
+            {
+                "phase": "Assault",
+                "name": "Let's Have a Blast!",
+                "type": "Active",
+                "cost": "2 CP",
+                "text": "The active Biological Unit’s first Ranged Weapon used gains ANTI-EVADE (1)."
+            }
+        ]
     },
     {
         "slug": "barracks-reactor",
@@ -50,7 +91,23 @@
         "tags": ["Terran"],
         "slots": {
             "core": 3
-        }
+        },
+        "abilities": [
+            {
+                "phase": "Movement",
+                "name": "Go! Go! Go!",
+                "type": "Active",
+                "cost": "1 CP",
+                "text": "The active Biological Unit performs a 2\" Move action. This does not count towards its action limit."
+            },
+            {
+                "phase": "Assault",
+                "name": "Terran Charge",
+                "type": "Reaction",
+                "cost": "1 CP",
+                "text": "Immediately after a Friendly Biological Unit completes a successful Charge, resolve the IMPACT (1) 4+ effect."
+            }
+        ]
     },
     {
         "slug": "supply-depot",
@@ -65,7 +122,16 @@
             "core": 1,
             "elite": 1,
             "hero": 1
-        }
+        },
+        "abilities": [
+            {
+                "phase": "Movement",
+                "name": "Additional Supply Depots",
+                "type": "Active",
+                "cost": "1 CP",
+                "text": "The active Unit’s Supply Value is improved by 1 for Controlling and Contesting Mission Markers and completing objectives."
+            }
+        ]
     },
     {
         "slug": "factory",
@@ -78,7 +144,16 @@
         "tags": ["Terran"],
         "slots": {
             "elite": 2
-        }
+        },
+        "abilities": [
+            {
+                "phase": "Movement",
+                "name": "Field Repair",
+                "type": "Active",
+                "cost": "1 CP",
+                "text": "The active Mechanical Unit resolves the HEAL (2) effect."
+            }
+        ]
     },
     {
         "slug": "factory-tech",
@@ -91,7 +166,23 @@
         "tags": ["Terran"],
         "slots": {
             "elite": 2
-        }
+        },
+        "abilities": [
+            {
+                "phase": "Movement",
+                "name": "Field Repair",
+                "type": "Active",
+                "cost": "1 CP",
+                "text": "The active Mechanical Unit resolves the HEAL (2) effect."
+            },
+            {
+                "phase": "Assault",
+                "name": "Pound 'em Flat!",
+                "type": "Active",
+                "cost": "1 CP",
+                "text": "If the active Mechanical Unit has the Stationary Status, its first Ranged Weapon used gains PRECISION (2)."
+            }
+        ]
     },
     {
         "slug": "engineering-bay",
@@ -104,7 +195,23 @@
         "tags": ["Terran"],
         "slots": {
             "core": 1
-        }
+        },
+        "abilities": [
+            {
+                "phase": "Any",
+                "name": "Infantry Armor",
+                "type": "Reaction",
+                "cost": "1 CP",
+                "text": "Use before a Friendly Biological Unit makes an Armour Roll. That Unit gains TOUGH (1) for this roll."
+            },
+            {
+                "phase": "Assault",
+                "name": "Infantry Weapons",
+                "type": "Active",
+                "cost": "1 CP",
+                "text": "The active Biological Unit’s first Ranged Weapon used gains CRITICAL HIT (1)."
+            }
+        ]
     },
     {
         "slug": "armory",
@@ -117,7 +224,23 @@
         "tags": ["Terran"],
         "slots": {
             "elite": 1
-        }
+        },
+        "abilities": [
+            {
+                "phase": "Any",
+                "name": "Vehicle Plating",
+                "type": "Reaction",
+                "cost": "1 CP",
+                "text": "Use before a Friendly Mechanical Unit makes an Armour Roll. That Unit gains TOUGH (1) for this roll."
+            },
+            {
+                "phase": "Assault",
+                "name": "Vehicle Weapons",
+                "type": "Active",
+                "cost": "1 CP",
+                "text": "The active Mechanical Unit’s first Ranged Weapon used gain CRITICAL HIT (1)."
+            }
+        ]
     },
     {
         "slug": "academy",
@@ -130,7 +253,16 @@
         "tags": ["Terran"],
         "slots": {
             "support": 2
-        }
+        },
+        "abilities": [
+            {
+                "phase": "Any",
+                "name": "Advanced Training",
+                "type": "Reaction",
+                "cost": "1 CP",
+                "text": "Once per Round, when a Friendly Support Unit activates a Special Ability that costs CP, resolve that ability with its CP cost reduced by 1 (to a minimum of 0). Do not Exhaust this card."
+            }
+        ]
     },
     {
         "slug": "orbital-command",
@@ -143,7 +275,23 @@
         "tags": ["Terran"],
         "slots": {
             "core": 1
-        }
+        },
+        "abilities": [
+            {
+                "phase": "Movement",
+                "name": "Comsat Station",
+                "type": "Active",
+                "cost": "1 CP",
+                "text": "Select one table edge that is not a player’s Entry Edge. Until the End of the Round, Enemy Units cannot Deploy from that edge."
+            },
+            {
+                "phase": "Movement",
+                "name": "Scanner Sweep",
+                "type": "Active",
+                "cost": "1 CP",
+                "text": "Set a Faction Indicator anywhere on the battlefield. While Enemy Units are Within 6\" of this Faction Indicator, they lose HIDDEN Status."
+            }
+        ]
     },
     {
         "slug": "dropship",
@@ -157,7 +305,23 @@
         "slots": {
             "core": 1,
             "support": 1
-        }
+        },
+        "abilities": [
+            {
+                "phase": "Movement",
+                "name": "Strap In!",
+                "type": "Active",
+                "cost": "1 CP",
+                "text": "The active, Unengaged Ground Unit is returned to Reserves instead of performing an action."
+            },
+            {
+                "phase": "Movement",
+                "name": "Ready for Dust-Off",
+                "type": "Active",
+                "cost": "1 CP",
+                "text": "Set a Faction Indicator anywhere on the battlefield more than 10\" away from any Enemy model. At the End of the Round, the controlling player may Deploy one Ground Unit from Reserves in base-to-base contact with this Faction Indicator."
+            }
+        ]
     },
     {
         "slug": "vanadium",
@@ -170,7 +334,16 @@
         "tags": ["Terran"],
         "slots": {
             "support": 1
-        }
+        },
+        "abilities": [
+            {
+                "phase": "Any",
+                "name": "Crystalline Alloy",
+                "type": "Reaction",
+                "cost": "1 CP",
+                "text": "Use before a Friendly Mechanical Unit makes an Armour Roll. That Unit gains DODGE (2) for this roll."
+            }
+        ]
     },
     {
         "slug": "spawning-pool",
@@ -183,7 +356,16 @@
         "tags": ["Zerg"],
         "slots": {
             "core": 1
-        }
+        },
+        "abilities": [
+            {
+                "phase": "Combat",
+                "name": "Feral Rage",
+                "type": "Active",
+                "cost": "1 BM",
+                "text": "The active Unit’s first Close Combat Weapon used gains PRECISION (2)."
+            }
+        ]
     },
     {
         "slug": "six-pool",
@@ -196,7 +378,23 @@
         "tags": ["Zerg"],
         "slots": {
             "core": 2
-        }
+        },
+        "abilities": [
+            {
+                "phase": "Movement",
+                "name": "Timing Push",
+                "type": "Active",
+                "cost": "2 BM",
+                "text": "The active Zergling Unit Deploys from any table edge that is not a Player’s Entry Edge. This action must end more than 10\" away from any Enemy model."
+            },
+            {
+                "phase": "Combat",
+                "name": "Feral Rage",
+                "type": "Active",
+                "cost": "2 BM",
+                "text": "The active Unit’s first Close Combat Weapon used gains PRECISION (2)."
+            }
+        ]
     },
     {
         "slug": "roach-warren",
@@ -209,7 +407,16 @@
         "tags": ["Zerg"],
         "slots": {
             "core": 1
-        }
+        },
+        "abilities": [
+            {
+                "phase": "Assault",
+                "name": "Nasty Surprise",
+                "type": "Active",
+                "cost": "1 BM",
+                "text": "The active Ground Unit loses the Burrowed Status."
+            }
+        ]
     },
     {
         "slug": "hydra-den",
@@ -222,7 +429,16 @@
         "tags": ["Zerg"],
         "slots": {
             "elite": 2
-        }
+        },
+        "abilities": [
+            {
+                "phase": "Assault",
+                "name": "Missile Attacks",
+                "type": "Active",
+                "cost": "1 BM",
+                "text": "The active Unit’s first Ranged Weapon used gains PRECISION (1)."
+            }
+        ]
     },
     {
         "slug": "evo",
@@ -235,7 +451,23 @@
         "tags": ["Zerg"],
         "slots": {
             "core": 1
-        }
+        },
+        "abilities": [
+            {
+                "phase": "Any",
+                "name": "Carapace",
+                "type": "Reaction",
+                "cost": "1 BM",
+                "text": "Use before a Friendly Unit makes an Armour Roll. That Unit gains TOUGH (1) for this roll."
+            },
+            {
+                "phase": "Assault",
+                "name": "Extended Claws",
+                "type": "Active",
+                "cost": "1 BM",
+                "text": "The active Unit gains a +1 Modifier to all IMPACT Hit Rolls."
+            }
+        ]
     },
     {
         "slug": "hatchery",
@@ -248,7 +480,23 @@
         "tags": ["Zerg"],
         "slots": {
             "support": 1
-        }
+        },
+        "abilities": [
+            {
+                "phase": "Movement",
+                "name": "Lie in Wait",
+                "type": "Active",
+                "cost": "1 BM",
+                "text": "The active, Unengaged Ground Unit gains the Burrowed Status."
+            },
+            {
+                "phase": "Movement",
+                "name": "Creep Spread",
+                "type": "Active",
+                "cost": "1 BM",
+                "text": "Set a Creep Tumor token on the battlefield Within 6\" (Line of Sight is not required) of either a Friendly Entry Edge or an existing Friendly Creep Tumor token."
+            }
+        ]
     },
     {
         "slug": "lair",
@@ -262,7 +510,23 @@
         "slots": {
             "core": 1,
             "elite": 1
-        }
+        },
+        "abilities": [
+            {
+                "phase": "Any",
+                "name": "Predation",
+                "type": "Active",
+                "cost": "1 BM",
+                "text": "The active Unit’s Close Combat Weapons gain INSTANT."
+            },
+            {
+                "phase": "Movement",
+                "name": "Creep Spread",
+                "type": "Active",
+                "cost": "1 BM",
+                "text": "Set a Creep Tumor token on the battlefield Within 6\" (Line of Sight is not required) of either a Friendly Entry Edge or an existing Friendly Creep Tumor token."
+            }
+        ]
     },
     {
         "slug": "hive",
@@ -276,7 +540,23 @@
         "slots": {
             "core": 1,
             "elite": 1
-        }
+        },
+        "abilities": [
+            {
+                "phase": "Movement",
+                "name": "Brutal Instinct",
+                "type": "Reaction",
+                "cost": "1 BM",
+                "text": "Immediately after an Enemy Unit ends its Activation Within 12\" of a Friendly Ground Unit. That Friendly Unit gains or loses the BURROWED Status."
+            },
+            {
+                "phase": "Movement",
+                "name": "Creep Spread",
+                "type": "Active",
+                "cost": "1 BM",
+                "text": "Set a Creep Tumor token on the battlefield Within 6\" (Line of Sight is not required) of either a Friendly Entry Edge or an existing Friendly Creep Tumor token."
+            }
+        ]
     },
     {
         "slug": "overseer",
@@ -289,7 +569,23 @@
         "tags": ["Zerg"],
         "slots": {
             "support": 1
-        }
+        },
+        "abilities": [
+            {
+                "phase": "Assault",
+                "name": "Pneumatized Carapace",
+                "type": "Reaction",
+                "cost": "1 BM",
+                "text": "Use after a Friendly Unit rolls a D6 for Charge Distance. Roll an additional D6 and use the higher result to calculate the total Charge Distance."
+            },
+            {
+                "phase": "Movement",
+                "name": "Oversight Mode",
+                "type": "Active",
+                "cost": "1 BM",
+                "text": "Set a Faction Indicator anywhere on the battlefield. While Enemy Units are Within 6\" of this Faction Indicator, they lose HIDDEN Status."
+            }
+        ]
     },
     {
         "slug": "overlord",
@@ -304,7 +600,23 @@
             "core": 1,
             "elite": 1,
             "hero": 1
-        }
+        },
+        "abilities": [
+            {
+                "phase": "Movement",
+                "name": "Ventral Sacs",
+                "type": "Active",
+                "cost": "1 BM",
+                "text": "Set a Faction Indicator anywhere on the battlefield more than 10\" away from any Enemy model. At the End of the Round, the controlling player may Deploy one Ground Unit from Reserves in base-to-base contact with this Faction Indicator."
+            },
+            {
+                "phase": "Assault",
+                "name": "Excrete Creep",
+                "type": "Active",
+                "cost": "1 BM",
+                "text": "Set a Creep Tumor token on the battlefield Within 6\" (Line of Sight is not required) of either a Friendly Entry Edge or an existing Friendly Creep Tumor token."
+            }
+        ]
     },
     {
         "slug": "cocoon",
@@ -317,7 +629,23 @@
         "tags": ["Zerg"],
         "slots": {
             "elite": 1
-        }
+        },
+        "abilities": [
+            {
+                "phase": "Movement",
+                "name": "Spawn Larva",
+                "type": "Active",
+                "cost": null,
+                "text": "The active Friendly non-Unique Biological Unit with a Size Characteristic of 1 resolves the RESPAWN (2) effect."
+            },
+            {
+                "phase": "Movement",
+                "name": "Ravager Morph",
+                "type": "Active",
+                "cost": null,
+                "text": "Once per Game. The active Friendly Roach Unit performs MORPH (Ravager) 1."
+            }
+        ]
     },
     {
         "slug": "defiler-mound",
@@ -331,7 +659,23 @@
         "slots": {
             "elite": 1,
             "support": 1
-        }
+        },
+        "abilities": [
+            {
+                "phase": "Movement",
+                "name": "Poisonous Essence",
+                "type": "Active",
+                "cost": "1 BM",
+                "text": "Set a Faction Indicator on the active Friendly Unit. At the end of the Assault Phase, all Biological Enemy Units Engaged with the marked Unit suffer NON-LETHAL DAMAGE (2)."
+            },
+            {
+                "phase": "Movement",
+                "name": "Tunnel Network",
+                "type": "Active",
+                "cost": "1 BM",
+                "text": "The active, Unengaged Ground Unit is returned to Reserves instead of performing an action."
+            }
+        ]
     },
     {
         "slug": "inf-barracks",
@@ -344,7 +688,16 @@
         "tags": ["Zerg"],
         "slots": {
             "core": 1
-        }
+        },
+        "abilities": [
+            {
+                "phase": "Movement",
+                "name": "For the Swarm!",
+                "type": "Active",
+                "cost": "1 BM",
+                "text": "The active Biological Ground Unit performs a 2\" Move action. This does not count towards its action limit."
+            }
+        ]
     },
     {
         "slug": "inf-cc",
@@ -357,7 +710,23 @@
         "tags": ["Zerg", "Stukov's Forces"],
         "slots": {
             "elite": 1
-        }
+        },
+        "abilities": [
+            {
+                "phase": "Movement",
+                "name": "Parasitic Bio-Toxins",
+                "type": "Reaction",
+                "cost": "1 BM",
+                "text": "Immediately after a Friendly Infested Unit ends their action Within 8\" of an Enemy Unit. That Enemy Unit gains the INFESTATION Status, this effect is treated as a DEBUFF."
+            },
+            {
+                "phase": "Movement",
+                "name": "Scanner Sweep",
+                "type": "Active",
+                "cost": "1 BM",
+                "text": "Set a Faction Indicator anywhere on the battlefield. While Enemy Units are Within 6\" of this Faction Indicator, they lose the HIDDEN Status."
+            }
+        ]
     },
     {
         "slug": "accel-creep",
@@ -368,7 +737,30 @@
         "gas_cost": 0,
         "is_unique": true,
         "tags": ["Zerg"],
-        "slots": {}
+        "slots": {},
+        "abilities": [
+            {
+                "phase": "Any",
+                "name": "Speed on Creep",
+                "type": "Passive",
+                "cost": null,
+                "text": "If the active Friendly Zerg Unit is ON CREEP, increase its Speed characteristic by 1."
+            },
+            {
+                "phase": "Any",
+                "name": "Living Glob of Tissue",
+                "type": "Passive",
+                "cost": null,
+                "text": "Creep Tumor tokens have STAY IN PLAY and DISPLACEMENT."
+            },
+            {
+                "phase": "Any",
+                "name": "Creep Removal",
+                "type": "Passive",
+                "cost": null,
+                "text": "If an Enemy Unit ends a Move, Deploy, Run, Charge or Disengage action Within 1\" of a Friendly Creep Tumor token, remove that token from the battlefield."
+            }
+        ]
     },
     {
         "slug": "malig-creep",
@@ -379,7 +771,30 @@
         "gas_cost": 10,
         "is_unique": true,
         "tags": ["Zerg", "Kerrigan's Swarm"],
-        "slots": {}
+        "slots": {},
+        "abilities": [
+            {
+                "phase": "Any",
+                "name": "Creep Removal",
+                "type": "Passive",
+                "cost": null,
+                "text": "If an Enemy Unit ends a Move, Deploy, Run, Charge or Disengage action Within 1\" of a Friendly Creep Tumor token, remove that token from the battlefield."
+            },
+            {
+                "phase": "Any",
+                "name": "Living Glob of Tissue",
+                "type": "Passive",
+                "cost": null,
+                "text": "Creep Tumor tokens have STAY IN PLAY and DISPLACEMENT."
+            },
+            {
+                "phase": "Assault",
+                "name": "Malevolent Matriarch",
+                "type": "Passive",
+                "cost": null,
+                "text": "If the active Friendly Zerg Unit declares a Charge action while ON CREEP, it gains +1 Modifier to IMPACT Hit Rolls."
+            }
+        ]
     },
     {
         "slug": "react-creep",
@@ -390,7 +805,30 @@
         "gas_cost": 10,
         "is_unique": true,
         "tags": ["Zerg", "Zagara's Swarm"],
-        "slots": {}
+        "slots": {},
+        "abilities": [
+            {
+                "phase": "Any",
+                "name": "Reactive Tissue",
+                "type": "Passive",
+                "cost": null,
+                "text": "While a Friendly Zerg Unit is ON CREEP, it gains DODGE (1) against any attacks targeting it."
+            },
+            {
+                "phase": "Any",
+                "name": "Living Glob of Tissue",
+                "type": "Passive",
+                "cost": null,
+                "text": "Creep Tumor tokens have STAY IN PLAY and DISPLACEMENT."
+            },
+            {
+                "phase": "Any",
+                "name": "Creep Removal",
+                "type": "Passive",
+                "cost": null,
+                "text": "If an Enemy Unit ends a Move, Deploy, Run, Charge or Disengage action Within 1\" of a Friendly Creep Tumor token, remove that token from the battlefield."
+            }
+        ]
     },
     {
         "slug": "heal-path",
@@ -401,7 +839,23 @@
         "gas_cost": 0,
         "is_unique": true,
         "tags": ["Zerg", "Stukov's Forces"],
-        "slots": {}
+        "slots": {},
+        "abilities": [
+            {
+                "phase": "Any",
+                "name": "Universal Carrier",
+                "type": "Passive",
+                "cost": null,
+                "text": "While an Enemy Unit has the INFESTATION Status, immediately after its supply is reduced or it is destroyed, target any Friendly Biological Unit Within 12\". This Friendly Unit resolves the HEAL (2) effect."
+            },
+            {
+                "phase": "Any",
+                "name": "Stukov's Creep",
+                "type": "Passive",
+                "cost": null,
+                "text": "If an Enemy Unit ends a Move, Deploy, Run, Charge or Disengage action Within 1\" of a Friendly Creep Tumor token, remove that token from the battlefield. Creep Tumor tokens have STAY IN PLAY and DISPLACEMENT."
+            }
+        ]
     },
     {
         "slug": "weight-pust",
@@ -412,7 +866,23 @@
         "gas_cost": 5,
         "is_unique": true,
         "tags": ["Zerg", "Stukov's Forces"],
-        "slots": {}
+        "slots": {},
+        "abilities": [
+            {
+                "phase": "Any",
+                "name": "Fetid Touch",
+                "type": "Passive",
+                "cost": null,
+                "text": "While an Enemy Unit has the INFESTATION Status, it cannot resolve the PLACE and set effects and cannot be returned to Reserves."
+            },
+            {
+                "phase": "Any",
+                "name": "Stukov's Creep",
+                "type": "Passive",
+                "cost": null,
+                "text": "If an Enemy Unit ends a Move, Deploy, Run, Charge or Disengage action Within 1\" of a Friendly Creep Tumor token, remove that token from the battlefield. Creep Tumor tokens have STAY IN PLAY and DISPLACEMENT."
+            }
+        ]
     },
     {
         "slug": "hunger-inf",
@@ -423,7 +893,23 @@
         "gas_cost": 10,
         "is_unique": true,
         "tags": ["Zerg", "Stukov's Forces"],
-        "slots": {}
+        "slots": {},
+        "abilities": [
+            {
+                "phase": "Any",
+                "name": "Stukov's Creep",
+                "type": "Passive",
+                "cost": null,
+                "text": "If an Enemy Unit ends a Move, Deploy, Run, Charge or Disengage action Within 1\" of a Friendly Creep Tumor token, remove that token from the battlefield. Creep Tumor tokens have STAY IN PLAY and DISPLACEMENT."
+            },
+            {
+                "phase": "Any",
+                "name": "Growing Infestation",
+                "type": "Passive",
+                "cost": null,
+                "text": "While an Enemy Unit has the INFESTATION Status, it is not eligible to use or to be targeted by any Enemy Reaction Special Ability, except Restoration."
+            }
+        ]
     },
     {
         "slug": "gateway",
@@ -436,7 +922,16 @@
         "tags": ["Protoss"],
         "slots": {
             "core": 1
-        }
+        },
+        "abilities": [
+            {
+                "phase": "Combat",
+                "name": "Quick Strikes",
+                "type": "Active",
+                "cost": "1 PE",
+                "text": "The active Unit’s first Close Combat Weapon used gains PRECISION (2)."
+            }
+        ]
     },
     {
         "slug": "warp-gate",
@@ -449,7 +944,23 @@
         "tags": ["Protoss"],
         "slots": {
             "core": 2
-        }
+        },
+        "abilities": [
+            {
+                "phase": "Movement",
+                "name": "Warp In",
+                "type": "Active",
+                "cost": "1 PE",
+                "text": "The active GROUND Unit Deploys from any table edge that is not a player’s Entry Edge. This deployment must end more than 10\" away from any Enemy model. The controlling player cannot use this ability if another Friendly Ground Unit has already Deployed this Round."
+            },
+            {
+                "phase": "Combat",
+                "name": "Quick Strikes",
+                "type": "Active",
+                "cost": "1 PE",
+                "text": "The active Unit’s first Close Combat Weapon used gains PRECISION (2)."
+            }
+        ]
     },
     {
         "slug": "gate-chrono",
@@ -463,7 +974,23 @@
         "slots": {
             "core": 1,
             "elite": 1
-        }
+        },
+        "abilities": [
+            {
+                "phase": "Movement",
+                "name": "Zealous Charge",
+                "type": "Active",
+                "cost": "1 PE",
+                "text": "The active Unit gains BUFF Speed (2)."
+            },
+            {
+                "phase": "Combat",
+                "name": "Quick Strikes",
+                "type": "Active",
+                "cost": "1 PE",
+                "text": "The active Unit’s first Close Combat Weapon used gains PRECISION (2)."
+            }
+        ]
     },
     {
         "slug": "observer",
@@ -476,7 +1003,23 @@
         "tags": ["Protoss"],
         "slots": {
             "support": 1
-        }
+        },
+        "abilities": [
+            {
+                "phase": "Movement",
+                "name": "Surveillance",
+                "type": "Active",
+                "cost": "1 PE",
+                "text": "Set a Faction Indicator anywhere on the battlefield. While Enemy Units are Within 6\" of this Faction Indicator, they lose HIDDEN Status."
+            },
+            {
+                "phase": "Assault",
+                "name": "Gravitic Boosters",
+                "type": "Reaction",
+                "cost": "1 PE",
+                "text": "Use after a Friendly Unit rolls a D6 for Charge Distance. Add 1 to the Charge Distance for this Unit."
+            }
+        ]
     },
     {
         "slug": "nexus",
@@ -489,7 +1032,23 @@
         "tags": ["Protoss"],
         "slots": {
             "core": 2
-        }
+        },
+        "abilities": [
+            {
+                "phase": "Any",
+                "name": "Ancient Pride",
+                "type": "Active",
+                "cost": "1 PE",
+                "text": "The active Unit’s first Weapon used gains INSTANT."
+            },
+            {
+                "phase": "Movement",
+                "name": "Strategic Recall",
+                "type": "Active",
+                "cost": "1 PE",
+                "text": "The active, Unengaged Ground Unit is returned to Reserves instead of performing an action."
+            }
+        ]
     },
     {
         "slug": "nexus-oc",
@@ -503,7 +1062,23 @@
         "slots": {
             "core": 1,
             "elite": 1
-        }
+        },
+        "abilities": [
+            {
+                "phase": "Any",
+                "name": "Photon Overcharge",
+                "type": "Reaction",
+                "cost": "1 PE",
+                "text": "Use when an Enemy Unit enters the battlefield from Reserves via a location other than its own Entry Edge. That Unit immediately suffers HITS 3 (1)."
+            },
+            {
+                "phase": "Movement",
+                "name": "Strategic Recall",
+                "type": "Active",
+                "cost": "1 PE",
+                "text": "The active, Unengaged Ground Unit is returned to Reserves instead of performing an action."
+            }
+        ]
     },
     {
         "slug": "power-field",
@@ -518,7 +1093,16 @@
             "core": 1,
             "elite": 1,
             "hero": 1
-        }
+        },
+        "abilities": [
+            {
+                "phase": "Any",
+                "name": "Guardian Shell",
+                "type": "Reaction",
+                "cost": "1 PE",
+                "text": "Use before a Friendly Ground Unit makes an Armour Roll. That Unit gains DODGE (2) for this roll."
+            }
+        ]
     },
     {
         "slug": "forge",
@@ -531,7 +1115,23 @@
         "tags": ["Protoss"],
         "slots": {
             "elite": 1
-        }
+        },
+        "abilities": [
+            {
+                "phase": "Any",
+                "name": "Ground Armor",
+                "type": "Reaction",
+                "cost": "1 PE",
+                "text": "Use before a Friendly Ground Unit makes an Armour Roll. That Unit gains TOUGH (1) for this roll."
+            },
+            {
+                "phase": "Assault",
+                "name": "Ground Weapons",
+                "type": "Active",
+                "cost": "1 PE",
+                "text": "The active Ground Unit’s first Ranged Weapon used gains CRITICAL HIT (1)."
+            }
+        ]
     },
     {
         "slug": "warp-prism",
@@ -544,7 +1144,23 @@
         "tags": ["Protoss"],
         "slots": {
             "core": 2
-        }
+        },
+        "abilities": [
+            {
+                "phase": "Movement",
+                "name": "Phase",
+                "type": "Active",
+                "cost": "1 PE",
+                "text": "The active Unit resolves the PLACE (3) effect."
+            },
+            {
+                "phase": "Movement",
+                "name": "Warp Conduit",
+                "type": "Active",
+                "cost": "1 PE",
+                "text": "Set a Faction Indicator anywhere on the battlefield more than 10\" away from any Enemy model. At the End of the Round, you may Deploy one Ground unit from Reserves in base-to-base Contact with this Faction Indicator."
+            }
+        ]
     },
     {
         "slug": "twilight",
@@ -558,7 +1174,23 @@
         "slots": {
             "support": 1,
             "elite": 1
-        }
+        },
+        "abilities": [
+            {
+                "phase": "Any",
+                "name": "Veil of Shadows",
+                "type": "Reaction",
+                "cost": "1 PE",
+                "text": "Use after a Friendly Unit resolves a PLACE effect. That Unit immediately resolves the HEAL (2) effect."
+            },
+            {
+                "phase": "Assault",
+                "name": "Weapons of the Firstborn",
+                "type": "Active",
+                "cost": "1 PE",
+                "text": "The active Ground Unit’s first Ranged Weapon used gains BUFF Range (4)."
+            }
+        ]
     },
     {
         "slug": "robo",
@@ -571,7 +1203,16 @@
         "tags": ["Protoss"],
         "slots": {
             "elite": 2
-        }
+        },
+        "abilities": [
+            {
+                "phase": "Any",
+                "name": "Plasma Shields",
+                "type": "Reaction",
+                "cost": "1 PE",
+                "text": "Use before a Friendly Mechanical Ground Unit makes an Armour Roll. If this Unit has the Shielded Status, it gains TOUGH (1) and DODGE (1) for this roll."
+            }
+        ]
     },
     {
         "slug": "void-seeker",
@@ -584,7 +1225,23 @@
         "tags": ["Protoss", "Nerazim"],
         "slots": {
             "core": 1
-        }
+        },
+        "abilities": [
+            {
+                "phase": "Movement",
+                "name": "Personal Transport",
+                "type": "Active",
+                "cost": "1 PE",
+                "text": "Instead of performing an action, the active, Unengaged Ground Unit is returned to Reserves. Then, it performs a Deploy action."
+            },
+            {
+                "phase": "Movement",
+                "name": "Anakh Su'n",
+                "type": "Active",
+                "cost": "1 PE",
+                "text": "This Unit gains the HIDDEN Status until it performs another action."
+            }
+        ]
     },
     {
         "slug": "templar-arch",
@@ -597,7 +1254,16 @@
         "tags": ["Protoss"],
         "slots": {
             "support": 2
-        }
+        },
+        "abilities": [
+            {
+                "phase": "Any",
+                "name": "Ancestral Wisdom",
+                "type": "Reaction",
+                "cost": "1 PE",
+                "text": "Once per Round, when a Friendly Support Unit activates a Special Ability that costs PE, resolve that ability with its PE cost reduced by 1 (to a minimum of 0). Do not Exhaust this card."
+            }
+        ]
     },
     {
         "slug": "robo-bay",
@@ -610,6 +1276,15 @@
         "tags": ["Protoss"],
         "slots": {
             "elite": 2
-        }
+        },
+        "abilities": [
+            {
+                "phase": "Movement",
+                "name": "Master of Robotics",
+                "type": "Active",
+                "cost": "1 PE",
+                "text": "The active Mechanical Unit resolves the HEAL (2) effect."
+            }
+        ]
     }
 ]

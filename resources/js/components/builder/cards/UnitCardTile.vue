@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import GameIcon from '@/components/builder/GameIcon.vue';
+import CardArt from '@/components/builder/CardArt.vue';
 import ResourceIcon from '@/components/builder/ResourceIcon.vue';
 import { useBuilder } from '@/composables/useArmyBuilder';
+import { unitPortrait } from '@/lib/cardArt';
 import type { DraftUnit } from '@/types/army';
 
 const props = defineProps<{
@@ -24,8 +25,12 @@ const upgrades = computed(() =>
     <div class="card ucard" :class="{ sel: selected, bad: withoutSlot }">
         <div class="top">
             <div class="art">
-                <GameIcon :name="unit.army_slot" />
-                <b>{{ unit.abbreviation }}</b>
+                <CardArt
+                    :src="unitPortrait(unit.slug)"
+                    :icon="unit.army_slot"
+                    :abbreviation="unit.abbreviation"
+                    portrait
+                />
             </div>
             <div>
                 <div class="ttl" style="font-size: 15px">{{ unit.name }}</div>

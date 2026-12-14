@@ -82,6 +82,13 @@ const cm = (inches: number): number => Math.round(inches * 2.54);
                     @click="builder.setFaction(faction.slug)"
                 />
             </div>
+            <button
+                type="button"
+                class="card-link"
+                @click="builder.viewCards()"
+            >
+                View the printed faction card<span class="k">I</span>
+            </button>
         </div>
 
         <div class="sec">

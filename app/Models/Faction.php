@@ -17,6 +17,7 @@ use Illuminate\Support\Carbon;
  * @property string $abbreviation
  * @property list<string> $tags
  * @property list<array<string, mixed>>|null $tokens Stat cards of the tokens this card can put on the battlefield.
+ * @property list<array{phase: string, name: string, type: string, cost: string|null, text: string}>|null $abilities Special abilities on the card's rules side.
  * @property array<string, int> $slots
  * @property CardCategory|null $required_card_category
  * @property int|null $required_card_count
@@ -24,7 +25,7 @@ use Illuminate\Support\Carbon;
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  */
-#[Fillable(['slug', 'name', 'race', 'abbreviation', 'tags', 'slots', 'required_card_category', 'required_card_count', 'tokens', 'allied_units'])]
+#[Fillable(['slug', 'name', 'race', 'abbreviation', 'tags', 'slots', 'required_card_category', 'required_card_count', 'tokens', 'allied_units', 'abilities'])]
 class Faction extends Model
 {
     /**
@@ -38,6 +39,7 @@ class Faction extends Model
             'race' => Race::class,
             'tags' => 'array',
             'tokens' => 'array',
+            'abilities' => 'array',
             'slots' => 'array',
             'allied_units' => 'array',
             'required_card_category' => CardCategory::class,

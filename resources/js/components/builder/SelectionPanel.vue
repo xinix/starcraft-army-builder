@@ -1,9 +1,13 @@
 <script setup lang="ts">
 import { computed } from 'vue';
+import AbilityList from '@/components/builder/AbilityList.vue';
+import CardArt from '@/components/builder/CardArt.vue';
 import GameIcon from '@/components/builder/GameIcon.vue';
 import { useBuilder } from '@/composables/useArmyBuilder';
 import { useKeyboardLayout } from '@/composables/useKeyboardLayout';
+import { cardThumb, unitPortrait } from '@/lib/cardArt';
 import { ARMY_SLOTS } from '@/types/army';
+import type { CardAbility } from '@/types/army';
 
 const builder = useBuilder();
 const { draft, state, rules, catalog, limits, errors } = builder;
@@ -24,6 +28,32 @@ const position = computed(() =>
           )
         : 0,
 );
+
+/** The unit's own abilities, then those its chosen upgrades add. */
+const unitAbilities = computed(() =>
+    unit.value && selectedUnit.value
+        ? [
+              ...unit.value.abilities,
+              ...unit.value.upgrades
+                  .filter((upgrade) =>
+                      selectedUnit.value!.upgrades.includes(upgrade.id),
+                  )
+                  .flatMap((upgrade) =>
+                      upgrade.abilities.map((ability) => ({
+                          ...ability,
+                          source: upgrade.name,
+                      })),
+                  ),
+          ]
+        : [],
+);
+
+const upgradeTitle = (abilities: CardAbility[]): string | undefined =>
+    abilities.length
+        ? abilities
+              .map((ability) => `${ability.name}: ${ability.text}`)
+              .join('\n\n')
+        : undefined;
 
 const selectedCard = computed(() => {
     if (state.selection?.kind !== 'card') {
@@ -80,13 +110,36 @@ const problems = computed(() =>
 </script>
 
 <template>
-    <div v-if="selectedUnit && unit" class="selp">
-        <div class="art">
-            <GameIcon :name="unit.army_slot" />
-            <b>{{ unit.abbreviation }}</b>
-        </div>
-        <div style="min-width: 0">
-            <h3>{{ unit.name }}</h3>
+    <div
+        v-if="selectedUnit && unit"
+        class="selp"
+        :class="{ 'with-abil': unitAbilities.length }"
+    >
+        <button
+            type="button"
+            class="art art-btn"
+            :aria-label="`View the ${unit.name} card`"
+            @click="builder.viewCards()"
+        >
+            <CardArt
+                :src="unitPortrait(unit.slug)"
+                :icon="unit.army_slot"
+                :abbreviation="unit.abbreviation"
+                portrait
+            />
+            <span class="art-cta">Card<span class="k">I</span></span>
+        </button>
+        <div class="selp-info">
+            <div class="selp-title">
+                <h3>{{ unit.name }}</h3>
+                <button
+                    type="button"
+                    class="card-link"
+                    @click="builder.viewCards()"
+                >
+                    View card<span class="k">I</span>
+                </button>
+            </div>
             <div class="line">
                 <span
                     class="slotbadge"
@@ -117,13 +170,21 @@ const problems = computed(() =>
                 </button>
             </div>
             <div class="upgl">
-                <label v-for="upgrade in unit.upgrades" :key="upgrade.id">
+                <label
+                    v-for="upgrade in unit.upgrades"
+                    :key="upgrade.id"
+                    :title="upgradeTitle(upgrade.abilities)"
+                >
                     <input
                         type="checkbox"
                         :checked="selectedUnit.upgrades.includes(upgrade.id)"
                         @change="builder.toggleUpgrade(upgrade.id)"
                     />
-                    {{ upgrade.name }}
+                    <span
+                        class="upg-name"
+                        :class="{ 'has-abil': upgrade.abilities.length }"
+                        >{{ upgrade.name }}</span
+                    >
                     <span v-if="upgrade.is_specialist" class="sp">SPEC</span>
                     <span class="c">{{
                         upgrade.costs[position] ?? upgrade.costs[0]
@@ -137,15 +198,48 @@ const problems = computed(() =>
                 </span>
             </div>
         </div>
+        <div v-if="unitAbilities.length" class="selp-abil">
+            <div class="sec-h">Special abilities</div>
+            <AbilityList :abilities="unitAbilities" />
+        </div>
     </div>
 
-    <div v-else-if="selectedCard" class="selp">
-        <div class="art">
-            <GameIcon name="building" />
-            <b>{{ selectedCard.card.abbreviation }}</b>
-        </div>
-        <div>
-            <h3>{{ selectedCard.card.name }}</h3>
+    <div
+        v-else-if="selectedCard"
+        class="selp"
+        :class="{ 'with-abil': selectedCard.card.abilities.length }"
+    >
+        <button
+            type="button"
+            class="art art-btn"
+            :aria-label="`View the ${selectedCard.card.name} card`"
+            @click="builder.viewCards()"
+        >
+            <CardArt
+                :src="cardThumb(selectedCard.card.slug)"
+                icon="building"
+                :abbreviation="selectedCard.card.abbreviation"
+            />
+            <span class="art-cta">Card<span class="k">I</span></span>
+        </button>
+        <div class="selp-info">
+            <div class="selp-title">
+                <h3>{{ selectedCard.card.name }}</h3>
+                <button
+                    type="button"
+                    class="card-link"
+                    @click="builder.viewCards()"
+                >
+                    View card<span class="k">I</span>
+                </button>
+                <button
+                    type="button"
+                    class="sel-remove"
+                    @click="builder.removeSelected()"
+                >
+                    Remove<span class="k">Del</span>
+                </button>
+            </div>
             <div class="line">
                 <span style="text-transform: capitalize"
                     >{{ selectedCard.card.category }} card</span
@@ -184,13 +278,10 @@ const problems = computed(() =>
                     >
                 </template>
             </p>
-            <button
-                type="button"
-                class="sel-remove"
-                @click="builder.removeSelected()"
-            >
-                Remove<span class="k">Del</span>
-            </button>
+        </div>
+        <div v-if="selectedCard.card.abilities.length" class="selp-abil">
+            <div class="sec-h">Special abilities</div>
+            <AbilityList :abilities="selectedCard.card.abilities" />
         </div>
     </div>
 
@@ -285,6 +376,8 @@ const problems = computed(() =>
             ><span>Cycle selected card</span>
             <span><span class="k">Del</span></span
             ><span>Remove selected card</span>
+            <span><span class="k">I</span></span
+            ><span>View printed card</span>
             <span><span class="k">Esc</span></span
             ><span>Deselect / back</span>
         </div>
