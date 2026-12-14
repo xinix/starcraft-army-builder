@@ -1716,13 +1716,6 @@
 .sc .welcome-support p {
     max-width: 820px;
 }
-.sc .welcome-kofi {
-    border-color: var(--warn);
-    background: linear-gradient(
-        color-mix(in srgb, var(--warn) 28%, #0d1722),
-        #0d1722
-    );
-}
 
 /* Tailwind's preflight makes svg block-level; keep inline icons on their line */
 .sc .price svg,

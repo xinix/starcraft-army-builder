@@ -33,8 +33,6 @@ const props = defineProps<{ stats: SiteStats }>();
 /** The first command card keys, as printed on the visitor's keyboard. */
 const { label } = useKeyboardLayout();
 
-const KO_FI = 'https://ko-fi.com/naicko';
-
 const STEPS = [
     {
         key: 'F1',
@@ -292,17 +290,8 @@ useEventListener('keydown', (event: KeyboardEvent) => {
                 <p>
                     This army builder is a fan project, built in my spare time.
                     Using it is free and always will be: I will never charge for
-                    it, and there are no ads or paid features. Hosting and the
-                    domain name do cost money, so if the builder is useful to
-                    you, a voluntary contribution helps keep it online.
+                    it, and there are no ads or paid features.
                 </p>
-                <a
-                    :href="KO_FI"
-                    class="welcome-cta welcome-kofi"
-                    target="_blank"
-                    rel="noopener"
-                    >Support me on Ko-fi</a
-                >
             </section>
         </main>
 
