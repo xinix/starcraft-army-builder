@@ -21,6 +21,8 @@ const KIND_LABELS = {
     token: 'Token card',
     tactical: 'Tactical card',
     faction: 'Faction card',
+    mission: 'Mission card',
+    deployment: 'Deployment card',
 } as const;
 
 /** Load the other sides in the background so flipping is instant. */

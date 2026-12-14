@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cut the unit, token, tactical and faction cards out of the Archon card sheet PDFs as web images.
+"""Cut the unit, token, tactical, faction, mission and deployment cards out of the Archon card sheet PDFs as web images.
 
 Archon gave permission to show their cards in the army builder. Run from the
 army-builder folder with the PDFs in ../archon (needs pdftoppm, Pillow and numpy):
@@ -13,7 +13,10 @@ Writes public/cards/units/<slug>-front.webp, <slug>-back.webp,
 public/cards/portraits/<slug>.webp and public/cards/tactical/<slug>-front.webp
 (art side), <slug>-back.webp (rules side) and public/cards/thumbs/<slug>.webp
 (the illustration on a transparent background, without the card's labels) for
-tactical and faction cards. Each unit sheet page holds one fold-over
+tactical and faction cards, public/cards/scenario/<slug>.webp for each
+deployment layout (plus <slug>-map.webp, the battlefield alone) and
+<slug>-standard.webp, <slug>-skirmish.webp for each
+mission card. Each unit sheet page holds one fold-over
 card: the stat side and the upgrade side, one of them printed upside down.
 """
 
@@ -109,6 +112,36 @@ TACTICAL_PAGES = {
     'templar-arch': ('P3', 4, 1), 'taldarim': ('P4', 12, 0),
     'robo-bay': ('P4', 12, 1),
 }
+# Deployment cards: (sheet, page, slot) -> (slug of the upside-down top face,
+# slug of the bottom face). Same 2 x 2 grid as the tactical cards, but each
+# fold-over card is landscape: one layout above the fold, one below.
+DEPLOYMENT_PAGES = {
+    ('T1', 13, 2): ('abandoned-camp', 'gauntlet'),
+    ('T1', 13, 3): ('agria-valley', 'typhoon'),
+    ('T1', 14, 0): ('dirt-side', 'acropolis'),
+    ('T1', 14, 1): ('frontier', 'proving-grounds'),
+    ('T1', 14, 2): ('char-plains', 'breach'),
+    ('P2', 4, 2): ('green-valleys', 'meeting-engagement'),
+    ('T3', 8, 2): ('power-lines', 'one-bridge'),
+    ('P4', 12, 2): ('long-march', 'blood-bath'),
+}
+DEPLOYMENT_WIDTH = 960
+# Map only: the battlefield below the name banner, with the scale label in the
+# bottom right corner and the copyright line left out. Fractions of the face.
+MAP_X = (0.03, 0.97)
+MAP_BOTTOM = 0.925
+MAP_WIDTH = 720
+# Mission cards: slug -> (sheet, page, top edge in points). Standard side on
+# the left of the fold, Skirmish side on the right, both upright.
+MISSION_PAGES = {
+    'supply-drop': ('T1', 11, 98.0), 'hold-position': ('T1', 11, 439.0),
+    'frontlines': ('T1', 12, 98.0), 'gather': ('T1', 12, 439.0),
+    'divide': ('T1', 13, 75.0), 'artefact': ('P2', 5, 98.0),
+    'fire-sky': ('T3', 9, 98.0), 'media-blitz': ('P4', 13, 98.0),
+}
+MISSION_X = (98.3, 297.4, 496.5)
+MISSION_HEIGHT = 340.5
+MISSION_WIDTH = 600
 # Grid geometry in PDF points: first card's top-left, card step, face size.
 GRID_ORIGIN = (47.4, 80.6)
 GRID_STEP = (250.0, 357.0)
@@ -192,6 +225,75 @@ def tactical_faces(im: Image.Image, slot: int | str) -> tuple[Image.Image, Image
     return faces[0], faces[1]
 
 
+def deployment_map(face: Image.Image) -> Image.Image:
+    """The battlefield of a deployment face, without the banner, scale label and copyright."""
+    w, h = face.size
+    grey = np.asarray(face.convert('L')).astype(np.int16)
+    # The banner's lower edge: the last dark row in the top third, measured on the left.
+    banner = [y for y in range(int(0.35 * h))
+              if (grey[y, int(0.02 * w):int(0.2 * w)] < 120).mean() > 0.5]
+    top = banner[-1] + 3
+    # STANDARD ENGAGEMENT / SKIRMISH LEVEL: a dark box in the bottom right corner.
+    label = [y for y in range(int(0.75 * h), h)
+             if (grey[y, int(0.75 * w):int(0.97 * w)] < 150).mean() > 0.5]
+    rgb = np.asarray(face)
+    background = tuple(int(v) for v in np.median(
+        rgb[int(0.5 * h):int(0.6 * h), int(0.01 * w):int(0.03 * w)].reshape(-1, 3), axis=0))
+    face = face.copy()
+    draw = ImageDraw.Draw(face)
+    if label:
+        draw.rectangle((int(0.6 * w), label[0] - 2, w, h), fill=background)
+    out = face.crop((int(MAP_X[0] * w), top, int(MAP_X[1] * w), int(MAP_BOTTOM * h)))
+    # The tip of the banner's chevron reaches below its edge on the left: remove
+    # the dark shape that touches the top edge there, and nothing else.
+    dark = Image.fromarray(np.where(np.asarray(out.convert('L')) < 200, 255, 0).astype(np.uint8)).copy()
+    for x in range(int(0.12 * out.width)):
+        for y in range(3):
+            if dark.getpixel((x, y)) == 255:
+                ImageDraw.floodfill(dark, (x, y), 128)
+    chevron = Image.fromarray(np.where(np.asarray(dark) == 128, 255, 0).astype(np.uint8))
+    out.paste(background, mask=chevron.filter(ImageFilter.MaxFilter(5)))
+    return out.resize((MAP_WIDTH, round(out.height * MAP_WIDTH / out.width)), Image.LANCZOS)
+
+
+def scenario_cards(tmp: Path) -> None:
+    """Deployment and mission cards: one image per side, upright."""
+    out = OUT / 'scenario'
+    for (sheet, page, slot), slugs in DEPLOYMENT_PAGES.items():
+        if ONLY and not set(slugs) & set(ONLY):
+            continue
+        if all((out / f'{s}.webp').exists() for s in slugs) and not ONLY:
+            continue
+        im = render(ARCHON / SHEETS[sheet], page, tmp)
+        col, row = slot % 2, slot // 2
+        x0 = GRID_ORIGIN[0] + col * GRID_STEP[0]
+        y0 = GRID_ORIGIN[1] + row * GRID_STEP[1]
+        w, h = GRID_STEP[0], GRID_STEP[1] / 2
+        for index, slug in enumerate(slugs):
+            top = y0 + index * h
+            face = im.crop((round(x0 * SCALE), round(top * SCALE),
+                            round((x0 + w) * SCALE), round((top + h) * SCALE)))
+            if index == 0:
+                face = face.rotate(180)
+            height = round(face.height * DEPLOYMENT_WIDTH / face.width)
+            save(face.resize((DEPLOYMENT_WIDTH, height), Image.LANCZOS), out / f'{slug}.webp')
+            save(deployment_map(face), out / f'{slug}-map.webp')
+            print(slug)
+    for slug, (sheet, page, top) in MISSION_PAGES.items():
+        if ONLY and slug not in ONLY:
+            continue
+        if (out / f'{slug}-standard.webp').exists() and not ONLY:
+            continue
+        im = render(ARCHON / SHEETS[sheet], page, tmp)
+        left, fold, right = MISSION_X
+        for scale, (a, b) in (('standard', (left, fold)), ('skirmish', (fold, right))):
+            face = im.crop((round(a * SCALE), round(top * SCALE),
+                            round(b * SCALE), round((top + MISSION_HEIGHT) * SCALE)))
+            height = round(face.height * MISSION_WIDTH / face.width)
+            save(face.resize((MISSION_WIDTH, height), Image.LANCZOS), out / f'{slug}-{scale}.webp')
+        print(slug)
+
+
 def thumbnail(art: Image.Image) -> Image.Image:
     """The illustration of an art side, cut free from the light card background."""
     w, h = art.size
@@ -238,6 +340,8 @@ def thumbnail(art: Image.Image) -> Image.Image:
 def main() -> None:
     with tempfile.TemporaryDirectory() as tmp_dir:
         tmp = Path(tmp_dir)
+        if not THUMBS_ONLY:
+            scenario_cards(tmp)
         for slug, (sheet, page, slot) in TACTICAL_PAGES.items():
             if ONLY and slug not in ONLY:
                 continue

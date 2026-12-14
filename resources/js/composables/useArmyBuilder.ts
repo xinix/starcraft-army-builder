@@ -24,7 +24,12 @@ import {
 } from '@/actions/App/Http/Controllers/ArmyListController';
 import { GRID_CODES } from '@/composables/useKeyboardLayout';
 import { createArmyRules, isAllowed } from '@/lib/armyRules';
-import { tacticalCards, unitCards } from '@/lib/cardArt';
+import {
+    deploymentCards,
+    missionCards,
+    tacticalCards,
+    unitCards,
+} from '@/lib/cardArt';
 import type { CardView } from '@/lib/cardArt';
 import { encodeDraft } from '@/lib/draftLink';
 import { presetDraft } from '@/lib/presets';
@@ -380,6 +385,47 @@ export function useArmyBuilder(catalog: Catalog, saved: SavedArmyList | null) {
         }
     }
 
+    /** Add a copy of the selected unit, same composition and upgrades, right after it, and select the copy. */
+    function duplicateSelected(): void {
+        const selection = state.selection;
+        const entry = selectedUnit.value;
+
+        if (selection?.kind !== 'unit' || !entry) {
+            return;
+        }
+
+        const unit = rules.unit(entry.unit);
+
+        if (unit.is_unique) {
+            return toast('Unique: already in the army.');
+        }
+
+        const at = selection.index + 1;
+        draft.value.units.splice(at, 0, {
+            unit: entry.unit,
+            composition: entry.composition,
+            upgrades: [...entry.upgrades],
+        });
+        const slot = slots.value[unit.army_slot];
+
+        if (slot.used > slot.total) {
+            draft.value.units.splice(at, 1);
+
+            return toast(`Not enough ${unit.army_slot} slots.`);
+        }
+
+        if (mineralsUsed.value > limits.value.minerals) {
+            draft.value.units.splice(at, 1);
+
+            return toast(
+                `Not enough minerals (copy costs ${rules.unitCost(entry)}).`,
+            );
+        }
+
+        state.selection = { kind: 'unit', index: at };
+        state.unitMode = true;
+    }
+
     function toggleScenarioCard(
         kind: 'mission' | 'deployment',
         slug: string,
@@ -528,6 +574,17 @@ export function useArmyBuilder(catalog: Catalog, saved: SavedArmyList | null) {
         }
     }
 
+    /** Deployment names by slug, to name the layout on the other side of a card. */
+    const deploymentNames = Object.fromEntries(
+        catalog.deployments.map((d) => [d.slug, d.name]),
+    );
+
+    /** Scenario step: show Archon's printed mission and deployment cards instead of the summaries. */
+    const scenarioCardArt = useStorage<boolean>(
+        'army-builder:scenario-cards',
+        false,
+    );
+
     /** Archon's printed cards for the selection, or for the faction card when nothing is selected. */
     const selectionCards = computed((): CardView[] => {
         const selection = state.selection;
@@ -536,6 +593,20 @@ export function useArmyBuilder(catalog: Catalog, saved: SavedArmyList | null) {
             const entry = draft.value.units[selection.index];
 
             return entry ? unitCards(rules.unit(entry.unit)) : [];
+        }
+
+        if (selection?.kind === 'mission') {
+            const mission = rules.missions.get(selection.slug);
+
+            return mission ? missionCards(mission, draft.value.scale) : [];
+        }
+
+        if (selection?.kind === 'deployment') {
+            const deployment = rules.deployments.get(selection.slug);
+
+            return deployment
+                ? deploymentCards(deployment, deploymentNames)
+                : [];
         }
 
         if (selection?.kind === 'card') {
@@ -560,6 +631,10 @@ export function useArmyBuilder(catalog: Catalog, saved: SavedArmyList | null) {
                 return tacticalCards(detail.card);
             case 'faction':
                 return tacticalCards(detail.faction, 'faction');
+            case 'mission':
+                return missionCards(detail.mission, draft.value.scale);
+            case 'deployment':
+                return deploymentCards(detail.deployment, deploymentNames);
             default:
                 return [];
         }
@@ -874,7 +949,8 @@ export function useArmyBuilder(catalog: Catalog, saved: SavedArmyList | null) {
             };
         });
 
-        unit.upgrades.slice(0, 8).forEach((u, i) => {
+        // Cells 5-11 hold upgrades (no unit has more than 6); 12 duplicates the unit.
+        unit.upgrades.slice(0, 7).forEach((u, i) => {
             const words = u.name.split(/[\s–]+/);
             cells[5 + i] = {
                 label: (words.length > 1
@@ -895,6 +971,28 @@ export function useArmyBuilder(catalog: Catalog, saved: SavedArmyList | null) {
             };
         });
 
+        const slot = slots.value[unit.army_slot];
+        const supply = unit.compositions[position]?.supply ?? 0;
+        const copyCost = rules.unitCost(entry);
+        const duplicateBlock = unit.is_unique
+            ? 'Unique: already in the army.'
+            : slot.used + supply > slot.total
+              ? `Not enough ${unit.army_slot} slots.`
+              : mineralsUsed.value + copyCost > limits.value.minerals
+                ? 'Not enough minerals.'
+                : null;
+        cells[12] = {
+            label: 'DUP',
+            title: 'Duplicate unit',
+            icon: unit.army_slot,
+            description: entry.upgrades.length
+                ? `Adds a copy with the same models and ${entry.upgrades.length} upgrade(s).`
+                : 'Adds a copy with the same models.',
+            cost: { minerals: copyCost },
+            blocked: duplicateBlock !== null,
+            error: duplicateBlock,
+            run: duplicateSelected,
+        };
         cells[13] = {
             label: 'DEL',
             title: 'Dismiss unit',
@@ -1006,6 +1104,18 @@ export function useArmyBuilder(catalog: Catalog, saved: SavedArmyList | null) {
                 });
         }
 
+        cells[12] = {
+            label: 'CARDS',
+            title: scenarioCardArt.value
+                ? 'Show card summaries'
+                : 'Show the printed cards',
+            variant: 'nav',
+            active: scenarioCardArt.value,
+            description:
+                'Switch the board between summaries and the printed mission and deployment cards.',
+            run: () => (scenarioCardArt.value = !scenarioCardArt.value),
+        };
+
         const toDeployments = state.scenarioTab === 'mission';
         cells[13] = {
             label: toDeployments ? 'DEPLY' : 'MISSN',
@@ -1078,6 +1188,7 @@ export function useArmyBuilder(catalog: Catalog, saved: SavedArmyList | null) {
     return {
         catalog,
         rules,
+        scenarioCardArt,
         draft,
         state,
         toastMessage,
@@ -1101,6 +1212,7 @@ export function useArmyBuilder(catalog: Catalog, saved: SavedArmyList | null) {
         setComposition,
         toggleUpgrade,
         toggleScenarioCard,
+        duplicateSelected,
         removeSelected,
         select,
         cycleSelection,

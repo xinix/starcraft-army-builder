@@ -2,10 +2,37 @@
 import { computed } from 'vue';
 import DeploymentCardTile from '@/components/builder/cards/DeploymentCardTile.vue';
 import MissionCardTile from '@/components/builder/cards/MissionCardTile.vue';
+import PrintedCard from '@/components/builder/cards/PrintedCard.vue';
 import { useBuilder } from '@/composables/useArmyBuilder';
+import { useKeyboardLayout } from '@/composables/useKeyboardLayout';
+import { DEPLOYMENT_PAIRS, deploymentFace, missionFace } from '@/lib/cardArt';
 
 const builder = useBuilder();
-const { catalog, draft, state, rules } = builder;
+const { catalog, draft, state, rules, scenarioCardArt } = builder;
+const { label } = useKeyboardLayout();
+
+/** Command card cell of the CARDS toggle. */
+const CARDS_CELL = 12;
+
+/** Name of the layout on the other side of a deployment card. */
+function otherSide(slug: string): string | undefined {
+    const other = DEPLOYMENT_PAIRS.find((pair) => pair.includes(slug))?.find(
+        (s) => s !== slug,
+    );
+
+    return other ? rules.deployments.get(other)?.name : undefined;
+}
+
+/** Select the card, or open it in the card viewer when it is already selected. */
+function pick(kind: 'mission' | 'deployment', slug: string): void {
+    if (isSelected(kind, slug)) {
+        builder.viewCards();
+
+        return;
+    }
+
+    builder.select({ kind, slug });
+}
 
 const scale = computed(() => catalog.scales[draft.value.scale]);
 const otherScale = computed(() =>
@@ -22,6 +49,31 @@ const isSelected = (kind: 'mission' | 'deployment', slug: string): boolean =>
 <template>
     <div class="board scenario-board">
         <div>
+            <div class="view-toggle" role="group" aria-label="Card display">
+                <button
+                    type="button"
+                    class="chip"
+                    :class="{ on: !scenarioCardArt }"
+                    :aria-pressed="!scenarioCardArt"
+                    @click="scenarioCardArt = false"
+                >
+                    Summary
+                </button>
+                <button
+                    type="button"
+                    class="chip"
+                    :class="{ on: scenarioCardArt }"
+                    :aria-pressed="scenarioCardArt"
+                    @click="scenarioCardArt = true"
+                >
+                    Printed cards
+                </button>
+                <span class="kb-only meta">
+                    <span class="k">{{ label(CARDS_CELL) }}</span> Switch
+                    <span class="k">I</span> Open selected card
+                </span>
+            </div>
+
             <div class="sec">
                 <h2 class="sec-h">
                     Mission cards
@@ -43,8 +95,15 @@ const isSelected = (kind: 'mission' | 'deployment', slug: string): boolean =>
                 </h2>
                 <div class="row">
                     <template v-for="i in [0, 1]" :key="i">
+                        <PrintedCard
+                            v-if="draft.missions[i] && scenarioCardArt"
+                            :face="missionFace(draft.missions[i], draft.scale)"
+                            :alt="`${rules.missions.get(draft.missions[i])?.name} mission card, ${draft.scale} side`"
+                            :selected="isSelected('mission', draft.missions[i])"
+                            @click="pick('mission', draft.missions[i])"
+                        />
                         <MissionCardTile
-                            v-if="draft.missions[i]"
+                            v-else-if="draft.missions[i]"
                             :mission="rules.missions.get(draft.missions[i])!"
                             :scale="draft.scale"
                             :selected="isSelected('mission', draft.missions[i])"
@@ -86,12 +145,22 @@ const isSelected = (kind: 'mission' | 'deployment', slug: string): boolean =>
                 </h2>
                 <div class="row">
                     <template v-for="i in [0, 1]" :key="i">
+                        <PrintedCard
+                            v-if="draft.deployments[i] && scenarioCardArt"
+                            :face="deploymentFace(draft.deployments[i])"
+                            :alt="`${rules.deployments.get(draft.deployments[i])?.name} deployment card: map layout`"
+                            :selected="
+                                isSelected('deployment', draft.deployments[i])
+                            "
+                            @click="pick('deployment', draft.deployments[i])"
+                        />
                         <DeploymentCardTile
-                            v-if="draft.deployments[i]"
+                            v-else-if="draft.deployments[i]"
                             :deployment="
                                 rules.deployments.get(draft.deployments[i])!
                             "
                             :scale="scale"
+                            :other-side="otherSide(draft.deployments[i])"
                             :selected="
                                 isSelected('deployment', draft.deployments[i])
                             "
@@ -114,6 +183,11 @@ const isSelected = (kind: 'mission' | 'deployment', slug: string): boolean =>
                     </template>
                 </div>
             </div>
+
+            <p v-if="scenarioCardArt" class="cv-credit pc-credit">
+                Cards © Archon and Blizzard Entertainment, shown with Archon's
+                permission. Click a selected card to enlarge it.
+            </p>
         </div>
 
         <div class="sec">

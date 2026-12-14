@@ -139,6 +139,14 @@ const problems = computed(() =>
                 >
                     View card<span class="k">I</span>
                 </button>
+                <button
+                    v-if="!unit.is_unique"
+                    type="button"
+                    class="card-link"
+                    @click="builder.duplicateSelected()"
+                >
+                    Duplicate<span class="k">{{ label(12) }}</span>
+                </button>
             </div>
             <div class="line">
                 <span

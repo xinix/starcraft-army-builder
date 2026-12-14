@@ -2,6 +2,17 @@
 
 What's new in the StarCraft TMG Army Builder. Versions follow `package.json`; dates are DD/MM/YYYY.
 
+## v0.6.0 - 14/12/2026
+
+### ✨ New
+
+- **Printed scenario cards**: on step 4, switch between Summary and Printed cards (or press the CARDS command). Your missions show the printed card for the chosen engagement scale, your deployments the full printed card. Click a selected card again, or press I, to open it in the card viewer; a deployment card also shows the layout on its other side.
+- **Duplicate a unit**: select a unit and press Duplicate (in the command card or the selection panel) to add a copy with the same composition and upgrades. Unique units can't be copied, and the copy is refused when slots or minerals run out.
+
+### 🎨 Changes
+
+- **Deployment maps**: deployment cards now show the battlefield from the printed card as a dark tactical map, with deployment zones, numbered mission markers and every distance. Below it: table size in inches and centimetres, and the layout on the other side of the card.
+
 ## v0.5.0 - 14/12/2026
 
 ### ✨ New

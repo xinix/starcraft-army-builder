@@ -1,16 +1,20 @@
 <script setup lang="ts">
 import { computed } from 'vue';
+import { DEPLOYMENT_PAIRS, deploymentMap } from '@/lib/cardArt';
 import type { Deployment, ScaleInfo } from '@/types/army';
 
 const props = defineProps<{
     deployment: Deployment;
     scale: ScaleInfo;
     selected?: boolean;
+    /** Name of the layout printed on the other side of the same card. */
+    otherSide?: string;
 }>();
 
-/** Outline at the battlefield's proportions; the layout itself is printed on the card. */
-const width = computed(
-    () => (100 * props.scale.battlefield[0]) / props.scale.battlefield[1],
+/** The map layout printed on Archon's card: the battlefield without banner and labels. */
+const map = computed(() => deploymentMap(props.deployment.slug));
+const hasOtherSide = computed(() =>
+    DEPLOYMENT_PAIRS.some((pair) => pair.includes(props.deployment.slug)),
 );
 /** The rulebook writes table sizes short side first: 36″ × 54″. */
 const centimetres = computed(() =>
@@ -22,40 +26,31 @@ const centimetres = computed(() =>
 </script>
 
 <template>
-    <div class="card scard" :class="{ sel: selected }">
+    <div class="card scard dcard" :class="{ sel: selected }">
         <div class="cat">Deployment card · {{ scale.name }}</div>
         <div class="ttl">{{ deployment.name }}</div>
-        <div class="map">
-            <svg
-                :viewBox="`0 0 ${width + 20} 120`"
-                :width="width + 20"
-                height="120"
-            >
-                <rect
-                    x="10"
-                    y="10"
-                    :width="width"
-                    height="100"
-                    fill="rgba(0,0,0,.35)"
-                    stroke="var(--edge-hi)"
-                    stroke-dasharray="4 3"
-                />
-                <text
-                    :x="10 + width / 2"
-                    y="64"
-                    text-anchor="middle"
-                    fill="var(--sc-muted)"
-                    font-size="11"
-                >
-                    {{ scale.battlefield[1] }}″ × {{ scale.battlefield[0] }}″
-                </text>
-            </svg>
-        </div>
+        <figure class="dmap">
+            <img
+                :src="map"
+                width="720"
+                height="400"
+                :alt="`${deployment.name} map layout: deployment zones and mission markers`"
+                loading="lazy"
+                decoding="async"
+            />
+        </figure>
         <dl class="stats">
             <dt>MISSION MARKERS</dt>
             <dd>{{ deployment.markers }}</dd>
             <dt>BATTLEFIELD</dt>
-            <dd>{{ centimetres }} cm</dd>
+            <dd>
+                {{ scale.battlefield[1] }}″ × {{ scale.battlefield[0] }}″ ·
+                {{ centimetres }} cm
+            </dd>
+            <template v-if="hasOtherSide && otherSide">
+                <dt>OTHER SIDE</dt>
+                <dd>{{ otherSide }}</dd>
+            </template>
         </dl>
     </div>
 </template>
