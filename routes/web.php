@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ArmyListController;
+use App\Http\Controllers\ArmyListDuplicateController;
 use App\Http\Controllers\ArmyListPrintController;
 use App\Http\Controllers\ArmyListShareController;
 use App\Http\Controllers\HomeController;
@@ -28,6 +29,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::get('armies/{armyList}/print', [ArmyListPrintController::class, 'show'])->name('armies.print');
 
+    Route::post('armies/{armyList}/duplicate', [ArmyListDuplicateController::class, 'store'])->name('armies.duplicate');
     Route::post('armies/{armyList}/share', [ArmyListShareController::class, 'store'])->name('armies.share.store');
     Route::delete('armies/{armyList}/share', [ArmyListShareController::class, 'destroy'])->name('armies.share.destroy');
 });

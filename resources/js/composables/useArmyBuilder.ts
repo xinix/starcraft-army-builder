@@ -15,6 +15,7 @@ import {
     destroy as stopSharingRoute,
     store as shareRoute,
 } from '@/actions/App/Http/Controllers/ArmyListShareController';
+import { store as duplicateRoute } from '@/actions/App/Http/Controllers/ArmyListDuplicateController';
 import { draft as draftPrintRoute } from '@/actions/App/Http/Controllers/ArmyListPrintController';
 import {
     destroy as destroyArmyList,
@@ -113,6 +114,9 @@ export type Selection =
 
 const DRAFT_KEY = 'army-builder:draft';
 
+/** The step to reopen on after the first save of a new army remounts the builder as the saved list. */
+let stepAfterCreate: BuilderStep | null = null;
+
 export function useArmyBuilder(catalog: Catalog, saved: SavedArmyList | null) {
     const rules = createArmyRules(catalog);
     const page = usePage();
@@ -136,9 +140,12 @@ export function useArmyBuilder(catalog: Catalog, saved: SavedArmyList | null) {
           });
 
     sanitise(draft.value);
+    stepAfterCreate = null;
 
     const state = reactive({
-        step: (saved ? 'recruit' : 'faction') as BuilderStep,
+        step: (saved
+            ? (stepAfterCreate ?? 'recruit')
+            : 'faction') as BuilderStep,
         selection: null as Selection | null,
         page: 0,
         unitMode: false,
@@ -711,6 +718,11 @@ export function useArmyBuilder(catalog: Catalog, saved: SavedArmyList | null) {
         router.visit(editArmyList(id));
     }
 
+    /** Copy a saved list into a new one; the Saved armies window stays open. */
+    function duplicateArmyList(id: number): void {
+        router.post(duplicateRoute.url(id), {}, shareOptions);
+    }
+
     function deleteArmyList(id: number): void {
         const isOpen = id === currentListId;
 
@@ -778,7 +790,18 @@ export function useArmyBuilder(catalog: Catalog, saved: SavedArmyList | null) {
         if (saved) {
             router.put(updateArmyList.url(saved.id), draft.value, options);
         } else {
-            router.post(storeArmyList.url(), draft.value, options);
+            // The server answers with the saved list's edit page. Remount the builder there, as loading a
+            // list does, so it holds that list: with the state kept, the next save would create another copy.
+            stepAfterCreate = state.step;
+            router.post(storeArmyList.url(), draft.value, {
+                ...options,
+                preserveState: 'errors',
+                // The remounted builder reads stepAfterCreate after this runs, so only a failed save clears it here.
+                onError: (bag: Record<string, string>) => {
+                    stepAfterCreate = null;
+                    options.onError(bag);
+                },
+            });
         }
     }
 
@@ -1235,6 +1258,7 @@ export function useArmyBuilder(catalog: Catalog, saved: SavedArmyList | null) {
         loadArmyList,
         loadPreset,
         printDraft,
+        duplicateArmyList,
         deleteArmyList,
     };
 }

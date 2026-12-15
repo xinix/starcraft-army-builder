@@ -2452,7 +2452,8 @@
     margin-bottom: 0;
 }
 .sc .army-share {
-    width: 84px;
+    min-width: 84px;
+    padding: 0 12px;
     cursor: pointer;
     border: 1px solid var(--edge-hi);
     background: linear-gradient(
@@ -2464,6 +2465,10 @@
     letter-spacing: 0.1em;
     text-transform: uppercase;
     font-size: 12px;
+}
+.sc .army-share:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
 }
 .sc .army-share.on {
     border-color: var(--gas);

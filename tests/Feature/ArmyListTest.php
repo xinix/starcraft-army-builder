@@ -307,6 +307,46 @@ class ArmyListTest extends TestCase
         $this->assertSame('Renamed', $armyList->refresh()->name);
     }
 
+    public function test_a_list_can_be_duplicated(): void
+    {
+        $user = User::factory()->create();
+        $this->actingAs($user)->post(route('armies.store'), $this->raynorsRaiders());
+        $original = ArmyList::query()->sole();
+        $original->share();
+
+        $this->actingAs($user)
+            ->from(route('armies.edit', $original))
+            ->post(route('armies.duplicate', $original))
+            ->assertRedirect(route('armies.edit', $original));
+
+        $copy = ArmyList::query()->whereKeyNot($original->id)->sole();
+
+        $this->assertSame($user->id, $copy->user_id);
+        $this->assertSame($original->name.' (copy)', $copy->name);
+        $this->assertNull($copy->share_token);
+        $this->assertSame($original->gasUsed(), $copy->gasUsed());
+        $this->assertSame($original->mineralsUsed(), $copy->mineralsUsed());
+        $this->assertSame(
+            $original->units->map(fn ($u) => [$u->unit_id, $u->unit_composition_id, $u->upgrades->pluck('id')->all()])->all(),
+            $copy->units->map(fn ($u) => [$u->unit_id, $u->unit_composition_id, $u->upgrades->pluck('id')->all()])->all(),
+        );
+        $this->assertEquals($original->missions->pluck('id'), $copy->missions->pluck('id'));
+        $this->assertEquals($original->deployments->pluck('id'), $copy->deployments->pluck('id'));
+    }
+
+    public function test_duplicating_respects_the_limit_and_ownership(): void
+    {
+        config(['armies.max_per_user' => 1]);
+        $user = User::factory()->create();
+        $this->actingAs($user)->post(route('armies.store'), $this->raynorsRaiders());
+        $armyList = ArmyList::query()->sole();
+
+        $this->actingAs($user)->post(route('armies.duplicate', $armyList));
+        $this->actingAs(User::factory()->create())->post(route('armies.duplicate', $armyList))->assertForbidden();
+
+        $this->assertSame(1, ArmyList::query()->count());
+    }
+
     public function test_the_limit_counts_per_user(): void
     {
         config(['armies.max_per_user' => 1]);

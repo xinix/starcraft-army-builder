@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { router } from '@inertiajs/vue3';
 import { useEventListener } from '@vueuse/core';
-import { ref, watch } from 'vue';
+import { computed, ref, watch } from 'vue';
 import { useBuilder } from '@/composables/useArmyBuilder';
 import { useKeyboardLayout } from '@/composables/useKeyboardLayout';
 import { print as printRoute } from '@/routes/armies';
@@ -11,6 +11,9 @@ const { savedLists, currentListId, state, listLimit } = builder;
 const { label } = useKeyboardLayout();
 
 const active = ref(0);
+const atLimit = computed(
+    () => !!listLimit.value && savedLists.value.length >= listLimit.value,
+);
 const confirming = ref<number | null>(null);
 
 watch(savedLists, (lists) => {
@@ -67,6 +70,9 @@ useEventListener('keydown', (event: KeyboardEvent) => {
     } else if (event.key.toUpperCase() === 'H') {
         event.preventDefault();
         builder.openShare(lists[active.value].id);
+    } else if (event.key.toUpperCase() === 'D') {
+        event.preventDefault();
+        builder.duplicateArmyList(lists[active.value].id);
     } else if (event.key.toUpperCase() === 'P') {
         event.preventDefault();
         print(lists[active.value].id);
@@ -91,8 +97,8 @@ useEventListener('keydown', (event: KeyboardEvent) => {
                     >{{ savedLists.length
                     }}<template v-if="listLimit"> / {{ listLimit }}</template>
                     lists<span class="kb-only">
-                        · ↑↓ select · Enter load · H share · P print · Del
-                        delete</span
+                        · ↑↓ select · Enter load · H share · D duplicate · P
+                        print · Del delete</span
                     ></span
                 >
             </h2>
@@ -179,6 +185,16 @@ useEventListener('keydown', (event: KeyboardEvent) => {
                         @click="builder.openShare(list.id)"
                     >
                         Share
+                    </button>
+                    <button
+                        type="button"
+                        class="army-share"
+                        :disabled="atLimit"
+                        :title="atLimit ? 'Delete an army first' : undefined"
+                        :aria-label="`Duplicate ${list.name}`"
+                        @click="builder.duplicateArmyList(list.id)"
+                    >
+                        Duplicate
                     </button>
                     <button
                         type="button"

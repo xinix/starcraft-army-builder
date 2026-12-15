@@ -2,6 +2,16 @@
 
 What's new in the StarCraft TMG Army Builder. Versions follow `package.json`; dates are DD/MM/YYYY.
 
+## v0.7.0 - 15/12/2026
+
+### ✨ New
+
+- **Duplicate a saved army**: in Saved armies, press Duplicate (or D) to copy a list, named "<name> (copy)", with the same faction, cards, units, upgrades, missions and deployments. The copy is private, even if the original has a public link, and counts toward your army limit.
+
+### 🐛 Fixes
+
+- **Saving updates your army instead of adding a copy**: after the first save of a new army, every later save created another army in Saved armies. Saving now updates the army you have open, and the builder stays on the step you saved from.
+
 ## v0.6.0 - 14/12/2026
 
 ### ✨ New
