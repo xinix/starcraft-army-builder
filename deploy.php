@@ -59,6 +59,16 @@ task('deploy:update_code', function () {
 desc('Loads the card catalog; safe to run on every deploy, and clears its cache');
 task('artisan:catalog', artisan('db:seed --class=CardCatalogSeeder --force', ['showOutput' => true]));
 
+// LiteSpeed keeps its PHP workers (lsphp) running with the old release's paths cached, so after the
+// switch they keep serving the previous code, which asks for asset files the new release no longer has.
+// Stopping them makes LiteSpeed start fresh workers that follow the new `current` symlink.
+desc('Restarts the PHP workers so they serve the new release');
+task('php:restart', function () {
+    run('pkill -u "$(whoami)" lsphp || true');
+});
+after('deploy:symlink', 'php:restart');
+after('rollback', 'php:restart');
+
 desc('Deploys the release');
 task('deploy', [
     'deploy:prepare',
