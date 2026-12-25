@@ -18,6 +18,11 @@ export function initializeConsoleBoot(): void {
 
 /** True when the console should slide in; call once as the builder mounts. */
 export function bootConsole(): boolean {
+    // The SSR server keeps this module between requests, and it only renders fresh loads.
+    if (typeof window === 'undefined') {
+        return true;
+    }
+
     const boot = !consoleUp;
     consoleUp = true;
 

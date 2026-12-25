@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vite-plus/test';
+import { afterEach, describe, expect, it, vi } from 'vite-plus/test';
 
 type Listener = (event: { detail: { page: { component: string } } }) => void;
 
@@ -19,7 +19,10 @@ const visit = (component: string) =>
     );
 
 describe('console boot', () => {
+    afterEach(() => vi.unstubAllGlobals());
+
     it('slides in on entering the builder, not when the builder replaces itself', () => {
+        vi.stubGlobal('window', {});
         initializeConsoleBoot();
 
         visit('armies/Builder');
@@ -35,5 +38,10 @@ describe('console boot', () => {
         visit('Welcome');
         visit('armies/Builder');
         expect(bootConsole()).toBe(true); // from the homepage
+    });
+
+    it('slides in on every server render, so the HTML matches a fresh load', () => {
+        expect(bootConsole()).toBe(true);
+        expect(bootConsole()).toBe(true);
     });
 });

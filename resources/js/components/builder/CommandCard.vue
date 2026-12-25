@@ -86,12 +86,12 @@ onBeforeUnmount(() => (state.hovered = null));
         </template>
     </div>
 
-    <!-- The console panel clips its content, so the tooltip renders at the builder root. -->
-    <Teleport to="#builder-root" defer>
-        <CommandTooltip
-            v-if="hoveredCommand"
-            :command="hoveredCommand"
-            :hotkey="label(hovered!)"
-        />
+    <!--
+        The console panel clips its content, so the tooltip renders at the builder root.
+        The v-if belongs on the Teleport: its target is server-rendered by this same page,
+        and hydrating a Teleport into it breaks the page (no tooltips after that).
+    -->
+    <Teleport v-if="hoveredCommand" to="#builder-root">
+        <CommandTooltip :command="hoveredCommand" :hotkey="label(hovered!)" />
     </Teleport>
 </template>
