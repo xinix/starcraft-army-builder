@@ -2807,7 +2807,7 @@
                 "hit_points": "9",
                 "size": "3"
             },
-            "combat_tags": [],
+            "combat_tags": ["Armoured", "Biological", "Psionic", "Ground"],
             "role": "Lifesaver",
             "base": "Ø80mm",
             "phases": [
@@ -4332,7 +4332,7 @@
                 "hit_points": "4",
                 "size": "1"
             },
-            "combat_tags": [],
+            "combat_tags": ["Light", "Mechanical", "Psionic", "Ground"],
             "role": "Lifesaver",
             "base": "Ø50mm",
             "phases": [

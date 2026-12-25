@@ -47,4 +47,16 @@ class CardAbilitiesTest extends TestCase
         $this->assertSame('Combat Shield', $shield['abilities'][0]['name']);
         $this->assertSame('Movement', $shield['abilities'][0]['phase']);
     }
+
+    public function test_every_unit_has_its_printed_combat_tags(): void
+    {
+        $units = collect((new CardCatalog)->toArray()['units'])->keyBy('slug');
+
+        foreach ($units as $slug => $unit) {
+            $this->assertNotEmpty($unit['combat_tags'], "{$slug} has no combat tags");
+        }
+
+        $this->assertSame(['Armoured', 'Biological', 'Psionic', 'Ground'], $units['queen']['combat_tags']);
+        $this->assertSame(['Light', 'Mechanical', 'Psionic', 'Ground'], $units['sentry']['combat_tags']);
+    }
 }
