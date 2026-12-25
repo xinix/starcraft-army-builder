@@ -2,6 +2,12 @@
 
 What's new in the StarCraft TMG Army Builder. Versions follow `package.json`; dates are DD/MM/YYYY.
 
+## v0.7.1 - 25/12/2026
+
+### 🐛 Fixes
+
+- **Combat tags for the Queen and Sentry**: both units were missing the combat tags printed on their cards. The Queen now shows Armoured, Biological, Psionic, Ground and the Sentry Light, Mechanical, Psionic, Ground on the army sheet.
+
 ## v0.7.0 - 15/12/2026
 
 ### ✨ New
