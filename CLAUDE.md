@@ -27,6 +27,10 @@ All pages, including future ones, must have the stylized StarCraft II game inter
 - **Numbers** are set in Rajdhani here, because Orbitron's 7, 1 and 0 are hard to read across a table.
 - It tracks the player's own army only (decided 26/12/2026); opponents use their own phone.
 
+## Sharing by QR code
+
+The QR code of a shared list (`armies/Shared`, `ShareDialog.vue`) holds its public link, so any camera app opens it. The app's own scanner is the page `/scan` (`armies/Scan.vue`, decoder `jsqr`, loaded only there); `lib/scanCode.ts` accepts only this site's share links. "Add to my armies" copies the list to the account (`SharedArmyListCopyController`), or for guests to the browser (`lib/deviceArmies.ts`), because new players must be able to join without an account. The copy is independent of the original: later edits and stopping the share don't touch it.
+
 ## Homepage news
 
 Every release with new features is announced under "What's new" on the homepage (asked by Nico 26/12/2026). Add an item at the top of `NEWS` in `resources/js/lib/news.ts` together with the changelog entry: a short title, one or two plain sentences and, for a big feature, up to four `points`. Leave out fixes. `news.test.ts` fails when a changelog release with a "✨ New" section has no item.

@@ -5,7 +5,7 @@ import { computed } from 'vue';
 import { useKeyboardLayout } from '@/composables/useKeyboardLayout';
 import { NEWS } from '@/lib/news';
 import { APP_VERSION } from '@/lib/version';
-import { login, register } from '@/routes';
+import { login, register, scan } from '@/routes';
 import { create as builder } from '@/routes/armies';
 import { edit as settings } from '@/routes/profile';
 
@@ -86,6 +86,12 @@ const scaleSplit = computed(() => {
 useEventListener('keydown', (event: KeyboardEvent) => {
     if (event.key.toLowerCase() === 'b' && !event.ctrlKey && !event.metaKey) {
         router.visit(builder());
+    } else if (
+        event.key.toLowerCase() === 'c' &&
+        !event.ctrlKey &&
+        !event.metaKey
+    ) {
+        router.visit(scan());
     }
 });
 </script>
@@ -123,9 +129,14 @@ useEventListener('keydown', (event: KeyboardEvent) => {
                     deployments. The builder checks every army building rule as
                     you go, so your list is legal when it reaches the table.
                 </p>
-                <Link :href="builder()" class="welcome-cta"
-                    ><kbd>B</kbd> Open the builder</Link
-                >
+                <div class="welcome-ctas">
+                    <Link :href="builder()" class="welcome-cta"
+                        ><kbd>B</kbd> Open the builder</Link
+                    >
+                    <Link :href="scan()" class="welcome-cta alt"
+                        ><kbd>C</kbd> Scan army code</Link
+                    >
+                </div>
                 <p class="welcome-small">
                     Building works without an account. Log in to save, share and
                     print your army lists.

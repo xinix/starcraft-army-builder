@@ -27,6 +27,13 @@ const playItem: Item = {
     run: builder.playArmy,
 };
 
+/** For the QR code on an opponent's phone. */
+const scanItem: Item = {
+    label: 'Scan army code',
+    hotkey: 'C',
+    run: builder.scanArmy,
+};
+
 const items = computed<Item[]>(() =>
     signedIn.value
         ? [
@@ -36,6 +43,7 @@ const items = computed<Item[]>(() =>
                   hotkey: 'A',
                   run: () => builder.openDialog('armies'),
               },
+              scanItem,
               {
                   label: 'Preset armies',
                   hotkey: 'E',
@@ -66,6 +74,12 @@ const items = computed<Item[]>(() =>
           ]
         : [
               playItem,
+              {
+                  label: 'My armies',
+                  hotkey: 'A',
+                  run: () => builder.openDialog('device'),
+              },
+              scanItem,
               {
                   label: 'Log in',
                   hotkey: 'L',

@@ -17,8 +17,13 @@ class PrintArmyDraftRequest extends FormRequest
 {
     use ValidatesArmyPayload;
 
+    /** The shared list this army was copied from, or 0. */
+    public int $listId = 0;
+
     protected function prepareForValidation(): void
     {
+        // Read it first: replacing the input below also replaces the query of a GET request.
+        $this->listId = max(0, (int) $this->string('list')->toString());
         $encoded = $this->query('army');
         $json = is_string($encoded) ? base64_decode(strtr($encoded, '-_', '+/'), true) : false;
         $payload = $json === false ? null : json_decode($json, true);

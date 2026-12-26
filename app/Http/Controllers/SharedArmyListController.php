@@ -13,6 +13,7 @@ use BaconQrCode\Renderer\ImageRenderer;
 use BaconQrCode\Renderer\RendererStyle\Fill;
 use BaconQrCode\Renderer\RendererStyle\RendererStyle;
 use BaconQrCode\Writer;
+use Illuminate\Http\Request;
 use Illuminate\Http\Response as HttpResponse;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -26,7 +27,7 @@ class SharedArmyListController extends Controller
     /**
      * Show the shared list.
      */
-    public function show(ArmyList $armyList, CardCatalog $catalog): Response
+    public function show(Request $request, ArmyList $armyList, CardCatalog $catalog): Response
     {
         $armyList->load(['user', 'faction', 'tacticalCards', 'units.unit', 'units.composition', 'units.upgrades', 'missions', 'deployments']);
 
@@ -40,6 +41,7 @@ class SharedArmyListController extends Controller
                 'qr_url' => route('armies.shared.qr', $armyList->share_token),
                 'play_url' => route('armies.shared.play', $armyList->share_token),
                 'print_url' => route('armies.shared.print', $armyList->share_token),
+                'is_own' => $request->user()?->is($armyList->user) ?? false,
                 'is_valid' => app(ArmyValidator::class)->validate(Roster::fromArmyList($armyList)) === [],
             ],
         ]);
@@ -53,7 +55,7 @@ class SharedArmyListController extends Controller
         $svg = (new Writer(
             new ImageRenderer(
                 // Dark modules on white with a quiet zone scan reliably, whatever the page around it looks like.
-                new RendererStyle(320, 2, null, null, Fill::uniformColor(new Rgb(255, 255, 255), new Rgb(4, 7, 12))),
+                new RendererStyle(320, 4, null, null, Fill::uniformColor(new Rgb(255, 255, 255), new Rgb(4, 7, 12))),
                 new SvgImageBackEnd,
             )
         ))->writeString((string) $armyList->shareUrl());

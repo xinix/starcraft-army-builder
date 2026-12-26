@@ -5,6 +5,7 @@ import { ref } from 'vue';
 import BuilderTopBar from '@/components/builder/BuilderTopBar.vue';
 import CardViewerDialog from '@/components/builder/CardViewerDialog.vue';
 import CommandCard from '@/components/builder/CommandCard.vue';
+import DeviceArmiesDialog from '@/components/builder/DeviceArmiesDialog.vue';
 import GameMenu from '@/components/builder/GameMenu.vue';
 import PresetArmiesDialog from '@/components/builder/PresetArmiesDialog.vue';
 import SavedArmiesDialog from '@/components/builder/SavedArmiesDialog.vue';
@@ -62,7 +63,7 @@ useEventListener('keydown', (event: KeyboardEvent) => {
     if (state.dialog) {
         if (event.key === 'Escape') {
             builder.openDialog(
-                state.dialog === 'armies' || state.dialog === 'presets'
+                ['armies', 'device', 'presets'].includes(state.dialog)
                     ? 'menu'
                     : state.dialog === 'share'
                       ? state.shareReturn
@@ -154,6 +155,7 @@ useEventListener('keydown', (event: KeyboardEvent) => {
 
         <GameMenu v-if="state.dialog === 'menu'" />
         <SavedArmiesDialog v-else-if="state.dialog === 'armies'" />
+        <DeviceArmiesDialog v-else-if="state.dialog === 'device'" />
         <PresetArmiesDialog v-else-if="state.dialog === 'presets'" />
         <ShareDialog v-else-if="state.dialog === 'share'" />
         <CardViewerDialog v-else-if="state.dialog === 'card'" />

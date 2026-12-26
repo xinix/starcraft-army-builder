@@ -73,8 +73,9 @@ useEventListener('keydown', (event: KeyboardEvent) => {
 
             <template v-else-if="!list.share_url">
                 <p class="dialog-lead">
-                    This army is private. Create a public link that anyone can
-                    open without an account. You can stop sharing at any time.
+                    This army is private. Create a QR code and link, and your
+                    opponent can add it to their own armies, without an account.
+                    You can stop sharing at any time.
                 </p>
                 <div class="menu-items">
                     <button
@@ -82,7 +83,7 @@ useEventListener('keydown', (event: KeyboardEvent) => {
                         class="menu-item"
                         @click="builder.createShareLink(list.id)"
                     >
-                        <span class="hk">C</span>Create public link
+                        <span class="hk">C</span>Create QR code
                     </button>
                 </div>
             </template>
@@ -90,7 +91,7 @@ useEventListener('keydown', (event: KeyboardEvent) => {
             <div v-else class="share-body">
                 <img
                     :src="list.qr_url ?? ''"
-                    alt="QR code for the public link"
+                    alt="QR code of this army"
                     class="share-qr"
                     width="200"
                     height="200"
@@ -105,10 +106,15 @@ useEventListener('keydown', (event: KeyboardEvent) => {
                         @focus="($event.target as HTMLInputElement).select()"
                     />
                     <p class="share-note">
-                        Shows the last saved version<template
+                        Let your opponent scan the code with their phone's
+                        camera, or with Scan army code in the menu here. They
+                        can add the army to their own armies and play it.
+                    </p>
+                    <p class="share-note">
+                        Shares the last saved version<template
                             v-if="list.id === currentListId"
                             >; save first to share your latest changes</template
-                        >. Scan the code to open it on a phone at the table.
+                        >.
                     </p>
                     <div class="menu-items">
                         <button

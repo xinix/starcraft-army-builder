@@ -1565,6 +1565,16 @@
     text-shadow: 0 0 8px var(--glow);
     clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
 }
+.sc .welcome-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+.sc .welcome-cta.alt {
+    border-color: var(--edge-hi);
+    background: linear-gradient(#22374c, #0d1722);
+}
 .sc .welcome-cta:hover {
     box-shadow: 0 0 22px var(--glow);
 }
@@ -2473,6 +2483,85 @@
     border-color: #6b3a3a;
     color: #ffc4b0;
 }
+.sc .menu-item.go {
+    background: linear-gradient(
+        color-mix(in srgb, var(--sc-accent) 45%, #0d1722),
+        color-mix(in srgb, var(--sc-accent) 18%, #0d1722)
+    );
+    border-color: var(--sc-accent2);
+}
+.sc .menu-item:disabled {
+    cursor: default;
+    opacity: 0.5;
+}
+.sc .shared-note {
+    max-width: 560px;
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.35;
+    color: var(--gas);
+}
+.sc .shared-note.bad {
+    color: var(--bad);
+}
+
+/* Scan army code: the camera behind a targeting frame. */
+.sc .scan-dialog {
+    width: min(480px, calc(100vw - 20px));
+}
+.sc .scan-view {
+    position: relative;
+    width: min(100%, 48vh);
+    aspect-ratio: 1;
+    margin: 0 auto 18px;
+    border: 1px solid var(--edge-hi);
+    background: #04070c;
+    box-shadow: inset 0 0 18px var(--glow);
+}
+.sc .scan-view video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.sc .scan-view::after {
+    content: '';
+    position: absolute;
+    inset: 12%;
+    --c: var(--sc-accent2);
+    background:
+        linear-gradient(var(--c) 0 0) 0 0 / 34px 3px,
+        linear-gradient(var(--c) 0 0) 0 0 / 3px 34px,
+        linear-gradient(var(--c) 0 0) 100% 0 / 34px 3px,
+        linear-gradient(var(--c) 0 0) 100% 0 / 3px 34px,
+        linear-gradient(var(--c) 0 0) 0 100% / 34px 3px,
+        linear-gradient(var(--c) 0 0) 0 100% / 3px 34px,
+        linear-gradient(var(--c) 0 0) 100% 100% / 34px 3px,
+        linear-gradient(var(--c) 0 0) 100% 100% / 3px 34px;
+    background-repeat: no-repeat;
+    filter: drop-shadow(0 0 6px var(--glow));
+}
+.sc .scan-view.opening::after {
+    --c: var(--gas);
+}
+.sc .scan-message {
+    margin: 0 0 14px;
+    font-size: 16px;
+    line-height: 1.35;
+    color: var(--warn);
+}
+.sc .scan-photo {
+    cursor: pointer;
+}
+.sc .scan-photo:focus-within {
+    border-color: var(--sc-accent);
+    box-shadow: inset 0 0 18px var(--glow);
+}
+.sc .scan-photo input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
 .sc .share-dialog {
     width: min(640px, 94vw);
 }
@@ -2565,6 +2654,7 @@
     flex-wrap: wrap;
 }
 .sc .shared-intro {
+    flex: 1 1 480px;
     display: flex;
     flex-direction: column;
     gap: 10px;
@@ -4032,14 +4122,20 @@
     .sc .dialog-actions {
         flex-wrap: wrap;
     }
+    .sc .dialog-actions .menu-item {
+        flex: 1 1 42%;
+        letter-spacing: 0.06em;
+    }
     .sc .share-body {
         grid-template-columns: 1fr;
         justify-items: center;
         gap: 14px;
     }
+    /* As large as fits, so the other player can scan it from across the table. */
     .sc .share-body .share-qr {
-        width: 160px;
-        height: 160px;
+        width: min(100%, 300px, 42vh);
+        height: auto;
+        aspect-ratio: 1;
     }
     .sc .share-side {
         width: 100%;
@@ -4075,6 +4171,9 @@
     }
 
     /* Shared army page. */
+    .sc .shared-intro {
+        flex-basis: 100%;
+    }
     .sc .shared-title {
         font-size: 22px;
     }

@@ -191,5 +191,7 @@ export type SharedInfo = {
     qr_url: string;
     print_url: string;
     play_url: string;
+    /** The visitor is looking at their own army. */
+    is_own: boolean;
     is_valid: boolean;
 };

@@ -47,13 +47,14 @@ class PlayController extends Controller
     }
 
     /**
-     * Play with the army in the builder without saving it, such as a preset or a guest's army.
+     * Play with the army in the builder without saving it, such as a preset or a guest's army. For a shared
+     * army kept on the device, "list" names the original, so the browser doesn't store that army twice.
      */
     public function draft(PrintArmyDraftRequest $request): Response
     {
         $armyList = $request->roster()->toUnsavedArmyList($request->armyName(), new User(['name' => '']));
 
-        return $this->render(new PlayArmyResource($armyList, 'draft'), route('armies.create'));
+        return $this->render(new PlayArmyResource($armyList, $request->listId > 0 ? "list-{$request->listId}" : 'draft'), route('armies.create'));
     }
 
     private function saved(ArmyList $armyList): PlayArmyResource

@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { Head, Link, router } from '@inertiajs/vue3';
+import { Head, Link, router, usePage } from '@inertiajs/vue3';
 import { computed, ref } from 'vue';
+import { store as addRoute } from '@/actions/App/Http/Controllers/SharedArmyListCopyController';
 import ResourceIcon from '@/components/builder/ResourceIcon.vue';
 import DeploymentCardTile from '@/components/builder/cards/DeploymentCardTile.vue';
 import FactionCard from '@/components/builder/cards/FactionCard.vue';
@@ -11,6 +12,7 @@ import {
     provideArmyBuilder,
     useArmyBuilder,
 } from '@/composables/useArmyBuilder';
+import { addDeviceArmy, deviceArmies } from '@/lib/deviceArmies';
 import { create as builderRoute } from '@/routes/armies';
 import { ARMY_SLOTS } from '@/types/army';
 import type {
@@ -81,23 +83,72 @@ async function copyLink(): Promise<void> {
     setTimeout(() => (copied.value = false), 1500);
 }
 
+const copyOfArmy = (name: string): ArmyDraft => ({
+    name,
+    faction: props.armyList.faction,
+    scale: props.armyList.scale,
+    tactical_cards: [...props.armyList.tactical_cards],
+    units: props.armyList.units.map((unit) => ({
+        ...unit,
+        upgrades: [...unit.upgrades],
+    })),
+    missions: [...props.armyList.missions],
+    deployments: [...props.armyList.deployments],
+});
+
 /** Load a copy into the visitor's own builder draft, then open the builder. */
 function copyToBuilder(): void {
-    const copy: ArmyDraft = {
-        name: `${props.armyList.name} (copy)`,
-        faction: props.armyList.faction,
-        scale: props.armyList.scale,
-        tactical_cards: [...props.armyList.tactical_cards],
-        units: props.armyList.units.map((unit) => ({
-            ...unit,
-            upgrades: [...unit.upgrades],
-        })),
-        missions: [...props.armyList.missions],
-        deployments: [...props.armyList.deployments],
-    };
-
-    localStorage.setItem('army-builder:draft', JSON.stringify(copy));
+    localStorage.setItem(
+        'army-builder:draft',
+        JSON.stringify(copyOfArmy(`${props.armyList.name} (copy)`)),
+    );
     router.visit(builderRoute());
+}
+
+const page = usePage();
+const token = props.shared.url.split('/').pop()!;
+const adding = ref(false);
+const addedToAccount = ref(false);
+const addError = ref('');
+const added = computed(
+    () =>
+        addedToAccount.value ||
+        (!page.props.auth.user &&
+            deviceArmies.value.some((entry) => entry.key === token)),
+);
+
+/** Add a copy to the visitor's own armies: in their account, or on this device without one. */
+function addToMyArmies(): void {
+    addError.value = '';
+
+    if (!page.props.auth.user) {
+        if (
+            !addDeviceArmy({
+                key: token,
+                list: props.armyList.id,
+                author: props.shared.author,
+                army: copyOfArmy(props.armyList.name),
+            })
+        ) {
+            addError.value =
+                'This browser refuses to keep the army. Leave the private window or free up storage and try again.';
+        }
+
+        return;
+    }
+
+    router.post(
+        addRoute.url(token),
+        {},
+        {
+            preserveState: true,
+            preserveScroll: true,
+            onStart: () => (adding.value = true),
+            onSuccess: () => (addedToAccount.value = true),
+            onError: (errors) => (addError.value = Object.values(errors)[0]),
+            onFinish: () => (adding.value = false),
+        },
+    );
 }
 </script>
 
@@ -134,7 +185,35 @@ function copyToBuilder(): void {
                         }}<small>/{{ slotsTotal }} slots</small>
                     </span>
                 </div>
+                <p v-if="addError" class="shared-note bad" role="alert">
+                    {{ addError }}
+                </p>
+                <p v-else-if="added" class="shared-note" role="status">
+                    {{
+                        page.props.auth.user
+                            ? 'This army is in your saved armies.'
+                            : 'This army is in My armies on this device. No account needed.'
+                    }}
+                    Choose Play this army once while you have internet, and it
+                    also works without.
+                </p>
                 <div class="shared-actions">
+                    <Link
+                        v-if="added || shared.is_own"
+                        :href="`${builderRoute.url()}#armies`"
+                        class="menu-item"
+                    >
+                        Open my armies
+                    </Link>
+                    <button
+                        v-else
+                        type="button"
+                        class="menu-item go"
+                        :disabled="adding"
+                        @click="addToMyArmies"
+                    >
+                        Add to my armies
+                    </button>
                     <Link :href="shared.play_url" class="menu-item">
                         Play this army
                     </Link>
