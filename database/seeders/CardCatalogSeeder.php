@@ -115,7 +115,7 @@ class CardCatalogSeeder extends Seeder
     {
         $tokens = $this->profiles['links'][$group][$slug] ?? [];
 
-        return $tokens === [] ? null : array_map(fn (string $token): array => $this->profiles['tokens'][$token], $tokens);
+        return $tokens === [] ? null : array_map(fn (string $token): array => ['slug' => $token, ...$this->profiles['tokens'][$token]], $tokens);
     }
 
     /**

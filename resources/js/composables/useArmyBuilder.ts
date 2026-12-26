@@ -35,7 +35,8 @@ import type { CardView } from '@/lib/cardArt';
 import { encodeDraft } from '@/lib/draftLink';
 import { presetDraft } from '@/lib/presets';
 import { login } from '@/routes';
-import { create as newArmyRoute } from '@/routes/armies';
+import { create as newArmyRoute, play as playRoute } from '@/routes/armies';
+import { play as draftPlayRoute } from '@/routes/armies/draft';
 import { RACES } from '@/types/army';
 import type {
     ArmyDraft,
@@ -561,6 +562,8 @@ export function useArmyBuilder(catalog: Catalog, saved: SavedArmyList | null) {
         () => (page.props.armyLists as ArmyListSummary[] | undefined) ?? [],
     );
     const currentListId = saved?.id ?? null;
+    /** The list as the server has it, to tell whether the builder holds unsaved changes. */
+    let savedDraft = saved ? JSON.stringify(saved) : null;
     const listLimit = computed(
         () => (page.props.armyListLimit as number | undefined) ?? null,
     );
@@ -713,6 +716,28 @@ export function useArmyBuilder(catalog: Catalog, saved: SavedArmyList | null) {
         );
     }
 
+    /** Open play mode with the army in the builder: the saved list, or the draft without saving it. */
+    function playArmy(): void {
+        state.dialog = null;
+
+        if (saved && JSON.stringify(draft.value) === savedDraft) {
+            router.visit(playRoute(saved.id));
+
+            return;
+        }
+
+        router.visit(
+            draftPlayRoute.url({ query: { army: encodeDraft(draft.value) } }),
+            {
+                onError: (bag: Record<string, string>) =>
+                    toast(
+                        Object.values(bag)[0] ??
+                            'This army could not be opened.',
+                    ),
+            },
+        );
+    }
+
     function loadArmyList(id: number): void {
         state.dialog = null;
         router.visit(editArmyList(id));
@@ -768,6 +793,7 @@ export function useArmyBuilder(catalog: Catalog, saved: SavedArmyList | null) {
         }
 
         state.saving = true;
+        const sent = JSON.stringify(draft.value);
         const options = {
             preserveScroll: true,
             onError: (bag: Record<string, string>) => {
@@ -779,6 +805,7 @@ export function useArmyBuilder(catalog: Catalog, saved: SavedArmyList | null) {
             },
             onSuccess: () => {
                 state.serverErrors = [];
+                savedDraft = sent;
 
                 if (!saved) {
                     localStorage.removeItem(DRAFT_KEY);
@@ -1258,6 +1285,7 @@ export function useArmyBuilder(catalog: Catalog, saved: SavedArmyList | null) {
         loadArmyList,
         loadPreset,
         printDraft,
+        playArmy,
         duplicateArmyList,
         deleteArmyList,
     };

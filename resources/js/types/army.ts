@@ -190,5 +190,6 @@ export type SharedInfo = {
     url: string;
     qr_url: string;
     print_url: string;
+    play_url: string;
     is_valid: boolean;
 };

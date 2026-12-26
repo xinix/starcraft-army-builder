@@ -6,7 +6,7 @@ Laravel 13 + Inertia 3 + Vue 3.5 (TypeScript) + Tailwind 4, based on the officia
 
 All pages, including future ones, must have the stylized StarCraft II game interface look. No page may fall back to the plain starter kit look.
 
-- **Layout.** Every Inertia page uses `resources/js/layouts/GameLayout.vue`, either directly or through a layout that wraps it (`AuthLayout`, `settings/Layout`). `app.ts` makes GameLayout the default, so a new page gets it without extra work. The builder (`armies/Builder`) and `Welcome` draw their own game chrome.
+- **Layout.** Every Inertia page uses `resources/js/layouts/GameLayout.vue`, either directly or through a layout that wraps it (`AuthLayout`, `settings/Layout`). `app.ts` makes GameLayout the default, so a new page gets it without extra work. The builder (`armies/Builder`), play mode (`armies/Play`) and `Welcome` draw their own game chrome.
 - **Styling.** Game chrome lives in `resources/css/builder.css`, scoped under the `.sc` root class. Reuse its building blocks before writing new CSS: `topbar`, `menu-btn`, `dialog` + `dialog-title` (framed panels), `menu-item` (stacked menu buttons), `sec-h` (section headings), `card`, `cmd` (command card buttons), `hint`, `toast`.
 - **Palette.** Use the game variables, never fixed greys: `--sc-accent`, `--sc-accent2`, `--glow`, `--panel`, `--panel2`, `--edge`, `--edge-hi`, `--text`, `--sc-muted`, plus `--mineral`, `--gas`, `--warn`, `--bad` and the slot colours (`--core`, `--elite`, `--support`, `--air`, `--hero`). Race themes switch through `data-race` on the `.sc` root: blue Terran, purple Zerg, gold Protoss.
 - **Type.** Orbitron (`--head`) for titles and numbers, Rajdhani (`--font`) for everything else. Titles are uppercase with wide letter spacing.
@@ -15,6 +15,17 @@ All pages, including future ones, must have the stylized StarCraft II game inter
 - **Keyboard.** The game is played from the keyboard: give new screens hotkeys where it makes sense, shown as yellow key badges (`.k`, `.hk`), and let Esc close or go back. The command card grid works by key position (`event.code`, `GRID_CODES`), so it keeps its shape on QWERTZ and AZERTY; show its letters through `useKeyboardLayout()`, never hard-coded. Mnemonic menu keys (A for Saved armies, P for Print) stay on `event.key`.
 - **Card art.** Archon gave permission (14/12/2026) to show their printed cards. The images in `public/cards` are cut from the P2P card sheets by `scripts/extract-card-art.py` (unit and token cards: both sides plus a portrait; tactical and faction cards: both sides plus an illustration thumbnail; mission cards: Standard and Skirmish side; deployment cards: each layout plus `-map.webp`, the battlefield alone, which the deployment tile shows inverted as a dark tactical map) and are referenced through `resources/js/lib/cardArt.ts`. Put art in the existing `.art` boxes with `CardArt.vue`, which keeps the abbreviation on top and falls back to the `GameIcon.vue` glyph; tactical and faction thumbnails are cut out onto a transparent background and fit the box (`--thumbs` redoes only those), and show whole cards in the card viewer (`CardViewerDialog.vue`, hotkey I). Credit Archon and Blizzard wherever a whole card is shown. Use only art from Archon's card sheets, and keep images as WebP. `cardArt.test.ts` checks that every catalog card has its images, so a new unit or card needs a line in the script's page map.
 - **Print exception.** The printable army sheet (`armies/Print`) keeps the game shell on screen, but the sheet itself is white paper with dark ink, so a printout doesn't use a cartridge of ink. It still uses Orbitron/Rajdhani, chamfered stat boxes and the race colour (`--ink-accent`). Anything meant for paper follows this pattern.
+
+## Play mode
+
+`/play` tracks a game at the table, phone first. It must keep working without a connection (games are played in basements), so nothing in a game may wait for the server.
+
+- **Where things live.** `resources/js/lib/play/`: `roster.ts` (army to units and cards), `game.ts` (state and rules, plain data and functions, fully tested), `scoring.ts` (every mission's Standard and Skirmish scoring), `storage.ts` (localStorage), `offline.ts` (saving the page and pictures). `usePlay.ts` ties them to the page; styles are in `resources/css/play.css` (`pm-` prefix). Every change to a game goes through `change()`, which also stores it and keeps undo steps.
+- **Offline.** The page saves itself with the Cache API and `public/sw.js` only reads from it: `/play` always opens from the saved copy when there is one, so after a deploy a player sees the new version on the second visit. The saved page is fetched without cookies; keep personal data off `/play` with no army. The service worker must leave all other pages alone.
+- **Game state.** `Game.version` guards saved games. When the shape changes, raise it and convert or drop older ones in `savedGame()`.
+- **New data.** A new unit or token needs `supply_brackets` in `unit_profiles.json` (up to how many models, which supply, as printed). A new mission needs its scoring in `scoring.ts`. Tests fail when either is missing.
+- **Numbers** are set in Rajdhani here, because Orbitron's 7, 1 and 0 are hard to read across a table.
+- It tracks the player's own army only (decided 26/12/2026); opponents use their own phone.
 
 ## Rules and data
 

@@ -55,7 +55,7 @@ class ArmyListPrintTest extends TestCase
                 ->where('sheet.units.0.profile.stats.speed', '4/7')
                 ->where('sheet.units.0.mineral_cost', 180)
                 ->where('sheet.tokens.0.name', 'Point Defense Drone')
-                ->where('sheet.tokens.0.sources', ['Orbital Command'])
+                ->where('sheet.tokens.0.sources', ["Raynor's Raiders"])
                 ->where('backUrl', route('armies.edit', $armyList)));
     }
 
@@ -112,7 +112,7 @@ class ArmyListPrintTest extends TestCase
                 ->where('sheet.units.0.models', 6)
                 ->where('sheet.units.0.upgrades.0.name', 'AGG-12')
                 ->where('sheet.units.0.mineral_cost', 180)
-                ->where('sheet.tokens.0.sources', ['Orbital Command'])
+                ->where('sheet.tokens.0.sources', ["Raynor's Raiders"])
                 ->where('backUrl', route('armies.create')));
 
         $this->assertSame(0, ArmyList::query()->count());

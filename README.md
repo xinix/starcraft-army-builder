@@ -63,6 +63,10 @@ Every page, including future ones, has the stylized StarCraft II interface look.
 | `Delete`                                | Remove the selected card              |
 | `Esc`                                   | Deselect, or go back a step           |
 
+## Play mode
+
+Choose **Play this army** in the builder's menu to track a game at the table: units, abilities, supply, mission markers and victory points. The page saves itself for offline use, so try it with a production build (`npm run build`) on `localhost` or HTTPS; the Vite dev server has no built files to save. Details are in `CLAUDE.md`.
+
 ## Checks
 
 ```bash

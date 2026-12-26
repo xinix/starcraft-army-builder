@@ -14,6 +14,7 @@ void createInertiaApp({
         switch (true) {
             case name === 'Welcome':
             case name === 'armies/Builder':
+            case name === 'armies/Play':
             case name === 'armies/Print':
                 // Full-screen pages with their own top bar.
                 return null;

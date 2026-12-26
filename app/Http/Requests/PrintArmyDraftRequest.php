@@ -10,8 +10,8 @@ use Illuminate\Validation\Validator;
 
 /**
  * An unsaved army from the builder, sent as one base64url-encoded JSON query parameter ("army")
- * so the print page survives a reload. Armies that break the army building rules still print;
- * the sheet marks them as not valid, like a saved list.
+ * so the print page survives a reload. Play mode opens an unsaved army the same way. Armies that
+ * break the army building rules still print; the sheet marks them as not valid, like a saved list.
  */
 class PrintArmyDraftRequest extends FormRequest
 {

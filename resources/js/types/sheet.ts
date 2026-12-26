@@ -52,12 +52,15 @@ export type StatProfile = {
     combat_tags: string[];
     role: string | null;
     base: string | null;
+    /** Supply per number of models, as printed: [up to this many models, supply value]. */
+    supply_brackets: [models: number, supply: number][];
     phases: PhaseProfile[];
     source: string;
     version: string | null;
 };
 
 export type TokenProfile = StatProfile & {
+    slug: string;
     name: string;
     /** The faction, tactical cards or units that put this token on the battlefield. */
     sources: string[];
@@ -78,6 +81,7 @@ export type SheetUpgrade = {
 };
 
 export type SheetUnit = {
+    slug: string;
     name: string;
     army_slot: ArmySlot;
     is_unique: boolean;

@@ -17,6 +17,7 @@ function fielded(slug: string, upgrades: string[] = []): SheetUnit {
     const { upgrades: upgradeProfiles, ...profile } = data[slug];
 
     return {
+        slug,
         name: unit.name,
         army_slot: unit.army_slot as SheetUnit['army_slot'],
         is_unique: unit.is_unique,

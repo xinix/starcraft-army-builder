@@ -55,13 +55,13 @@ export const TOKENS: Record<string, Token[]> = {
     corpser: [{ slug: 'roachling', name: 'Roachling' }],
     khalai: [{ slug: 'pylon', name: 'Pylon' }],
     taldarim: [{ slug: 'taldarim-pylon', name: "Tal'darim Pylon" }],
+    'raynors-raiders': [
+        { slug: 'point-defense-drone', name: 'Point Defense Drone' },
+    ],
     'nova-covert': [{ slug: 'sabotage-drone', name: 'Sabotage Drone' }],
     'kerrigans-swarm': [{ slug: 'omega-worm', name: 'Omega Worm' }],
     'stukovs-forces': [
         { slug: 'infested-missile-turret', name: 'Infested Missile Turret' },
-    ],
-    'orbital-command': [
-        { slug: 'point-defense-drone', name: 'Point Defense Drone' },
     ],
 };
 
