@@ -3,6 +3,7 @@ import { computed, reactive, ref, watch } from 'vue';
 import { usePlayMode } from '@/composables/usePlay';
 import { deploymentMap } from '@/lib/cardArt';
 import type { Side } from '@/lib/play/game';
+import { scan } from '@/routes';
 import { create as builder } from '@/routes/armies';
 import type { Deployment, Mission } from '@/types/army';
 
@@ -165,9 +166,10 @@ const side = (mission: Mission) => mission.sides[army.value!.scale]!;
             <h1 class="pm-title">No army on this device</h1>
             <p>
                 Open an army in the builder and choose Play this army in the
-                menu. It is then saved here for your game, also without
-                internet.
+                menu, or scan the QR code on another player's phone. It is then
+                saved here for your game, also without internet.
             </p>
+            <a :href="scan.url()" class="pm-btn">Scan army code</a>
             <a :href="builder.url()" class="pm-btn go">Open the builder</a>
         </div>
 
@@ -212,9 +214,9 @@ const side = (mission: Mission) => mission.sides[army.value!.scale]!;
                 </p>
             </section>
 
-            <section v-if="!fixedArmy && armies.length > 1">
+            <section v-if="!fixedArmy">
                 <h2 class="pm-h">Army</h2>
-                <div class="pm-options">
+                <div v-if="armies.length > 1" class="pm-options">
                     <button
                         v-for="choice in armies"
                         :key="choice.key"
@@ -228,6 +230,9 @@ const side = (mission: Mission) => mission.sides[army.value!.scale]!;
                         <span>{{ choice.faction.name }}</span>
                     </button>
                 </div>
+                <a v-if="online" :href="scan.url()" class="pm-btn"
+                    >Scan army code</a
+                >
             </section>
 
             <div class="pm-setup-grid">

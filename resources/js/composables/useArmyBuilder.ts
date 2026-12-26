@@ -33,8 +33,10 @@ import {
 } from '@/lib/cardArt';
 import type { CardView } from '@/lib/cardArt';
 import { encodeDraft } from '@/lib/draftLink';
+import { deviceArmies, loadDeviceArmies } from '@/lib/deviceArmies';
+import type { DeviceArmy } from '@/lib/deviceArmies';
 import { presetDraft } from '@/lib/presets';
-import { login } from '@/routes';
+import { login, scan as scanRoute } from '@/routes';
 import { create as newArmyRoute, play as playRoute } from '@/routes/armies';
 import { play as draftPlayRoute } from '@/routes/armies/draft';
 import { RACES } from '@/types/army';
@@ -154,7 +156,14 @@ export function useArmyBuilder(catalog: Catalog, saved: SavedArmyList | null) {
         saving: false,
         serverErrors: [] as string[],
         flash: null as number | null,
-        dialog: null as 'menu' | 'armies' | 'presets' | 'share' | 'card' | null,
+        dialog: null as
+            | 'menu'
+            | 'armies'
+            | 'device'
+            | 'presets'
+            | 'share'
+            | 'card'
+            | null,
         /** Cards shown in the card viewer: the selected card first, then its tokens. */
         cards: [] as CardView[],
         /** The card behind the hovered command: I shows that card while its tooltip is open. */
@@ -576,7 +585,9 @@ export function useArmyBuilder(catalog: Catalog, saved: SavedArmyList | null) {
         });
     }
 
-    function openDialog(dialog: 'menu' | 'armies' | 'presets' | null): void {
+    function openDialog(
+        dialog: 'menu' | 'armies' | 'device' | 'presets' | null,
+    ): void {
         state.dialog = dialog;
 
         if (dialog === 'armies' && page.props.auth.user) {
@@ -691,14 +702,31 @@ export function useArmyBuilder(catalog: Catalog, saved: SavedArmyList | null) {
         router.visit(newArmyRoute());
     }
 
-    /** Open a preset as a new, unsaved army; it replaces the current unsaved draft, like New army. */
-    function loadPreset(preset: PresetArmy): void {
-        localStorage.setItem(
-            DRAFT_KEY,
-            JSON.stringify(presetDraft(preset, catalog)),
-        );
+    /** Open an army as a new, unsaved one; it replaces the current unsaved draft, like New army. */
+    function openAsNew(army: ArmyDraft): void {
+        localStorage.setItem(DRAFT_KEY, JSON.stringify(army));
         state.dialog = null;
         router.visit(newArmyRoute());
+    }
+
+    const loadPreset = (preset: PresetArmy): void =>
+        openAsNew(presetDraft(preset, catalog));
+
+    /** Armies added from a shared link without an account, without cards that have left the catalog. */
+    const onDevice = computed(() =>
+        deviceArmies.value.map((entry): DeviceArmy => {
+            const army = JSON.parse(JSON.stringify(entry.army)) as ArmyDraft;
+            sanitise(army);
+
+            return { ...entry, army };
+        }),
+    );
+
+    const loadDeviceArmy = (entry: DeviceArmy): void => openAsNew(entry.army);
+
+    function scanArmy(): void {
+        state.dialog = null;
+        router.visit(scanRoute());
     }
 
     /** Print the army in the builder without saving it; the draft stays in localStorage for the way back. */
@@ -726,8 +754,14 @@ export function useArmyBuilder(catalog: Catalog, saved: SavedArmyList | null) {
             return;
         }
 
+        playUnsaved(draft.value);
+    }
+
+    /** `list` is the shared list the army came from, if any. */
+    function playUnsaved(army: ArmyDraft, list?: number): void {
+        state.dialog = null;
         router.visit(
-            draftPlayRoute.url({ query: { army: encodeDraft(draft.value) } }),
+            draftPlayRoute.url({ query: { army: encodeDraft(army), list } }),
             {
                 onError: (bag: Record<string, string>) =>
                     toast(
@@ -767,6 +801,13 @@ export function useArmyBuilder(catalog: Catalog, saved: SavedArmyList | null) {
     let stopFlash: (() => void) | undefined;
 
     onMounted(() => {
+        loadDeviceArmies();
+
+        // The page of a shared army links here once that army is added.
+        if (window.location.hash === '#armies') {
+            openDialog(page.props.auth.user ? 'armies' : 'device');
+        }
+
         stopFlash = router.on('flash', (event) => {
             const flash = (event as CustomEvent).detail?.flash as
                 | { toast?: { type: string; message: string } }
@@ -1283,6 +1324,10 @@ export function useArmyBuilder(catalog: Catalog, saved: SavedArmyList | null) {
         listLimit,
         newArmy,
         loadArmyList,
+        onDevice,
+        loadDeviceArmy,
+        playUnsaved,
+        scanArmy,
         loadPreset,
         printDraft,
         playArmy,

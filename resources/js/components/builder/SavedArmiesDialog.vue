@@ -7,7 +7,7 @@ import { useKeyboardLayout } from '@/composables/useKeyboardLayout';
 import { print as printRoute } from '@/routes/armies';
 
 const builder = useBuilder();
-const { savedLists, currentListId, state, listLimit } = builder;
+const { savedLists, onDevice, currentListId, state, listLimit } = builder;
 const { label } = useKeyboardLayout();
 
 const active = ref(0);
@@ -48,6 +48,20 @@ useEventListener('keydown', (event: KeyboardEvent) => {
     if (event.key.toUpperCase() === 'N') {
         event.preventDefault();
         builder.newArmy();
+
+        return;
+    }
+
+    if (event.key.toUpperCase() === 'C') {
+        event.preventDefault();
+        builder.scanArmy();
+
+        return;
+    }
+
+    if (event.key.toUpperCase() === 'V' && onDevice.value.length) {
+        event.preventDefault();
+        builder.openDialog('device');
 
         return;
     }
@@ -223,6 +237,23 @@ useEventListener('keydown', (event: KeyboardEvent) => {
                     @click="builder.newArmy"
                 >
                     <span class="hk">N</span>New army
+                </button>
+                <button
+                    type="button"
+                    class="menu-item"
+                    @click="builder.scanArmy"
+                >
+                    <span class="hk">C</span>Scan army code
+                </button>
+                <button
+                    v-if="onDevice.length"
+                    type="button"
+                    class="menu-item"
+                    @click="builder.openDialog('device')"
+                >
+                    <span class="hk">V</span>On this device ({{
+                        onDevice.length
+                    }})
                 </button>
                 <button
                     type="button"

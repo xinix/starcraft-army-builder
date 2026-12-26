@@ -132,6 +132,15 @@ class PlayTest extends TestCase
         $this->assertSame(0, ArmyList::query()->count());
     }
 
+    public function test_a_shared_army_kept_on_the_device_is_stored_as_the_original_list(): void
+    {
+        $army = ['faction' => 'stukovs-forces', 'scale' => 'skirmish', 'tactical_cards' => [], 'units' => [], 'missions' => [], 'deployments' => []];
+
+        $this->get(route('armies.draft.play', ['army' => base64_encode((string) json_encode($army)), 'list' => 12]))
+            ->assertOk()
+            ->assertInertia(fn ($page) => $page->where('army.key', 'list-12'));
+    }
+
     public function test_a_broken_link_does_not_open(): void
     {
         $this->get(route('armies.draft.play', ['army' => 'not-an-army']))->assertSessionHasErrors('faction');

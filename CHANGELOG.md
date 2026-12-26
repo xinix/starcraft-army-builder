@@ -2,6 +2,18 @@
 
 What's new in the StarCraft TMG Army Builder. Versions follow `package.json`; dates are DD/MM/YYYY.
 
+## v0.9.0 - 26/12/2026
+
+### ✨ New
+
+- **Share an army with your opponent by QR code**: build both armies, show the QR code (Menu, Share this army) and the other player adds the army to their own armies.
+    - **Add to my armies**: the page of a shared army has a button that keeps a copy. With an account it goes to your saved armies; without one it is kept on your device under My armies in the menu, ready to play or to open in the builder.
+    - **Scan army code** (C): scan the code from the menu, the homepage, Saved armies or play mode. A phone's own camera app works too, and you can pick a photo of the code when the camera is blocked.
+
+### 🎨 Changes
+
+- **Bigger QR code on phones**: the share window shows the code as large as the screen allows, so it scans from across the table.
+
 ## v0.8.2 - 26/12/2026
 
 ### 🎨 Changes

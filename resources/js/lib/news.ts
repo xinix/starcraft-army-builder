@@ -16,6 +16,26 @@ export type NewsItem = {
  */
 export const NEWS: NewsItem[] = [
     {
+        version: '0.9.0',
+        date: '26/12/2026',
+        title: 'Share armies by QR code',
+        text: 'Introducing a new player? Build both armies, show the QR code of one, and your opponent adds it to their own phone.',
+        points: [
+            {
+                title: 'Add to my armies',
+                text: 'Open a shared army and keep your own copy with one tap.',
+            },
+            {
+                title: 'No account needed',
+                text: 'Without an account the army is kept on your device, ready to play or change.',
+            },
+            {
+                title: 'Scan army code',
+                text: "Scan from the menu, the homepage or play mode, or with your phone's own camera app.",
+            },
+        ],
+    },
+    {
         version: '0.8.0',
         date: '26/12/2026',
         title: 'Play mode',

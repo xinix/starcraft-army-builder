@@ -3,6 +3,8 @@
 namespace Tests\Feature;
 
 use App\Models\ArmyList;
+use App\Models\TacticalCard;
+use App\Models\Unit;
 use App\Models\User;
 use Database\Seeders\CardCatalogSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -99,5 +101,82 @@ class ArmyListShareTest extends TestCase
         $this->actingAs($intruder)->post(route('armies.share.store', $armyList))->assertForbidden();
         $this->actingAs($intruder)->delete(route('armies.share.destroy', $armyList))->assertForbidden();
         $this->assertNull($armyList->refresh()->share_token);
+    }
+
+    public function test_a_visitor_with_an_account_can_add_a_shared_list_to_their_armies(): void
+    {
+        $armyList = ArmyList::factory()->create(['name' => 'Raid on Mar Sara']);
+        $unit = Unit::query()->with(['compositions', 'upgrades'])->whereHas('upgrades')->firstOrFail();
+        $armyList->tacticalCards()->attach(TacticalCard::query()->limit(2)->pluck('id')->all());
+        $armyList->units()
+            ->create(['unit_id' => $unit->id, 'unit_composition_id' => $unit->compositions[0]->id, 'position' => 0])
+            ->upgrades()
+            ->attach($unit->upgrades[0]->id);
+        $armyList->share();
+        $visitor = User::factory()->create();
+
+        $this->actingAs($visitor)
+            ->post(route('armies.shared.copy', $armyList->share_token))
+            ->assertRedirect()
+            ->assertSessionHasNoErrors();
+
+        $copy = $visitor->armyLists()->sole();
+
+        $this->assertSame('Raid on Mar Sara', $copy->name);
+        $this->assertNull($copy->share_token);
+        $this->assertSame($armyList->faction_id, $copy->faction_id);
+        $this->assertCount(2, $copy->tacticalCards);
+        $this->assertSame($unit->id, $copy->units->sole()->unit_id);
+        $this->assertSame([$unit->upgrades[0]->id], $copy->units->sole()->upgrades->modelKeys());
+
+        // The copy stays when the original is no longer shared.
+        $armyList->stopSharing();
+        $this->assertTrue($copy->fresh()?->exists);
+    }
+
+    public function test_adding_a_shared_list_respects_the_list_limit(): void
+    {
+        config(['armies.max_per_user' => 1]);
+        $armyList = ArmyList::factory()->create();
+        $armyList->share();
+        $visitor = ArmyList::factory()->create()->user;
+
+        $this->actingAs($visitor)
+            ->post(route('armies.shared.copy', $armyList->share_token))
+            ->assertSessionHasErrors('armies');
+
+        $this->assertSame(1, $visitor->armyLists()->count());
+    }
+
+    public function test_adding_to_an_account_needs_a_login_and_a_working_link(): void
+    {
+        $armyList = ArmyList::factory()->create();
+        $armyList->share();
+        $token = $armyList->share_token;
+
+        $this->post(route('armies.shared.copy', $token))->assertRedirect(route('login'));
+
+        $armyList->stopSharing();
+        $this->actingAs(User::factory()->create())
+            ->post(route('armies.shared.copy', $token))
+            ->assertNotFound();
+    }
+
+    public function test_the_page_knows_the_visitors_own_list(): void
+    {
+        $armyList = ArmyList::factory()->create();
+        $armyList->share();
+
+        $this->get((string) $armyList->shareUrl())
+            ->assertInertia(fn ($page) => $page->where('shared.is_own', false));
+        $this->actingAs($armyList->user)->get((string) $armyList->shareUrl())
+            ->assertInertia(fn ($page) => $page->where('shared.is_own', true));
+    }
+
+    public function test_anyone_can_open_the_scanner(): void
+    {
+        $this->get(route('scan'))
+            ->assertOk()
+            ->assertInertia(fn ($page) => $page->component('armies/Scan'));
     }
 }
