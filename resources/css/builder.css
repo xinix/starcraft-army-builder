@@ -122,6 +122,7 @@
     font-size: 14px;
     letter-spacing: 0.08em;
     text-transform: uppercase;
+    white-space: nowrap;
     color: var(--sc-muted);
 }
 .sc .step kbd {
@@ -3624,11 +3625,42 @@
 }
 
 /* ── Small screens ───────────────────────────────────────────────────── */
+/* ── Laptops ─────────────────────────────────────────────────────────
+ * The full top bar needs about 1500 px. Below that the step numbers go (the
+ * F keys already count them), the gaps tighten and the army name shrinks, so
+ * everything up to MENU stays on one line.
+ */
+@media screen and (max-width: 1500px) {
+    .sc {
+        /* Never wider than the window: the name field shrinks instead. */
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .sc .topbar {
+        gap: 12px;
+    }
+    .sc .steps {
+        margin-left: 0;
+    }
+    .sc .step {
+        gap: 6px;
+        padding: 0 12px 0 10px;
+    }
+    .sc .step-n {
+        display: none;
+    }
+    .sc .topbar .list-name {
+        flex: 0 1 220px;
+        min-width: 120px;
+    }
+    .sc .res {
+        gap: 14px;
+    }
+}
 /* ── Tablets and narrow windows ──────────────────────────────────────
- * The full builder needs about 1180 px. Below that the step tabs and the army
+ * One line needs about 1280 px. Below that the step tabs and the army
  * name move to a second line; below 960 px the console shows one panel at a time.
  */
-@media screen and (max-width: 1180px) {
+@media screen and (max-width: 1279px) {
     .sc {
         grid-template-rows: auto minmax(0, 1fr) var(--console-h);
     }
@@ -3641,8 +3673,8 @@
     }
     .sc .steps {
         order: 5;
-        flex: 1;
-        margin-left: 0;
+        /* All but the name field, so the tabs always start the second line. */
+        flex: 1 1 calc(100% - 292px);
     }
     .sc .step {
         flex: 1;
@@ -3650,6 +3682,7 @@
     }
     .sc .topbar .list-name {
         order: 6;
+        flex: none;
         width: 280px;
     }
 }
