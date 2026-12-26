@@ -2,6 +2,12 @@
 
 What's new in the StarCraft TMG Army Builder. Versions follow `package.json`; dates are DD/MM/YYYY.
 
+## Unreleased
+
+### 🐛 Fixes
+
+- **Top bar on laptops and small windows**: the step tabs (Faction, Buildings, Recruit, Scenario) no longer break over two lines, and the Menu button no longer falls off the right side of the window.
+
 ## v0.8.0 - 26/12/2026
 
 ### ✨ New
