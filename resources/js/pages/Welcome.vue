@@ -3,6 +3,7 @@ import { Head, Link, router } from '@inertiajs/vue3';
 import { useEventListener } from '@vueuse/core';
 import { computed } from 'vue';
 import { useKeyboardLayout } from '@/composables/useKeyboardLayout';
+import { NEWS } from '@/lib/news';
 import { APP_VERSION } from '@/lib/version';
 import { login, register } from '@/routes';
 import { create as builder } from '@/routes/armies';
@@ -61,6 +62,10 @@ const RACES: { key: Race; name: string }[] = [
     { key: 'zerg', name: 'Zerg' },
     { key: 'protoss', name: 'Protoss' },
 ];
+
+/** The newest release gets the wide panel, the three before it a card each. */
+const [latest, ...rest] = NEWS;
+const earlier = rest.slice(0, 3);
 
 const number = new Intl.NumberFormat('en-GB');
 
@@ -125,6 +130,34 @@ useEventListener('keydown', (event: KeyboardEvent) => {
                     Building works without an account. Log in to save, share and
                     print your army lists.
                 </p>
+            </section>
+
+            <section class="welcome-section">
+                <h2 class="welcome-h">What's new</h2>
+
+                <article class="news-latest">
+                    <p class="news-meta">
+                        <b>New</b> v{{ latest.version }} · {{ latest.date }}
+                    </p>
+                    <h3>{{ latest.title }}</h3>
+                    <p>{{ latest.text }}</p>
+                    <ul v-if="latest.points" class="news-points">
+                        <li v-for="point in latest.points" :key="point.title">
+                            <strong>{{ point.title }}</strong>
+                            <span>{{ point.text }}</span>
+                        </li>
+                    </ul>
+                </article>
+
+                <div class="news-earlier">
+                    <article v-for="item in earlier" :key="item.version">
+                        <p class="news-meta">
+                            v{{ item.version }} · {{ item.date }}
+                        </p>
+                        <h3>{{ item.title }}</h3>
+                        <p>{{ item.text }}</p>
+                    </article>
+                </div>
             </section>
 
             <section class="welcome-section">

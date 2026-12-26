@@ -1,0 +1,60 @@
+/** A release with new features, as announced on the homepage. */
+export type NewsItem = {
+    version: string;
+    /** DD/MM/YYYY, the same as in CHANGELOG.md. */
+    date: string;
+    title: string;
+    text: string;
+    /** Highlights, shown only while this is the newest item. */
+    points?: { title: string; text: string }[];
+};
+
+/**
+ * New features for the homepage, newest first. Add an item for every release
+ * with a "New" section in CHANGELOG.md; news.test.ts fails when one is missing.
+ * Leave out fixes. The homepage shows the first four.
+ */
+export const NEWS: NewsItem[] = [
+    {
+        version: '0.8.0',
+        date: '26/12/2026',
+        title: 'Play mode',
+        text: 'Take your army to the table. Open an army and choose Play this army in the menu to follow the whole game on your phone, tablet or laptop.',
+        points: [
+            {
+                title: 'Unit stats at a glance',
+                text: 'See the weapons and abilities each unit can use in this phase, and track damage, lost models and activations.',
+            },
+            {
+                title: 'Abilities per phase',
+                text: 'Everything your faction, buildings and units can do right now, in one list.',
+            },
+            {
+                title: 'Scenario and score',
+                text: 'Play any scenario and deployment, and keep count of rounds, mission markers and victory points.',
+            },
+            {
+                title: 'Works without internet',
+                text: 'Open play mode once while online and your army and game stay on your device.',
+            },
+        ],
+    },
+    {
+        version: '0.7.0',
+        date: '15/12/2026',
+        title: 'Duplicate an army',
+        text: 'Copy a saved army with all its cards, units and upgrades, and try a variation without touching the original.',
+    },
+    {
+        version: '0.6.0',
+        date: '14/12/2026',
+        title: 'Scenario cards and maps',
+        text: 'See the printed mission and deployment cards, with a tactical map of every battlefield. You can also duplicate a unit with its upgrades.',
+    },
+    {
+        version: '0.5.0',
+        date: '14/12/2026',
+        title: 'Card art and card viewer',
+        text: "Archon's card art in the builder, both sides of every printed card in the card viewer, and the full text of every ability.",
+    },
+];
