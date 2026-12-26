@@ -27,6 +27,10 @@ All pages, including future ones, must have the stylized StarCraft II game inter
 - **Numbers** are set in Rajdhani here, because Orbitron's 7, 1 and 0 are hard to read across a table.
 - It tracks the player's own army only (decided 26/12/2026); opponents use their own phone.
 
+## Homepage news
+
+Every release with new features is announced under "What's new" on the homepage (asked by Nico 26/12/2026). Add an item at the top of `NEWS` in `resources/js/lib/news.ts` together with the changelog entry: a short title, one or two plain sentences and, for a big feature, up to four `points`. Leave out fixes. `news.test.ts` fails when a changelog release with a "✨ New" section has no item.
+
 ## Rules and data
 
 - Card data: `database/data/*.json`, loaded by `CardCatalogSeeder`. Tactical and faction cards carry the abilities printed on their rules side (`abilities`: phase, name, type, cost, text), extracted from the P2P PDFs. Edit the JSON, then run `php artisan db:seed --class=CardCatalogSeeder`.

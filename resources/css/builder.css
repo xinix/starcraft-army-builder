@@ -1631,6 +1631,8 @@
 }
 .sc .welcome-steps li,
 .sc .welcome-controls,
+.sc .news-latest,
+.sc .news-earlier article,
 .sc .stat-tile,
 .sc .stat-panel {
     border: 1px solid var(--edge);
@@ -1662,6 +1664,72 @@
 }
 .sc .welcome-controls strong {
     color: var(--warn);
+}
+/* What's new: the newest release in a wide panel, earlier ones as cards. */
+.sc .news-latest {
+    margin-bottom: 10px;
+    padding: 16px 18px;
+    border-left: 3px solid var(--sc-accent);
+}
+.sc .news-earlier {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+.sc .news-earlier article {
+    padding: 12px 14px;
+}
+.sc .welcome-section .news-meta {
+    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--sc-muted);
+}
+.sc .news-meta b {
+    margin-right: 6px;
+    padding: 1px 7px;
+    border: 1px solid var(--warn);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--warn);
+}
+.sc .news-latest h3,
+.sc .news-earlier h3 {
+    margin-bottom: 6px;
+    font-family: var(--head);
+    letter-spacing: 0.1em;
+    color: var(--text);
+}
+.sc .news-latest h3 {
+    font-size: 20px;
+    color: var(--sc-accent2);
+    text-shadow: 0 0 12px var(--glow);
+}
+.sc .news-earlier article > p:last-child {
+    font-size: 15px;
+    color: var(--sc-muted);
+}
+.sc .news-points {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px 18px;
+    margin: 14px 0 0;
+    padding: 14px 0 0;
+    border-top: 1px solid var(--edge);
+    list-style: none;
+}
+.sc .news-points li {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    font-size: 15px;
+    line-height: 1.4;
+    color: var(--sc-muted);
+}
+.sc .news-points strong {
+    font-size: 16px;
+    color: var(--text);
 }
 .sc .stat-tiles {
     display: grid;
@@ -4029,6 +4097,8 @@
     .sc .stat-tiles {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+    .sc .news-earlier,
+    .sc .news-points,
     .sc .stat-panels {
         grid-template-columns: minmax(0, 1fr);
     }
