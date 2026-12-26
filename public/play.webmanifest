@@ -1,0 +1,28 @@
+{
+    "name": "StarCraft TMG Play Mode",
+    "short_name": "SCTMG Play",
+    "description": "Track your StarCraft TMG game: units, abilities, supply and victory points. Works without internet.",
+    "start_url": "/play",
+    "scope": "/",
+    "display": "standalone",
+    "background_color": "#04070c",
+    "theme_color": "#0a1420",
+    "icons": [
+        {
+            "src": "/play-icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "/play-icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        },
+        {
+            "src": "/play-icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ]
+}

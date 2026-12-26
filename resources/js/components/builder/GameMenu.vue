@@ -20,9 +20,17 @@ const printDraftItem: Item = {
     run: builder.printDraft,
 };
 
+/** Opens the army as it is in the builder now, saved or not. */
+const playItem: Item = {
+    label: 'Play this army',
+    hotkey: 'Y',
+    run: builder.playArmy,
+};
+
 const items = computed<Item[]>(() =>
     signedIn.value
         ? [
+              playItem,
               {
                   label: 'Saved armies',
                   hotkey: 'A',
@@ -57,6 +65,7 @@ const items = computed<Item[]>(() =>
               },
           ]
         : [
+              playItem,
               {
                   label: 'Log in',
                   hotkey: 'L',

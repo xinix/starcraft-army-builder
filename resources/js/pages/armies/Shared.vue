@@ -135,6 +135,9 @@ function copyToBuilder(): void {
                     </span>
                 </div>
                 <div class="shared-actions">
+                    <Link :href="shared.play_url" class="menu-item">
+                        Play this army
+                    </Link>
                     <button
                         type="button"
                         class="menu-item"

@@ -2,6 +2,21 @@
 
 What's new in the StarCraft TMG Army Builder. Versions follow `package.json`; dates are DD/MM/YYYY.
 
+## Unreleased
+
+### ✨ New
+
+- **Play mode**: open an army and choose Play this army in the menu (Y), or on a shared army's page, to use it at the table. It is made for a phone first; a tablet shows your units next to the rest and a laptop keeps the score in view.
+    - **Units**: speed, armour, evade, shield and hit points at a glance, with this phase's weapons and abilities. Open a unit for its full card, damage, lost models and supply. Mark units as deployed, activated, engaged and fought; the supply pool is checked for you.
+    - **Abilities**: everything your faction, buildings and units can do in this phase. Using a unit's ability asks which cards you exhaust for it.
+    - **Scenario and score**: play any of the 8 scenarios and any deployment, Skirmish or Standard, not only the ones in your list. Mission markers, destroyed supply and each scenario's own scoring add up to victory points per round, with early wins and the end of the game.
+    - **Works without internet**: opening play mode saves your army, its cards and every scenario on your device. Your game is saved after every tap, so you can close or reload the page and continue. Undo takes back mistakes.
+    - It tracks your own army. Your opponent uses their own phone and army.
+
+### 🐛 Fixes
+
+- **Point Defense Drone**: its stat card now comes with Raynor's Raiders, whose Rapid Ingress ability sets it, instead of with the Orbital Command.
+
 ## v0.7.1 - 25/12/2026
 
 ### 🐛 Fixes

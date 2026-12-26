@@ -58,6 +58,7 @@ class ArmyListSheetResource extends JsonResource
                 'is_unique' => $card->is_unique,
             ])->all(),
             'units' => $this->units->map(fn (ArmyListUnit $entry) => [
+                'slug' => $entry->unit->slug,
                 'name' => $entry->unit->name,
                 'army_slot' => $entry->unit->army_slot,
                 'is_unique' => $entry->unit->is_unique,

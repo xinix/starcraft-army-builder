@@ -5,6 +5,7 @@ use App\Http\Controllers\ArmyListDuplicateController;
 use App\Http\Controllers\ArmyListPrintController;
 use App\Http\Controllers\ArmyListShareController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\PlayController;
 use App\Http\Controllers\SharedArmyListController;
 use Illuminate\Support\Facades\Route;
 
@@ -14,10 +15,15 @@ Route::get('builder', [ArmyListController::class, 'create'])->name('armies.creat
 // Print the army in the builder without saving it; the army travels in the query string.
 Route::get('builder/print', [ArmyListPrintController::class, 'draft'])->name('armies.draft.print');
 
+// Play mode. The bare page continues the game on this device and is what the service worker keeps for offline use.
+Route::get('play', [PlayController::class, 'index'])->name('play');
+Route::get('builder/play', [PlayController::class, 'draft'])->name('armies.draft.play');
+
 // Public, read-only links; a revoked link has no token and returns 404.
 Route::get('shared/{armyList:share_token}', [SharedArmyListController::class, 'show'])->name('armies.shared');
 Route::get('shared/{armyList:share_token}/qr.svg', [SharedArmyListController::class, 'qr'])->name('armies.shared.qr');
 Route::get('shared/{armyList:share_token}/print', [ArmyListPrintController::class, 'shared'])->name('armies.shared.print');
+Route::get('shared/{armyList:share_token}/play', [PlayController::class, 'shared'])->name('armies.shared.play');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     // Where Fortify sends you after logging in, registering or verifying your email.
@@ -28,6 +34,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         ->parameters(['armies' => 'armyList']);
 
     Route::get('armies/{armyList}/print', [ArmyListPrintController::class, 'show'])->name('armies.print');
+    Route::get('armies/{armyList}/play', [PlayController::class, 'show'])->name('armies.play');
 
     Route::post('armies/{armyList}/duplicate', [ArmyListDuplicateController::class, 'store'])->name('armies.duplicate');
     Route::post('armies/{armyList}/share', [ArmyListShareController::class, 'store'])->name('armies.share.store');
