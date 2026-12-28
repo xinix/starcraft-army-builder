@@ -2,7 +2,7 @@
 
 What's new in the StarCraft TMG Army Builder. Versions follow `package.json`; dates are DD/MM/YYYY.
 
-## v0.11.0 - 28/12/2026
+## v0.12.0 - 28/12/2026
 
 ### ✨ New
 
