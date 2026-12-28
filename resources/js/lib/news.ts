@@ -16,6 +16,30 @@ export type NewsItem = {
  */
 export const NEWS: NewsItem[] = [
     {
+        version: '0.10.0',
+        date: '28/12/2026',
+        title: 'Learn to play',
+        text: 'Never played before? Choose Learn to play on the homepage or in the menu, and follow a guided first round of Terran against Zerg.',
+        points: [
+            {
+                title: 'See every move',
+                text: 'A battle map shows the units, distances and lines of sight at each step.',
+            },
+            {
+                title: 'Roll the dice',
+                text: 'Go through example attacks roll by roll, from the first hit to the damage.',
+            },
+            {
+                title: 'Rules in plain words',
+                text: 'Each step explains one rule and tells you where to find it in the rulebook.',
+            },
+            {
+                title: 'Play along',
+                text: 'Set up your own miniatures and do the same at your table.',
+            },
+        ],
+    },
+    {
         version: '0.9.0',
         date: '26/12/2026',
         title: 'Share armies by QR code',

@@ -20,6 +20,9 @@ Route::get('builder/print', [ArmyListPrintController::class, 'draft'])->name('ar
 Route::get('play', [PlayController::class, 'index'])->name('play');
 Route::get('builder/play', [PlayController::class, 'draft'])->name('armies.draft.play');
 
+// The guided first round for new players.
+Route::inertia('learn', 'Learn')->name('learn');
+
 // Scan the QR code of a shared army with the camera.
 Route::inertia('scan', 'armies/Scan')->name('scan');
 

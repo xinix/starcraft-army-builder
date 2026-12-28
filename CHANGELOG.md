@@ -2,6 +2,16 @@
 
 What's new in the StarCraft TMG Army Builder. Versions follow `package.json`; dates are DD/MM/YYYY.
 
+## v0.10.0 - 28/12/2026
+
+### ✨ New
+
+- **Learn to play**: a guided tutorial for new players, on the homepage (L) and in the builder menu (T). It plays the first round of an example game, Terran against Zerg, one step at a time.
+    - **Battle map**: every step shows the table from above, with units that move, distances, coherency and lines of sight.
+    - **Dice, step by step**: roll five example attacks and see how hits, Surge, armour, evade and damage work.
+    - **Rules in plain words**: each step explains the rule behind it and names the part of the rulebook, with short questions to test yourself.
+    - **Play along**: tips for doing the same with your own miniatures. It works on a phone and remembers where you left off.
+
 ## v0.9.0 - 26/12/2026
 
 ### ✨ New

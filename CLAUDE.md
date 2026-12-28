@@ -6,7 +6,7 @@ Laravel 13 + Inertia 3 + Vue 3.5 (TypeScript) + Tailwind 4, based on the officia
 
 All pages, including future ones, must have the stylized StarCraft II game interface look. No page may fall back to the plain starter kit look.
 
-- **Layout.** Every Inertia page uses `resources/js/layouts/GameLayout.vue`, either directly or through a layout that wraps it (`AuthLayout`, `settings/Layout`). `app.ts` makes GameLayout the default, so a new page gets it without extra work. The builder (`armies/Builder`), play mode (`armies/Play`) and `Welcome` draw their own game chrome.
+- **Layout.** Every Inertia page uses `resources/js/layouts/GameLayout.vue`, either directly or through a layout that wraps it (`AuthLayout`, `settings/Layout`). `app.ts` makes GameLayout the default, so a new page gets it without extra work. The builder (`armies/Builder`), play mode (`armies/Play`), the tutorial (`Learn`) and `Welcome` draw their own game chrome.
 - **Styling.** Game chrome lives in `resources/css/builder.css`, scoped under the `.sc` root class. Reuse its building blocks before writing new CSS: `topbar`, `menu-btn`, `dialog` + `dialog-title` (framed panels), `menu-item` (stacked menu buttons), `sec-h` (section headings), `card`, `cmd` (command card buttons), `hint`, `toast`.
 - **Palette.** Use the game variables, never fixed greys: `--sc-accent`, `--sc-accent2`, `--glow`, `--panel`, `--panel2`, `--edge`, `--edge-hi`, `--text`, `--sc-muted`, plus `--mineral`, `--gas`, `--warn`, `--bad` and the slot colours (`--core`, `--elite`, `--support`, `--air`, `--hero`). Race themes switch through `data-race` on the `.sc` root: blue Terran, purple Zerg, gold Protoss.
 - **Type.** Orbitron (`--head`) for titles and numbers, Rajdhani (`--font`) for everything else. Titles are uppercase with wide letter spacing.
@@ -26,6 +26,10 @@ All pages, including future ones, must have the stylized StarCraft II game inter
 - **New data.** A new unit or token needs `supply_brackets` in `unit_profiles.json` (up to how many models, which supply, as printed). A new mission needs its scoring in `scoring.ts`. Tests fail when either is missing.
 - **Numbers** are set in Rajdhani here, because Orbitron's 7, 1 and 0 are hard to read across a table.
 - It tracks the player's own army only (decided 26/12/2026); opponents use their own phone.
+
+## Learn to play
+
+`/learn` (`pages/Learn.vue`) guides new players through the first round of an example game (asked by Nico 28/12/2026). The story is plain data in `resources/js/lib/learn/`: `steps.ts` (texts, rules with their rulebook part, questions), `scene.ts` (the table and every unit position in inches) and `dice.ts` (fixed dice rolls, worked out with the real attack rules). Components are in `components/learn/`, styles in `resources/css/learn.css` (`lt-` prefix, on top of the `pm-` blocks). `learn.test.ts` checks the example against the card data and the rules: speeds, coherency, ranges, line of sight, dice and damage. When a card or rule changes, the test shows which step to rewrite. Explain rules in our own words, don't copy the rulebook.
 
 ## Sharing by QR code
 
