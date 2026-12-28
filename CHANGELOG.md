@@ -2,6 +2,12 @@
 
 What's new in the StarCraft TMG Army Builder. Versions follow `package.json`; dates are DD/MM/YYYY.
 
+## v0.12.0 - 28/12/2026
+
+### ✨ New
+
+- **Continue game on the homepage** (P): while a game is running on your device, the homepage shows a button that takes you straight back into play mode, with the army, round, phase and score. It goes away when the game is finished.
+
 ## v0.11.0 - 28/12/2026
 
 ### ✨ New

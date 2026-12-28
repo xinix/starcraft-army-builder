@@ -1571,6 +1571,16 @@
     justify-content: center;
     gap: 12px;
 }
+.sc .welcome-continue {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+.sc .welcome-hero .welcome-continue p {
+    font-size: 16px;
+    overflow-wrap: anywhere;
+}
 .sc .welcome-cta.alt {
     border-color: var(--edge-hi);
     background: linear-gradient(#22374c, #0d1722);

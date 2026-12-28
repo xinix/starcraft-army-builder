@@ -46,9 +46,9 @@ import { buildRoster } from '@/lib/play/roster';
 import type { PlayCard, PlayUnit } from '@/lib/play/roster';
 import {
     clearGame,
+    gameInProgress,
     saveArmy,
     savedArmies,
-    savedGame,
     saveGame,
 } from '@/lib/play/storage';
 import type { SavedGame } from '@/lib/play/storage';
@@ -208,7 +208,7 @@ export function usePlay(props: Props) {
 
     /** Leave the finished or running game for a new one with the same army. */
     function newSetup(): void {
-        saved.value = game.value?.result ? null : savedGame();
+        saved.value = gameInProgress();
 
         if (game.value?.result) {
             clearGame();
@@ -441,11 +441,7 @@ export function usePlay(props: Props) {
         }
 
         armies.value = savedArmies();
-        saved.value = savedGame();
-
-        if (saved.value?.game.result) {
-            saved.value = null;
-        }
+        saved.value = gameInProgress();
 
         army.value = props.army ?? saved.value?.army ?? armies.value[0] ?? null;
 

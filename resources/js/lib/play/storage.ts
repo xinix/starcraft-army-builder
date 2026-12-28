@@ -51,6 +51,13 @@ export function savedGame(): SavedGame | null {
     return saved?.game?.version === 1 && saved.army ? saved : null;
 }
 
+/** The saved game while it is still being played, so not after its result is in. */
+export function gameInProgress(): SavedGame | null {
+    const saved = savedGame();
+
+    return saved && !saved.game.result ? saved : null;
+}
+
 export const saveGame = (army: PlayArmy, game: Game): boolean =>
     write(GAME_KEY, { army, game, savedAt: new Date().toISOString() });
 
