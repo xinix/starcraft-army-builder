@@ -23,6 +23,8 @@ const props = defineProps<{
     view?: View;
     overlays?: Overlay[];
     focus?: UnitKey[];
+    /** Name of the Terran table edge. */
+    ownEdge: string;
 }>();
 
 const camera = computed(() => props.view ?? WHOLE_TABLE);
@@ -377,7 +379,7 @@ const summary = computed(() => {
                     text-anchor="middle"
                     class="lt-tag you"
                 >
-                    Your edge
+                    {{ ownEdge }}
                 </text>
             </template>
         </g>

@@ -22,6 +22,22 @@ export const NEWS: NewsItem[] = [
         text: 'Left play mode halfway through a game? The homepage now has a Continue game button that takes you straight back, and shows your army, round and score.',
     },
     {
+        version: '0.11.0',
+        date: '28/12/2026',
+        title: 'Learn to play together',
+        text: 'The tutorial now works for two: one plays Terran, the other Zerg, and each step tells both players what to do.',
+        points: [
+            {
+                title: 'One screen or two',
+                text: 'Read along on one screen, or open it on two phones and pick your side.',
+            },
+            {
+                title: 'Know what to bring',
+                text: 'The tutorial starts with a list of the units, cards and terrain you need.',
+            },
+        ],
+    },
+    {
         version: '0.10.0',
         date: '28/12/2026',
         title: 'Learn to play',

@@ -4,6 +4,7 @@ import tacticalCards from '../../../../database/data/tactical_cards.json';
 import unitProfiles from '../../../../database/data/unit_profiles.json';
 import { applyDamage, ATTACKS, d3, playAttack } from '@/lib/learn/dice';
 import type { AttackKey } from '@/lib/learn/dice';
+import { DUO, MODES, nameSides } from '@/lib/learn/duo';
 import {
     distance,
     gap,
@@ -16,7 +17,7 @@ import {
     ZONE,
 } from '@/lib/learn/scene';
 import type { Formation, Point, UnitKey } from '@/lib/learn/scene';
-import { CHAPTERS, STEPS, SUPPLY_POOL } from '@/lib/learn/steps';
+import { CHAPTERS, GEAR, STEPS, SUPPLY_POOL } from '@/lib/learn/steps';
 
 type Weapon = {
     name: string;
@@ -404,6 +405,75 @@ describe('the steps', () => {
                 expect(step.moment, step.id).toEqual(before.after);
             }
         });
+    });
+
+    it('never move a unit without telling: whoever changes place is in focus', () => {
+        const battle = STEPS.filter((step) => step.moment && !step.example);
+
+        battle.slice(1).forEach((step, i) => {
+            const before = battle[i].after ?? battle[i].moment!;
+            const from: Formation = TABLES[before.table];
+            const to: Formation = TABLES[step.moment!.table];
+
+            for (const key of UNIT_KEYS) {
+                if (JSON.stringify(from[key]) !== JSON.stringify(to[key])) {
+                    expect(step.focus, `${step.id}: ${key}`).toContain(key);
+                }
+            }
+
+            // Damage only comes from dice, so a step starts with what was there.
+            expect(step.moment!.damage, step.id).toEqual(before.damage);
+        });
+
+        expect(
+            STEPS.filter((step) => step.moment?.table === 'markerExample'),
+        ).toEqual(STEPS.filter((step) => step.example));
+    });
+
+    it('list the terrain that is on the table', () => {
+        for (const { kind, count } of GEAR.terrain) {
+            expect(
+                TERRAIN.filter((piece) => piece.kind === kind),
+                kind,
+            ).toHaveLength(count);
+        }
+    });
+
+    it('speak to both players when two people play', () => {
+        expect(Object.keys(DUO)).toEqual(STEPS.map((step) => step.id));
+
+        for (const step of STEPS) {
+            const { text, turns = [] } = DUO[step.id];
+
+            // "You" is both of them, so nothing in the text belongs to one player.
+            expect(text.join(' '), step.id).not.toMatch(
+                /your (Marines|Marauders|Medics|Roaches|Zerglings|Queen)/i,
+            );
+
+            // Whoever's units move, and both sides of every attack, have something to do.
+            const sides = new Set(turns.map((turn) => turn.side));
+
+            for (const key of step.example ? [] : (step.focus ?? [])) {
+                expect(sides, step.id).toContain(
+                    UNITS[key].side === 'you' ? 'terran' : 'zerg',
+                );
+            }
+        }
+    });
+
+    it('name the players for each screen', () => {
+        const names = MODES.map(({ key }) => {
+            const { attacker, defender } = nameSides(ATTACKS.marinesShoot, key);
+
+            return [attacker, defender];
+        });
+
+        expect(names).toEqual([
+            ['You', 'Zerg player'],
+            ['Terran player', 'Zerg player'],
+            ['You', 'Zerg player'],
+            ['Terran player', 'You'],
+        ]);
     });
 
     it('count the supply on the table', () => {

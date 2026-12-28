@@ -3,6 +3,8 @@
  * root); everything of its own is prefixed lt-.
  */
 .sc.pm.lt {
+    /* The two armies keep their colour, also on the Zerg player's screen. */
+    --you: #5ab4ff;
     --opponent: #d58bff;
     user-select: text;
 }
@@ -92,13 +94,13 @@
     stroke-width: 0.06;
 }
 .sc .lt-zone.you {
-    fill: color-mix(in srgb, var(--sc-accent) 14%, transparent);
+    fill: color-mix(in srgb, var(--you) 14%, transparent);
 }
 .sc .lt-zone.opponent {
     fill: color-mix(in srgb, var(--opponent) 14%, transparent);
 }
 .sc .lt-edge.you {
-    stroke: var(--sc-accent);
+    stroke: var(--you);
 }
 .sc .lt-edge.opponent {
     stroke: var(--opponent);
@@ -130,7 +132,7 @@
     stroke-width: 0.2;
 }
 .sc .lt-unit.you .lt-base {
-    stroke: var(--sc-accent);
+    stroke: var(--you);
 }
 .sc .lt-unit.opponent .lt-base {
     stroke: var(--opponent);
@@ -166,7 +168,7 @@
     stroke-linejoin: round;
 }
 .sc .lt-tag.you {
-    fill: var(--sc-accent2);
+    fill: #a8e2ff;
 }
 .sc .lt-tag.opponent {
     fill: #e6baff;
@@ -342,6 +344,137 @@
 .sc .lt-summary a {
     color: var(--sc-accent2);
     text-decoration: underline;
+}
+
+/* ── Who plays, and who does what ────────────────────────────────────── */
+.sc .lt-modes {
+    display: grid;
+    gap: 8px;
+}
+.sc .lt-modes .pm-btn {
+    justify-content: space-between;
+    height: auto;
+    padding: 8px 14px;
+    text-align: left !important;
+}
+.sc .lt-modes span {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+}
+.sc .lt-modes small {
+    font-size: 15px;
+    font-weight: 500;
+}
+.sc .lt-turns {
+    display: grid;
+    gap: 8px;
+}
+.sc .lt-turns > li {
+    --side: var(--you);
+    padding: 8px 14px 10px;
+    border-left: 3px solid var(--side);
+    background: color-mix(in srgb, var(--side) 12%, var(--panel));
+}
+.sc .lt-turns > li.zerg {
+    --side: var(--opponent);
+}
+.sc .lt-turns > li.mine {
+    outline: 1px solid var(--side);
+    background: color-mix(in srgb, var(--side) 24%, var(--panel));
+}
+.sc .lt-turns b {
+    color: color-mix(in srgb, var(--side) 60%, #fff);
+}
+.sc .lt-turns ul {
+    display: grid;
+    gap: 4px;
+}
+.sc .lt-example {
+    position: absolute;
+    top: 0;
+    left: 0;
+    padding: 5px 12px;
+    background: var(--warn);
+    font-weight: 700;
+    color: #14100a;
+}
+
+/* ── What you need ───────────────────────────────────────────────────── */
+.sc .lt-gear {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.sc .lt-gear h3 {
+    font-weight: 700;
+    color: #fff;
+}
+.sc .lt-gear b {
+    color: #fff;
+}
+.sc .lt-gear small {
+    display: block;
+    font-size: 15px;
+    line-height: 1.2;
+}
+.sc .lt-armies {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+.sc .lt-army {
+    --side: var(--you);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 8px 10px 10px;
+    border-top: 3px solid var(--side);
+    background: color-mix(in srgb, var(--side) 10%, var(--panel));
+}
+.sc .lt-army.opponent {
+    --side: var(--opponent);
+}
+.sc .lt-army p {
+    font-size: 16px;
+    line-height: 1.25;
+}
+.sc .lt-army ul,
+.sc .lt-pieces,
+.sc .lt-bullets {
+    display: grid;
+    gap: 6px;
+}
+.sc .lt-army li,
+.sc .lt-pieces li {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    line-height: 1.15;
+}
+.sc .lt-army img {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--side);
+    object-fit: cover;
+    object-position: top;
+}
+.sc .lt-pieces i {
+    flex: none;
+    width: 44px;
+    height: 12px;
+    border: 1px solid #90a2b0;
+    background: #55636e;
+}
+.sc .lt-pieces i.grass {
+    height: 38px;
+    border: 1px dashed #55925d;
+    background: #2c5b34;
+}
+.sc .lt-bullets li {
+    padding-left: 12px;
+    border-left: 3px solid var(--edge-hi);
 }
 
 /* ── Dice ────────────────────────────────────────────────────────────── */

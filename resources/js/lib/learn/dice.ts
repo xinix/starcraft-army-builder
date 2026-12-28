@@ -14,6 +14,8 @@ export type AttackScript = {
     armour: number;
     saves: number[];
     evade?: number;
+    /** Why there is no Evade Roll, where the story should say so. */
+    noEvade?: string;
     dodges?: number[];
     damage: number;
 };
@@ -109,6 +111,16 @@ export function playAttack(script: AttackScript): Attack {
             dice: evadeDice,
             result: `${passed(evadeDice)} evaded, ${through} left`,
         });
+    } else if (script.noEvade) {
+        stages.push({
+            key: 'evade',
+            title: 'Evade Roll',
+            action: 'Is there an Evade Roll?',
+            who: script.defender,
+            target: 'only when a rule gives it',
+            dice: [],
+            result: script.noEvade,
+        });
     }
 
     stages.push({
@@ -150,6 +162,7 @@ export const ATTACKS = {
         surge: { roll: 5, type: 'Light', matches: false },
         armour: 3,
         saves: [6, 2, 4, 3],
+        noEvade: 'No: the Roaches are not engaged and not burrowed',
         damage: 1,
     },
     roachImpact: {
