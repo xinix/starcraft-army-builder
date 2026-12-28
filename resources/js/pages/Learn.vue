@@ -3,9 +3,13 @@ import { Head, Link, router } from '@inertiajs/vue3';
 import { useEventListener, useStorage } from '@vueuse/core';
 import { computed, nextTick, onMounted, ref } from 'vue';
 import LearnDice from '@/components/learn/LearnDice.vue';
+import LearnGear from '@/components/learn/LearnGear.vue';
 import LearnMap from '@/components/learn/LearnMap.vue';
 import LearnQuiz from '@/components/learn/LearnQuiz.vue';
+import LearnTurns from '@/components/learn/LearnTurns.vue';
 import { ATTACKS, playAttack } from '@/lib/learn/dice';
+import { DUO, isMode, MODES, nameSides, playerName } from '@/lib/learn/duo';
+import type { Mode } from '@/lib/learn/duo';
 import {
     CHAPTERS,
     chapterStart,
@@ -24,14 +28,52 @@ import { create as builder } from '@/routes/armies';
  */
 const saved = useStorage<string>('army-builder:tutorial-step', '');
 
+/** One player, or two: then every step speaks to both and says who does what. */
+const savedMode = useStorage<string>('army-builder:tutorial-mode', 'solo');
+const mode = ref<Mode>('solo');
+const duo = computed(() => mode.value !== 'solo');
+
+function choose(value: Mode): void {
+    mode.value = value;
+    savedMode.value = value;
+}
+
 const index = ref(0);
 const step = computed(() => STEPS[index.value]);
 const last = computed(() => index.value === STEPS.length - 1);
 
+const text = computed(() =>
+    duo.value ? DUO[step.value.id].text : step.value.text,
+);
+const turns = computed(() =>
+    duo.value ? DUO[step.value.id].turns : undefined,
+);
+const rules = computed(() =>
+    [step.value.rule, step.value.extra].filter((rule) => rule !== undefined),
+);
+/** Whose question it is, when two people play. */
+const quizTitle = computed(() => {
+    const side = step.value.quiz?.for;
+
+    if (!duo.value) {
+        return 'Your call';
+    }
+
+    if (!side) {
+        return 'Question for both of you';
+    }
+
+    const name = playerName(side, mode.value);
+
+    return name === 'You' ? 'Your call' : `Question for the ${name}`;
+});
+
 /** Dice stages already rolled in this step. */
 const rolled = ref(0);
 const script = computed(() =>
-    step.value.attack ? ATTACKS[step.value.attack] : null,
+    step.value.attack
+        ? nameSides(ATTACKS[step.value.attack], mode.value)
+        : null,
 );
 const stages = computed(() =>
     script.value ? playAttack(script.value).stages : [],
@@ -86,6 +128,10 @@ function next(): void {
 
 /** Pick up where you left; done here because the page can also render on a server. */
 onMounted(() => {
+    if (isMode(savedMode.value)) {
+        mode.value = savedMode.value;
+    }
+
     index.value = stepIndex(saved.value);
 });
 
@@ -105,7 +151,13 @@ useEventListener('keydown', (event: KeyboardEvent) => {
     } else if (/^[1-5]$/.test(key)) {
         show(chapterStart(CHAPTERS[Number(key) - 1].key));
     } else {
-        return;
+        const picked = MODES.find((item) => item.hotkey === key);
+
+        if (!picked || index.value !== 0) {
+            return;
+        }
+
+        choose(picked.key);
     }
 
     event.preventDefault();
@@ -121,7 +173,7 @@ useEventListener('keydown', (event: KeyboardEvent) => {
         />
     </Head>
 
-    <div class="sc pm lt dark" data-race="terran">
+    <div class="sc pm lt dark" :data-race="mode === 'zerg' ? 'zerg' : 'terran'">
         <header class="topbar pm-setup-bar">
             <Link :href="home()" class="menu-btn"><kbd>Esc</kbd> EXIT</Link>
             <div class="brand">BASIC TRAINING</div>
@@ -153,6 +205,8 @@ useEventListener('keydown', (event: KeyboardEvent) => {
         >
             <div v-if="moment" class="lt-stage-map">
                 <LearnMap
+                    :key="step.example ? 'example' : 'battle'"
+                    :own-edge="duo ? 'Terran edge' : 'Your edge'"
                     :moment="moment"
                     :view="step.view"
                     :overlays="step.overlays"
@@ -160,7 +214,7 @@ useEventListener('keydown', (event: KeyboardEvent) => {
                 />
                 <dl v-if="step.supply" class="lt-supply">
                     <div class="you">
-                        <dt>Your supply</dt>
+                        <dt>{{ duo ? 'Terran supply' : 'Your supply' }}</dt>
                         <dd>{{ step.supply[0] }}/{{ SUPPLY_POOL }}</dd>
                     </div>
                     <div class="opponent">
@@ -168,6 +222,9 @@ useEventListener('keydown', (event: KeyboardEvent) => {
                         <dd>{{ step.supply[1] }}/{{ SUPPLY_POOL }}</dd>
                     </div>
                 </dl>
+                <p v-if="step.example" class="lt-example">
+                    Example from another game
+                </p>
             </div>
 
             <article :key="step.id" class="lt-text">
@@ -177,9 +234,34 @@ useEventListener('keydown', (event: KeyboardEvent) => {
                 <h1 ref="heading" class="pm-title" tabindex="-1">
                     {{ step.title }}
                 </h1>
-                <p v-for="(paragraph, i) in step.text" :key="i">
+                <p v-for="(paragraph, i) in text" :key="i">
                     {{ paragraph }}
                 </p>
+
+                <div
+                    v-if="index === 0"
+                    class="lt-modes"
+                    role="group"
+                    aria-label="Who is playing?"
+                >
+                    <button
+                        v-for="item in MODES"
+                        :key="item.key"
+                        type="button"
+                        class="pm-btn"
+                        :class="{ on: item.key === mode }"
+                        :aria-pressed="item.key === mode"
+                        @click="choose(item.key)"
+                    >
+                        <span
+                            ><b>{{ item.name }}</b
+                            ><small>{{ item.text }}</small></span
+                        ><kbd>{{ item.hotkey }}</kbd>
+                    </button>
+                </div>
+
+                <LearnTurns v-if="turns" :turns="turns" :mode="mode" />
+                <LearnGear v-if="step.gear" />
 
                 <LearnDice
                     v-if="script"
@@ -216,19 +298,27 @@ useEventListener('keydown', (event: KeyboardEvent) => {
                     </li>
                 </ul>
 
-                <LearnQuiz v-if="step.quiz" :quiz="step.quiz" />
+                <LearnQuiz
+                    v-if="step.quiz"
+                    :quiz="step.quiz"
+                    :title="quizTitle"
+                />
 
-                <section v-if="step.rule" class="pm-frame lt-rule">
-                    <h2 class="pm-h">{{ step.rule.title }}</h2>
+                <section
+                    v-for="rule in rules"
+                    :key="rule.title"
+                    class="pm-frame lt-rule"
+                >
+                    <h2 class="pm-h">{{ rule.title }}</h2>
                     <ul>
-                        <li v-for="point in step.rule.points" :key="point">
+                        <li v-for="point in rule.points" :key="point">
                             {{ point }}
                         </li>
                     </ul>
-                    <p class="pm-small">Rulebook {{ step.rule.ref }}</p>
+                    <p class="pm-small">Rulebook {{ rule.ref }}</p>
                 </section>
 
-                <p v-if="step.atTable" class="lt-at-table">
+                <p v-if="step.atTable && !turns" class="lt-at-table">
                     <b>At your table</b> {{ step.atTable }}
                 </p>
 

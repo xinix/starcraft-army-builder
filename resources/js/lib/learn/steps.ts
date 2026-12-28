@@ -1,6 +1,7 @@
 import type { AttackKey } from '@/lib/learn/dice';
+import type { Side } from '@/lib/learn/duo';
 import type { Overlay, TableKey, UnitKey, View } from '@/lib/learn/scene';
-import { SPOTS } from '@/lib/learn/scene';
+import { MARKERS, SPOTS } from '@/lib/learn/scene';
 
 /**
  * The tutorial: the first round of an example game, one idea per step. The texts explain the
@@ -18,6 +19,8 @@ export const CHAPTERS = [
 export type ChapterKey = (typeof CHAPTERS)[number]['key'];
 
 export type Quiz = {
+    /** Who answers when two people play; both when left out. */
+    for?: Side;
     question: string;
     options: { text: string; correct?: boolean; why: string }[];
 };
@@ -28,13 +31,21 @@ export type Moment = {
     damage?: Partial<Record<UnitKey, number>>;
 };
 
+export type Rule = { title: string; points: string[]; ref: string };
+
 export type Step = {
     id: string;
     chapter: ChapterKey;
     title: string;
     text: string[];
     /** The rule behind the example. */
-    rule?: { title: string; points: string[]; ref: string };
+    rule?: Rule;
+    /** A second rule that belongs here. */
+    extra?: Rule;
+    /** Show the list of units, cards and terrain. */
+    gear?: true;
+    /** The table shows another game, not the battle of the story. */
+    example?: true;
     /** What to do when you play along with your own miniatures. */
     atTable?: string;
     moment?: Moment;
@@ -71,9 +82,19 @@ export const STEPS: Step[] = [
         title: 'Your first battle',
         text: [
             'You lead a small Terran force against the Zerg. Together we play the first round of a game, one move at a time.',
-            'Each step shows what happens on the table and the rule behind it. You can just read along, or set up your own miniatures and do the same.',
+            'Each step shows what happens on the table and the rule behind it. You can just read along, or put these miniatures on your own table and do the same.',
         ],
-        moment: { table: 'allIn' },
+        gear: true,
+        atTable:
+            'Don’t put any units on the table yet. They arrive one by one during the round.',
+    },
+    {
+        id: 'round',
+        chapter: 'briefing',
+        title: 'How a game works',
+        text: [
+            'This example is a Skirmish game, the smaller size. Three things to know before you start:',
+        ],
         list: [
             {
                 title: 'How you win',
@@ -88,28 +109,6 @@ export const STEPS: Step[] = [
                 text: 'You and your opponent take turns with one unit each. Nobody waits for a whole army to move.',
             },
         ],
-    },
-    {
-        id: 'gear',
-        chapter: 'briefing',
-        title: 'What you need',
-        text: [
-            'This example is a Skirmish game, the smaller size. Each of you has three units on the table in the first round.',
-        ],
-        list: [
-            {
-                title: 'Terran, that is you',
-                text: '6 Marines, 2 Marauders, 3 Medics, and the Barracks and Terran Armed Forces cards.',
-            },
-            {
-                title: 'Zerg, your opponent',
-                text: '12 Zerglings, 3 Roaches with the Burrow Ambush upgrade, 1 Queen, and the Zerg Swarm card.',
-            },
-            {
-                title: 'On the table',
-                text: 'A 36 × 36 inch battlefield, some terrain, a tape measure in inches, plenty of six-sided dice and the markers from the box.',
-            },
-        ],
         rule: {
             title: 'Dice',
             points: [
@@ -119,8 +118,6 @@ export const STEPS: Step[] = [
             ],
             ref: '3.1, 3.6, 4.1',
         },
-        atTable:
-            'Other units? Any two small armies work. Follow the same steps with the numbers on your own cards.',
     },
     {
         id: 'card',
@@ -195,7 +192,7 @@ export const STEPS: Step[] = [
             ref: '7.1, 8.5.3, 9.3',
         },
         atTable:
-            'Use the Abandoned Camp deployment card and the Frontlines mission card, Skirmish side.',
+            'Set up only the terrain and the three markers, as on the map. The markers are on the middle line: one in the centre, the others 6" from the sides.',
     },
     {
         id: 'supply',
@@ -218,6 +215,7 @@ export const STEPS: Step[] = [
             ref: '6.2, 8.3',
         },
         quiz: {
+            for: 'terran',
             question:
                 'Your Marines, Marauders and Medics are 1 supply each. How many of them can arrive in round 1?',
             options: [
@@ -327,7 +325,7 @@ export const STEPS: Step[] = [
     {
         id: 'ambush',
         chapter: 'movement',
-        title: 'The Roaches burrow up',
+        title: 'The Roaches ambush',
         text: [
             'The Zerg player answers with Roaches. Their Burrow Ambush upgrade puts them up to 18 inches from their own edge, straight into the middle.',
             'That is much further than their Speed of 4. Cards often break the normal rules, and then the card is right.',
@@ -348,13 +346,39 @@ export const STEPS: Step[] = [
         ],
         supply: [1, 1],
         rule: {
-            title: 'Cards and abilities',
+            title: 'Are the Roaches burrowed now?',
             points: [
-                'When a card and the rulebook disagree, follow the card.',
-                'Passive abilities always work. Active abilities are used during that unit’s turn. Reactions answer something that just happened.',
-                'Burrow Ambush has its own limit: no model within 10" of an enemy.',
+                'No. Burrow Ambush only says how they arrive: anywhere up to 18" in, but not within 10" of an enemy. Then they stand on the table like any other unit.',
+                'So the Marines can shoot at them as normal, and the Roaches don’t get the Evade Roll of a burrowed unit.',
+                'To go under the ground they need another ability on their card, Burrow. It costs 2 BM and doesn’t work while they are engaged.',
             ],
-            ref: '2.6.2, 2.7',
+            ref: '2.6.2, Roach card',
+        },
+        extra: {
+            title: 'What Burrowed does',
+            points: [
+                'The unit is hard to shoot: an enemy model must be within 4" to pick it as a target. This is called Hidden.',
+                'It gets an Evade Roll against every attack.',
+                'It can’t shoot or charge, and it can’t hold a mission marker.',
+                'It comes back up as soon as it moves or runs, unless an upgrade says otherwise.',
+            ],
+            ref: 'Part 11, Burrowed and Hidden',
+        },
+        quiz: {
+            for: 'terran',
+            question:
+                'Suppose the Roaches did burrow, 11" away from your Marines. Could your Marines shoot at them?',
+            options: [
+                {
+                    text: 'Yes, 11" is in range',
+                    why: 'The rifle reaches 12", but a burrowed unit is Hidden. You can only shoot at it from within 4".',
+                },
+                {
+                    text: 'No, they are too far away',
+                    correct: true,
+                    why: 'Right. You have to be within 4" of a burrowed unit. And even then it gets an Evade Roll.',
+                },
+            ],
         },
     },
     {
@@ -413,6 +437,7 @@ export const STEPS: Step[] = [
             ref: '7.1',
         },
         quiz: {
+            for: 'terran',
             question:
                 'It is your turn, but all your units have acted. What do you do?',
             options: [
@@ -533,6 +558,7 @@ export const STEPS: Step[] = [
             ref: '8.7.3',
         },
         quiz: {
+            for: 'terran',
             question:
                 'Three Marines are within 12" of a Roach, three are not. Each Marine rolls 2 dice. How many dice do you roll?',
             options: [
@@ -569,6 +595,15 @@ export const STEPS: Step[] = [
                 'A Roach has 4 hit points, so 1 damage doesn’t remove it. Put a damage marker next to the unit. Damage stays until it is healed.',
             ],
             ref: '8.7.4',
+        },
+        extra: {
+            title: 'Why no Evade Roll?',
+            points: [
+                'Evade is a second save, after Armour. Roll one die for each die that is about to do damage, also those that skipped Armour with Surge. Every success cancels one.',
+                'You only get it when a rule gives it: your unit is engaged and gets shot at, it is Burrowed or Hidden, it is shot at from below while on high ground, or an ability says so.',
+                'None of that is true for these Roaches, so this time they roll Armour only.',
+            ],
+            ref: '8.7.4, 7.1.3, Part 11',
         },
         atTable: 'Roll your own dice if you like. Your battle may go better!',
     },
@@ -621,12 +656,39 @@ export const STEPS: Step[] = [
         attack: 'roachImpact',
         supply: [3, 3],
         rule: {
+            title: 'Who rolls for IMPACT?',
+            points: [
+                'IMPACT (2) 4+ means 2 dice for each model in the fight. Each die hits on 4+.',
+                'In the fight is more than base contact: every model within 1" of an enemy counts.',
+                'A model that touches a friend who is within 1" of an enemy counts too.',
+                'Here all three Roaches touch a Marauder: 3 × 2 = 6 dice.',
+                'Each hit gets a normal Armour Roll and does 1 damage. There is no Surge.',
+            ],
+            ref: 'Part 11, Impact; 8.8.1',
+        },
+        extra: {
             title: 'Words in capitals',
             points: [
                 'A word in capitals on a card is a keyword. It always means the same thing.',
                 'The glossary in Part 11 of the rulebook explains them all.',
             ],
             ref: '2.6.1, Part 11',
+        },
+        quiz: {
+            for: 'zerg',
+            question:
+                'Suppose one Roach ended 1.5" from the Marauders, but it touches a Roach that is in contact with them. How many dice do the three Roaches roll?',
+            options: [
+                {
+                    text: '4 dice',
+                    why: 'Not quite. The third Roach is not within 1", but it touches a friend who is, so it rolls too.',
+                },
+                {
+                    text: '6 dice',
+                    correct: true,
+                    why: 'Right. Touching a friend who is in the fight is enough, so all three roll 2 dice.',
+                },
+            ],
         },
     },
     {
@@ -635,6 +697,7 @@ export const STEPS: Step[] = [
         title: 'The Marauders fire back',
         text: [
             'Your Marauders are engaged, but they may still shoot at the unit they are fighting. Their Quad K12 is made for this: its Surge works on Armoured, and so does PIERCE, which makes each die do 2 damage.',
+            'This time the Roaches are engaged, so they do get an Evade Roll.',
         ],
         moment: { table: 'charged', damage: { roaches: 1, marauders: 1 } },
         after: { table: 'roachDown', damage: { roaches: 1, marauders: 1 } },
@@ -646,7 +709,7 @@ export const STEPS: Step[] = [
             title: 'Surge and Evade',
             points: [
                 'Surge: when the target has the tag of your weapon’s Surge type, that many hits skip the Armour Roll.',
-                'Evade: an engaged unit that is shot at also gets an Evade Roll, against all dice that are left.',
+                'Evade: the Roaches roll for all 3 dice that are left: 2 that skipped Armour with Surge and 1 failed Armour Roll.',
                 '4 damage plus the 1 from before is 5. One Roach has 4 hit points, so it is removed and 1 damage stays.',
                 'The defender picks the model, first those furthest from the fight. Two Roaches still count as 1 supply.',
             ],
@@ -694,6 +757,7 @@ export const STEPS: Step[] = [
             ref: '8.7.1',
         },
         quiz: {
+            for: 'terran',
             question:
                 'Could your Medics run and then heal someone in this phase with Medpack?',
             options: [
@@ -755,7 +819,7 @@ export const STEPS: Step[] = [
             title: 'Close combat',
             points: [
                 'Roll to hit, Armour Roll, damage. The order is the same as for shooting.',
-                'There is no Evade Roll here, unless an ability gives one.',
+                'There is no Evade Roll in close combat, unless the unit is Burrowed or Hidden or an ability gives one.',
                 'When a unit is done, take away its Activation Marker.',
             ],
             ref: '8.8',
@@ -788,9 +852,32 @@ export const STEPS: Step[] = [
         chapter: 'scoring',
         title: 'Phase 4: Scoring',
         text: [
-            'First, check who controls each mission marker. In our battle nobody is close to one, so all three stay neutral.',
-            'Here is an example from later in the game, around marker 5.',
+            'First, check who controls each mission marker. A unit has to be within 3" of it, the green circles. Nobody is, so all three stay neutral.',
         ],
+        moment: { table: 'closedRanks', damage: { roaches: 2, marauders: 3 } },
+        overlays: MARKERS.map(({ at }) => ({
+            kind: 'circle',
+            at,
+            r: 3.63,
+            tone: 'good',
+        })),
+        rule: {
+            title: 'What happens in this phase',
+            points: [
+                'Nobody moves or attacks in the Scoring Phase.',
+                'You check the markers, count points, and clean up for the next round.',
+            ],
+            ref: '8.9',
+        },
+    },
+    {
+        id: 'marker-example',
+        chapter: 'scoring',
+        title: 'Example: who controls it?',
+        text: [
+            'This picture is not our battle. It shows a later round of another game, so you can practise with a marker that both players want.',
+        ],
+        example: true,
         moment: { table: 'markerExample' },
         view: { x: 18.6, y: 17.8, size: 15 },
         overlays: [
@@ -812,6 +899,7 @@ export const STEPS: Step[] = [
             ref: '8.9.1',
         },
         quiz: {
+            for: 'terran',
             question:
                 'You have Marines (1 supply) and Medics (1 supply) at the marker. The Zerg have a Queen (1 supply). Who controls it?',
             options: [
@@ -836,7 +924,7 @@ export const STEPS: Step[] = [
         chapter: 'scoring',
         title: 'Count the points',
         text: [
-            'In Frontlines, markers give points from round 2. In round 1 you only score for enemy supply you destroyed.',
+            'Back to our battle. In Frontlines, markers give points from round 2. In round 1 you only score for enemy supply you destroyed.',
             'You killed a Roach, but two Roaches are still 1 supply. So nobody scores: 0 to 0.',
         ],
         moment: { table: 'closedRanks', damage: { roaches: 2, marauders: 3 } },
@@ -900,15 +988,45 @@ export const STEPS: Step[] = [
             },
             {
                 title: 'Round 2: markers count',
-                text: 'Get units with supply to the markers. Your Medics are on their way.',
+                text: 'Get units with supply to the markers. The Medics are on their way.',
             },
             {
                 title: 'Round 2: stay or leave',
-                text: 'Your Marauders can fight on, or disengage and give up shooting and charging. A unit with more supply than its enemies can leave without that penalty.',
+                text: 'The Marauders can fight on, or disengage and give up shooting and charging. A unit with more supply than its enemies can leave without that penalty.',
             },
         ],
     },
 ];
+
+/** What to put ready before you start; the units come from the scene. */
+export const GEAR = {
+    cards: {
+        terran: 'Cards: Barracks and Terran Armed Forces',
+        zerg: 'Card: Zerg Swarm',
+    },
+    upgrades: { roaches: 'with Burrow Ambush' } as Partial<
+        Record<UnitKey, string>
+    >,
+    terrain: [
+        {
+            kind: 'ruin',
+            count: 4,
+            name: 'ruins or walls',
+            text: 'Size 2, about 6" long and 1" wide',
+        },
+        {
+            kind: 'grass',
+            count: 2,
+            name: 'patches of Grass',
+            text: 'Size 2, about 3" by 3"',
+        },
+    ],
+    table: [
+        'A 36 × 36 inch battlefield with 3 mission markers',
+        'The Abandoned Camp deployment card and the Frontlines mission card, Skirmish side',
+        'A tape measure in inches, about 12 six-sided dice, and the First Player, Activation and Damage Markers',
+    ],
+} as const;
 
 export const stepIndex = (id: string | null | undefined): number =>
     Math.max(
