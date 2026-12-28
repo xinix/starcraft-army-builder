@@ -16,6 +16,12 @@ export type NewsItem = {
  */
 export const NEWS: NewsItem[] = [
     {
+        version: '0.11.0',
+        date: '28/12/2026',
+        title: 'Continue your game',
+        text: 'Left play mode halfway through a game? The homepage now has a Continue game button that takes you straight back, and shows your army, round and score.',
+    },
+    {
         version: '0.10.0',
         date: '28/12/2026',
         title: 'Learn to play',

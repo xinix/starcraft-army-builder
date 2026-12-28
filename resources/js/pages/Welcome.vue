@@ -1,11 +1,14 @@
 <script setup lang="ts">
 import { Head, Link, router } from '@inertiajs/vue3';
 import { useEventListener } from '@vueuse/core';
-import { computed } from 'vue';
+import { computed, onMounted, shallowRef } from 'vue';
 import { useKeyboardLayout } from '@/composables/useKeyboardLayout';
 import { NEWS } from '@/lib/news';
+import { GAME_PHASES } from '@/lib/play/game';
+import { gameInProgress } from '@/lib/play/storage';
+import type { SavedGame } from '@/lib/play/storage';
 import { APP_VERSION } from '@/lib/version';
-import { learn, login, register, scan } from '@/routes';
+import { learn, login, play, register, scan } from '@/routes';
 import { create as builder } from '@/routes/armies';
 import { edit as settings } from '@/routes/profile';
 
@@ -83,6 +86,27 @@ const scaleSplit = computed(() => {
     };
 });
 
+/** The game being played on this device; known only once the page runs in the browser. */
+const running = shallowRef<SavedGame | null>(null);
+
+const readGame = (): void => {
+    running.value = gameInProgress();
+};
+
+const runningText = computed(() => {
+    if (!running.value) {
+        return '';
+    }
+
+    const { army, game } = running.value;
+
+    return `${army.name}: round ${game.round}, ${GAME_PHASES[game.phase]} phase. You ${game.points.you}, opponent ${game.points.opponent}.`;
+});
+
+onMounted(readGame);
+// The browser's Back button can bring this page back as it was before the game moved on.
+useEventListener('pageshow', readGame);
+
 useEventListener('keydown', (event: KeyboardEvent) => {
     if (event.key.toLowerCase() === 'b' && !event.ctrlKey && !event.metaKey) {
         router.visit(builder());
@@ -98,6 +122,13 @@ useEventListener('keydown', (event: KeyboardEvent) => {
         !event.metaKey
     ) {
         router.visit(learn());
+    } else if (
+        running.value &&
+        event.key.toLowerCase() === 'p' &&
+        !event.ctrlKey &&
+        !event.metaKey
+    ) {
+        window.location.assign(play.url());
     }
 });
 </script>
@@ -135,8 +166,21 @@ useEventListener('keydown', (event: KeyboardEvent) => {
                     deployments. The builder checks every army building rule as
                     you go, so your list is legal when it reaches the table.
                 </p>
+                <div v-if="running" class="welcome-continue">
+                    <!-- A normal link, so the page saved for offline use opens without a connection. -->
+                    <a
+                        :href="play.url()"
+                        class="welcome-cta"
+                        aria-describedby="running-game"
+                        ><kbd>P</kbd> Continue game</a
+                    >
+                    <p id="running-game">{{ runningText }}</p>
+                </div>
                 <div class="welcome-ctas">
-                    <Link :href="builder()" class="welcome-cta"
+                    <Link
+                        :href="builder()"
+                        class="welcome-cta"
+                        :class="{ alt: running }"
                         ><kbd>B</kbd> Open the builder</Link
                     >
                     <Link :href="learn()" class="welcome-cta alt"
