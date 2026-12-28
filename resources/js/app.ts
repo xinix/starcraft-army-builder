@@ -13,6 +13,7 @@ void createInertiaApp({
     layout: (name) => {
         switch (true) {
             case name === 'Welcome':
+            case name === 'Learn':
             case name === 'armies/Builder':
             case name === 'armies/Play':
             case name === 'armies/Print':

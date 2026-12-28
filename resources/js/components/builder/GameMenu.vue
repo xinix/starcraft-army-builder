@@ -3,7 +3,7 @@ import { Link, router, usePage } from '@inertiajs/vue3';
 import { useEventListener } from '@vueuse/core';
 import { computed } from 'vue';
 import { useBuilder } from '@/composables/useArmyBuilder';
-import { login, logout, register } from '@/routes';
+import { learn, login, logout, register } from '@/routes';
 import { print } from '@/routes/armies';
 import { edit as profile } from '@/routes/profile';
 
@@ -32,6 +32,13 @@ const scanItem: Item = {
     label: 'Scan army code',
     hotkey: 'C',
     run: builder.scanArmy,
+};
+
+/** The guided first round for new players; T for tutorial, L is Log in. */
+const learnItem: Item = {
+    label: 'Learn to play',
+    hotkey: 'T',
+    run: () => router.visit(learn()),
 };
 
 const items = computed<Item[]>(() =>
@@ -66,6 +73,7 @@ const items = computed<Item[]>(() =>
                     ]
                   : [printDraftItem]),
               { label: 'New army', hotkey: 'N', run: builder.newArmy },
+              learnItem,
               {
                   label: 'Settings',
                   hotkey: 'S',
@@ -97,6 +105,7 @@ const items = computed<Item[]>(() =>
               },
               printDraftItem,
               { label: 'New army', hotkey: 'N', run: builder.newArmy },
+              learnItem,
           ],
 );
 
