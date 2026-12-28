@@ -2,6 +2,21 @@
 
 What's new in the StarCraft TMG Army Builder. Versions follow `package.json`; dates are DD/MM/YYYY.
 
+## v0.11.0 - 28/12/2026
+
+### ✨ New
+
+- **Learn to play with two players**: one plays Terran, the other Zerg, and every step tells each player what to do at the table. Share one screen, or open the tutorial on two phones and pick your own side.
+
+### 🎨 Changes
+
+- **What you need**: the tutorial now starts with a list of the units, cards and terrain, instead of a picture from the middle of the battle.
+- **Burrow, Evade and Impact explained**: what a burrowed unit can and can't do, when you get an Evade Roll and which models roll Impact dice, with two new questions.
+
+### 🐛 Fixes
+
+- **Units no longer jump in the Scoring Phase**: the tutorial first shows your own battle. The example with a mission marker is now a separate step, marked as another game.
+
 ## v0.10.0 - 28/12/2026
 
 ### ✨ New
